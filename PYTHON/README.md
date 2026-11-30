@@ -25,3 +25,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## Geodesic and paired-prefix certificates
 
 `python PYTHON/geodesic.py --limit 100001 --depth 10` reproduces the finite E42 comparison; the first line and ten data rows are in `EVIDENCE/geodesic.csv`. All 1,788 recovered smaller ancestors were replayed with the forward odd map. `python PYTHON/paired_prefix.py` verifies E45 over 250,000 starts n=3 mod 4 through 1,000,001: 124,999 excluded by the explicit identity, 125,001 permitted by this condition. Exact integer arithmetic. The mathematical arguments are separate from the finite checks.
+
+## Critical frontier and necessary prefix tree
+
+`python PYTHON/necessary_tree.py --depth 20` reproduces the E48 maximal/geodesic tree counts and independently checks the final depth against all length-19 comparator words. Add `--survivors path.csv` to export the surviving n mod 2^depth classes. The depth-20 result is 72,558 classes beginning 11. `python PYTHON/variable_length.py --depth 18 --direct 7` now uses E46's exact `bit_length` critical-gap test; the integer condition is equivalent to the affine slope inequality. All implementation code remains Python; Rust and Lean have not yet been run in this environment.
