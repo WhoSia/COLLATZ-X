@@ -56,3 +56,9 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E46 — Critical-length normal form](E46.md)
 - [E47 — One-step equal-count geodesic test](E47.md)
 - [E48 — Joint maximal-geodesic prefix tree](E48.md)
+
+- [E49 — Independent audit and finite-sieve calibration](E49.md)
+- [E50 — Periodic rational and mixed-adic countermodels](E50.md)
+- [E51 — Coherent reverse paths at coefficient records](E51.md)
+- [E52 — Moving-endpoint height obstruction](E52.md)
+- [E53 — Inverse defect monotonicity and frozen-prefix obstruction](E53.md)
