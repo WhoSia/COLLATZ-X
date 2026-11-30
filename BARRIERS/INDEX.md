@@ -62,3 +62,8 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E51 — Coherent reverse paths at coefficient records](E51.md)
 - [E52 — Moving-endpoint height obstruction](E52.md)
 - [E53 — Inverse defect monotonicity and frozen-prefix obstruction](E53.md)
+
+- [E54 — First coefficient-record ladder blocks](E54.md)
+- [E55 — Unique ladder fixed points and repetition bound](E55.md)
+- [E56 — Two-endpoint precision/gap dichotomy](E56.md)
+- [E57 — Split-coordinate countermodel with controlled correction](E57.md)
