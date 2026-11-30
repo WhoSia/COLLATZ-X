@@ -51,3 +51,7 @@ Every positive integer below 2^20 was checked by the memoized exact verifier in 
 ## 2026-12-01 — Claude audit and moving-endpoint bridge
 
 [E49](BARRIERS/E49.md) independently reproduces the audited finite sieve and records the published Barina (2025) bound below 2^71 as external evidence. [E50](BARRIERS/E50.md) makes the rational/mixed-adic countermodel gate explicit. [E51](BARRIERS/E51.md) strengthens E44 to coherent reverse ballot paths at coefficient records. [E52](BARRIERS/E52.md) gives a conditional archimedean height obstruction to sufficiently fast 3-adic approximation to one fixed rational. [E53](BARRIERS/E53.md) proves nondecreasing inverse defect and identifies why local shortcut defects cannot simply be added. The missing link is to force a precision/height contradiction (or another globally compatible descent) for a single actual positive-integer orbit. The conjecture remains OPEN.
+
+## Record gap rigidity
+
+[E54](BARRIERS/E54.md) characterizes first coefficient-record blocks; [E55](BARRIERS/E55.md) proves their distinct rational fixed points and bounds repeated blocks by integer divisibility. [E56](BARRIERS/E56.md) proves a precision-versus-gap restriction: full record convergence with bounded gaps is impossible on an actual infinite orbit. [E57](BARRIERS/E57.md) constructs a split-coordinate countermodel to deriving full convergence from scalar growth and correction bounds alone. Neither a global contradiction nor a proof of Collatz has been obtained.
