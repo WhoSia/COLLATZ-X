@@ -19,7 +19,6 @@ def reverse_table(depth, unit):
         prev=curr
         yield t,curr
 
-
 if __name__=='__main__':
     count=0
     for unit in (False,True):
