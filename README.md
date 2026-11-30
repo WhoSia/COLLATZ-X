@@ -9,7 +9,7 @@ For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` f
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
-- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E33 research/error notebook and subsequent entries.
+- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E45 research/error notebook and subsequent entries.
 - THEORY/: lemmas and proof obligations.
 - PYTHON/: exact arithmetic experiments.
 - RUST/: independent computation and performance.
@@ -35,3 +35,7 @@ The repository distinguishes established results, local derivations, computation
 ## Inverse cost and its obstruction
 
 [E38](BARRIERS/E38.md)–[E41](BARRIERS/E41.md): exact finite residue recurrence for minimum inverse length at prescribed odd count; subadditive upper bound 29/12 on the asymptotic worst unit-preserving cost per odd step; counting lower bound approximately 1.641794 > log2(3). Uniform contraction at large prescribed odd counts cannot hold. For sufficiently large endpoints, shortest inverse length minimizes the actual predecessor at fixed odd count. All results have explicit hypotheses; the conjecture remains OPEN.
+
+## Geodesic constraints on a least counterexample
+
+[E42](BARRIERS/E42.md) proves a bound on the inverse-cost deficit of forward prefixes, forcing long exact geodesic prefixes in a divergent least counterexample. [E43](BARRIERS/E43.md)–[E44](BARRIERS/E44.md) isolate the moving-endpoint gap: cheap inverse classes recur at record endpoints, but cannot occur infinitely often at any one fixed positive endpoint. [E45](BARRIERS/E45.md) explicitly excludes any initial odd valuation run whose first non-1 valuation is greater than 2. Experiments and independent witness replay are in PYTHON/ and EVIDENCE/. The conjecture remains OPEN.
