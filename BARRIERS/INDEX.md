@@ -47,3 +47,8 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E39 — Subadditive uniform cost](E39.md)
 - [E40 — Counting obstruction to uniformly contracting paths](E40.md)
 - [E41 — Shortest-length ancestor ordering](E41.md)
+
+- [E42 — Long geodesic prefixes](E42.md)
+- [E43 — Fixed and moving endpoints in 3-adic space](E43.md)
+- [E44 — Divergent record endpoints](E44.md)
+- [E45 — Forbidden initial valuation pattern](E45.md)
