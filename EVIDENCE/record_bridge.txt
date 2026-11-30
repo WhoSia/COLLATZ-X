@@ -1,0 +1,16 @@
+{'periodic_words': 2046, 'expanding_words': 411, 'transport_checks': 1233, 'record_suffix_checks': 107402, 'record_events': 13031}
+t,ballot_words,residues,min_positive_residue
+1,1,1,2
+2,2,2,2
+3,3,3,17
+4,7,6,20
+5,12,10,20
+6,30,22,161
+7,85,50,161
+8,173,104,161
+9,476,254,161
+10,961,538,182
+11,2652,1302,182
+12,8045,3202,206
+13,17637,7553,206
+14,51033,19206,233
