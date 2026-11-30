@@ -17,3 +17,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## Cross-count and variable-length coalescence
 
 `python PYTHON/cross_count.py --depth 18 --direct 7` and `python PYTHON/variable_length.py --depth 18 --direct 7` reproduce E36/E37. The symbolic ternary residue-tree union avoids enumerating all 6^k classes. Direct checks enumerate an entire lifted residue interval through depth 7.
+
+## Inverse odd-count cost
+
+`python PYTHON/inverse_cost.py --depth 12 --check 5` generates `EVIDENCE/inverse_cost.csv`; `python PYTHON/reverse_cover.py` independently checks all costs through depth 10 (236192 matches). `python PYTHON/cost_size.py` runs 1440 finite ordering comparisons. For contraction-class counts, iterate `table(12)` from inverse_cost and count finite costs <= `(3**t).bit_length()-1`; compare to `math.comb(K,t)`. The starred mode requires the last ancestor to be coprime to 3. All computations are exact integers except the displayed mean, and no Rust or Lean execution is claimed.
