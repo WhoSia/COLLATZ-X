@@ -33,3 +33,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## Finite branch check
 
 `python PYTHON/finite_check.py --limit 1048576` memoizes exact standard-Collatz stopping times and maximum excursions for every start below 2^20. The recorded result is 1,048,575 starts reaching 1; max stopping time 524 at 837799; max excursion 90,239,155,648 at 1,042,431. This is a finite verification only.
+
+## 2026-12-01: independent audit and bridge diagnostics
+
+Run `python PYTHON/audit_tree.py --depth 20` to reproduce `EVIDENCE/audit_tree.csv` (full parity-word enumeration, not prefix-pruned enumeration). Run `python PYTHON/record_bridge.py` to reproduce `EVIDENCE/record_bridge.txt` (rational periodic words, affine transport, actual coefficient records, coherent reverse residue classes). The output counts periodic WORDS, not distinct cycles. These tests are diagnostics, not a global proof.
