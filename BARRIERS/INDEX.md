@@ -67,3 +67,7 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E55 — Unique ladder fixed points and repetition bound](E55.md)
 - [E56 — Two-endpoint precision/gap dichotomy](E56.md)
 - [E57 — Split-coordinate countermodel with controlled correction](E57.md)
+
+- [E58 — Syracuse measure and reverse-ballot probability](E58.md)
+- [E59 — Disjoint escaping side trees](E59.md)
+- [E60 — Tao tightness and the inverse-tree quantifier gap](E60.md)
