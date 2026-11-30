@@ -57,7 +57,6 @@ def direct(k):
         if best>=n:surv+=1
     return base,surv
 
-
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--depth',type=int,default=18);p.add_argument('--direct',type=int,default=6);a=p.parse_args()
     print('depth,coefficient_count,equal_count,variable_count,modulus')
