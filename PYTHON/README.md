@@ -13,3 +13,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## Counted coalescence
 
 `python PYTHON/counted_coalescence.py --depth 18` reproduces E34/E35. Independent actual-orbit checks run through depth 12; symbolic enumeration through the requested depth. Memory grows exponentially. See `EVIDENCE/counted_coalescence.csv`.
+
+## Cross-count and variable-length coalescence
+
+`python PYTHON/cross_count.py --depth 18 --direct 7` and `python PYTHON/variable_length.py --depth 18 --direct 7` reproduce E36/E37. The symbolic ternary residue-tree union avoids enumerating all 6^k classes. Direct checks enumerate an entire lifted residue interval through depth 7.
