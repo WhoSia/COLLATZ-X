@@ -55,3 +55,7 @@ Every positive integer below 2^20 was checked by the memoized exact verifier in 
 ## Record gap rigidity
 
 [E54](BARRIERS/E54.md) characterizes first coefficient-record blocks; [E55](BARRIERS/E55.md) proves their distinct rational fixed points and bounds repeated blocks by integer divisibility. [E56](BARRIERS/E56.md) proves a precision-versus-gap restriction: full record convergence with bounded gaps is impossible on an actual infinite orbit. [E57](BARRIERS/E57.md) constructs a split-coordinate countermodel to deriving full convergence from scalar growth and correction bounds alone. Neither a global contradiction nor a proof of Collatz has been obtained.
+
+## Inverse-tree mass and the Tao gap
+
+[E58](BARRIERS/E58.md) independently reproduces the Syracuse-vs-ballot measure audit. [E59](BARRIERS/E59.md) constructs disjoint escaping side trees of a hypothetical divergent orbit and applies Krasikov–Lagarias's published bounds to every fixed minimum cutoff. [E60](BARRIERS/E60.md) isolates the uniform logarithmic-mass condition needed to contradict Tao. Power-law lower bounds alone do not yield the required contradiction; the conjecture remains OPEN.
