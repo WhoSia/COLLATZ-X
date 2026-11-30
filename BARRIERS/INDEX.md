@@ -52,3 +52,7 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E43 — Fixed and moving endpoints in 3-adic space](E43.md)
 - [E44 — Divergent record endpoints](E44.md)
 - [E45 — Forbidden initial valuation pattern](E45.md)
+
+- [E46 — Critical-length normal form](E46.md)
+- [E47 — One-step equal-count geodesic test](E47.md)
+- [E48 — Joint maximal-geodesic prefix tree](E48.md)
