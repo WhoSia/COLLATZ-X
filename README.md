@@ -23,3 +23,7 @@ The repository distinguishes established results, local derivations, computation
 ## Current result
 
 [E33 — CRT obstruction to fixed-depth bidirectional descent](BARRIERS/E33.md): local proof and 60 exact BFS checks; independent formalization and novelty audit pending. Reproduce the finite experiments with [PYTHON/README.md](PYTHON/README.md).
+
+## Further constraint on a least counterexample
+
+[E34](BARRIERS/E34.md) and [E35](BARRIERS/E35.md) derive a maximal-numerator condition in equal-length, equal-odd-count affine fibres, with a shift bound in terms of the number of even steps. Exact experiment: 7,495 coefficient survivors at depth 18 reduce to 6,104; independent implementations agree through depth 12. This is finite tail coverage, not a proof of Collatz. Novelty is not a research-selection criterion. See [DOCTRINE](DOCTRINE.md).
