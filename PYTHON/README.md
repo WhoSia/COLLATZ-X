@@ -21,3 +21,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## Inverse odd-count cost
 
 `python PYTHON/inverse_cost.py --depth 12 --check 5` generates `EVIDENCE/inverse_cost.csv`; `python PYTHON/reverse_cover.py` independently checks all costs through depth 10 (236192 matches). `python PYTHON/cost_size.py` runs 1440 finite ordering comparisons. For contraction-class counts, iterate `table(12)` from inverse_cost and count finite costs <= `(3**t).bit_length()-1`; compare to `math.comb(K,t)`. The starred mode requires the last ancestor to be coprime to 3. All computations are exact integers except the displayed mean, and no Rust or Lean execution is claimed.
+
+## Geodesic and paired-prefix certificates
+
+`python PYTHON/geodesic.py --limit 100001 --depth 10` reproduces the finite E42 comparison; the first line and ten data rows are in `EVIDENCE/geodesic.csv`. All 1,788 recovered smaller ancestors were replayed with the forward odd map. `python PYTHON/paired_prefix.py` verifies E45 over 250,000 starts n=3 mod 4 through 1,000,001: 124,999 excluded by the explicit identity, 125,001 permitted by this condition. Exact integer arithmetic. The mathematical arguments are separate from the finite checks.
