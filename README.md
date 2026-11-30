@@ -43,3 +43,7 @@ The repository distinguishes established results, local derivations, computation
 ## Critical inverse frontier and joint prefix constraints
 
 [E46](BARRIERS/E46.md) reduces all contracting variable-odd-count comparators to one exact critical length per odd count. [E47](BARRIERS/E47.md) reduces equal-count geodesicity to a single length-(k-1) residue test. [E48](BARRIERS/E48.md) combines these with E34 maximality; a depth-20 necessary sieve leaves 72,558 parity classes beginning 11, or 145,116 CRT classes after the mod-3 restriction. This is a substantial finite reduction, not a proof; the surviving paths remain the target of the next search. See `PYTHON/necessary_tree.py` and `EVIDENCE/necessary_tree.csv`.
+
+## Finite branch below 2^20
+
+Every positive integer below 2^20 was checked by the memoized exact verifier in [finite_check.py](PYTHON/finite_check.py); all 1,048,575 starts reach 1. Any hypothetical least counterexample must therefore be at least 2^20 and satisfy the E48 depth-20 necessary sieve, leaving 145,116 CRT classes modulo 3*2^20. This is a computational finite-range result, not a global proof.
