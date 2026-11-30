@@ -41,3 +41,7 @@ Run `python PYTHON/audit_tree.py --depth 20` to reproduce `EVIDENCE/audit_tree.c
 ## Record gap and precision diagnostics
 
 Run `python PYTHON/record_gaps.py` to reproduce `EVIDENCE/record_gaps.txt`: exact rational fixed points of 14,764 ladder words, 13,031 actual coefficient-record blocks, and the split-coordinate model. SHA-256 of executed script: fed41f1a61316fbc2edf2c9e9f583e3f4cf121880c956a1f40a07e578a489086. Remote source and output blob hashes match locally executed bytes. Independent cut-position enumeration checked lengths 1–10 separately.
+
+## Syracuse measure audit
+
+Run `python PYTHON/measure_audit.py` for the independently reproduced Claude report 03 table, stored in `EVIDENCE/measure_audit.csv`. The mod-9 distribution and ballot word weights are exact rationals; the distribution through depth 8 uses floating-point arithmetic. Haar normalization on the full ring and on units is reported separately. This is a distribution diagnostic, not a trajectory-wise convergence result.
