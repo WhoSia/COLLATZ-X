@@ -9,7 +9,7 @@ For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` f
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
-- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E45 research/error notebook and subsequent entries.
+- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E53 research/error notebook and subsequent entries.
 - THEORY/: lemmas and proof obligations.
 - PYTHON/: exact arithmetic experiments.
 - RUST/: independent computation and performance.
@@ -47,3 +47,7 @@ The repository distinguishes established results, local derivations, computation
 ## Finite branch below 2^20
 
 Every positive integer below 2^20 was checked by the memoized exact verifier in [finite_check.py](PYTHON/finite_check.py); all 1,048,575 starts reach 1. Any hypothetical least counterexample must therefore be at least 2^20 and satisfy the E48 depth-20 necessary sieve, leaving 145,116 CRT classes modulo 3*2^20. This is a computational finite-range result, not a global proof.
+
+## 2026-12-01 — Claude audit and moving-endpoint bridge
+
+[E49](BARRIERS/E49.md) independently reproduces the audited finite sieve and records the published Barina (2025) bound below 2^71 as external evidence. [E50](BARRIERS/E50.md) makes the rational/mixed-adic countermodel gate explicit. [E51](BARRIERS/E51.md) strengthens E44 to coherent reverse ballot paths at coefficient records. [E52](BARRIERS/E52.md) gives a conditional archimedean height obstruction to sufficiently fast 3-adic approximation to one fixed rational. [E53](BARRIERS/E53.md) proves nondecreasing inverse defect and identifies why local shortcut defects cannot simply be added. The missing link is to force a precision/height contradiction (or another globally compatible descent) for a single actual positive-integer orbit. The conjecture remains OPEN.
