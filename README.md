@@ -27,3 +27,7 @@ The repository distinguishes established results, local derivations, computation
 ## Further constraint on a least counterexample
 
 [E34](BARRIERS/E34.md) and [E35](BARRIERS/E35.md) derive a maximal-numerator condition in equal-length, equal-odd-count affine fibres, with a shift bound in terms of the number of even steps. Exact experiment: 7,495 coefficient survivors at depth 18 reduce to 6,104; independent implementations agree through depth 12. This is finite tail coverage, not a proof of Collatz. Novelty is not a research-selection criterion. See [DOCTRINE](DOCTRINE.md).
+
+## Variable-length descent
+
+[E36](BARRIERS/E36.md): allowing arbitrary odd counts at equal depth gave zero additional coverage through depth 18. [E37](BARRIERS/E37.md): allowing shorter comparator paths removes 24.64% of the E34 survivors at depth 18. Example: 287 and 273 reach 410 in nine and one steps respectively; 287 is the smallest nine-step predecessor. Reproduction and exact residue counts are under PYTHON/ and EVIDENCE/. The global proof remains open.
