@@ -4,6 +4,12 @@ import argparse
 from cross_count import u, inverse
 
 
+def critical_gap(s,t):
+    if t>s:return 0
+    if t==s:return 1
+    return (3**(s-t)).bit_length()
+
+
 def symbolic(depth):
     p=[3**i for i in range(depth+1)]
     first=[{} for _ in p]
@@ -36,7 +42,7 @@ def symbolic(depth):
                 if B!=mx[s][r]:continue
                 equal+=1
                 # For t<=s, the endpoint residue is fixed. Check shortest inverse word.
-                if any((l:=first[t].get(r%p[t])) is not None and 2**l*p[s]<2**k*p[t] for t in range(s+1)):continue
+                if any((l:=first[t].get(r%p[t])) is not None and l<=k-critical_gap(s,t) for t in range(s+1)):continue
                 surv+=p[k]-covered.get(r,0)*p[s]
         yield k,base*p[k],equal*p[k],surv,6**k
 
