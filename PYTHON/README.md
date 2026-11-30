@@ -29,3 +29,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## Critical frontier and necessary prefix tree
 
 `python PYTHON/necessary_tree.py --depth 20` reproduces the E48 maximal/geodesic tree counts and independently checks the final depth against all length-19 comparator words. Add `--survivors path.csv` to export the surviving n mod 2^depth classes. The depth-20 result is 72,558 classes beginning 11. `python PYTHON/variable_length.py --depth 18 --direct 7` now uses E46's exact `bit_length` critical-gap test; the integer condition is equivalent to the affine slope inequality. All implementation code remains Python; Rust and Lean have not yet been run in this environment.
+
+## Finite branch check
+
+`python PYTHON/finite_check.py --limit 1048576` memoizes exact standard-Collatz stopping times and maximum excursions for every start below 2^20. The recorded result is 1,048,575 starts reaching 1; max stopping time 524 at 837799; max excursion 90,239,155,648 at 1,042,431. This is a finite verification only.
