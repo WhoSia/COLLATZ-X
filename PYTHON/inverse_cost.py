@@ -54,6 +54,5 @@ def run(depth,check):
             mx=max(c);mn=min(c)
             print(f'{int(unit)},{t},{len(arr)},{mx},{mn},{sum(v*n for v,n in c.items())/sum(c.values()):.8f},{c[mx]},{arr.index(mx)}',flush=True)
 
-
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--depth',type=int,default=10);p.add_argument('--check',type=int,default=5);a=p.parse_args();run(a.depth,a.check)
