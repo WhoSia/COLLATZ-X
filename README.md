@@ -39,3 +39,7 @@ The repository distinguishes established results, local derivations, computation
 ## Geodesic constraints on a least counterexample
 
 [E42](BARRIERS/E42.md) proves a bound on the inverse-cost deficit of forward prefixes, forcing long exact geodesic prefixes in a divergent least counterexample. [E43](BARRIERS/E43.md)–[E44](BARRIERS/E44.md) isolate the moving-endpoint gap: cheap inverse classes recur at record endpoints, but cannot occur infinitely often at any one fixed positive endpoint. [E45](BARRIERS/E45.md) explicitly excludes any initial odd valuation run whose first non-1 valuation is greater than 2. Experiments and independent witness replay are in PYTHON/ and EVIDENCE/. The conjecture remains OPEN.
+
+## Critical inverse frontier and joint prefix constraints
+
+[E46](BARRIERS/E46.md) reduces all contracting variable-odd-count comparators to one exact critical length per odd count. [E47](BARRIERS/E47.md) reduces equal-count geodesicity to a single length-(k-1) residue test. [E48](BARRIERS/E48.md) combines these with E34 maximality; a depth-20 necessary sieve leaves 72,558 parity classes beginning 11, or 145,116 CRT classes after the mod-3 restriction. This is a substantial finite reduction, not a proof; the surviving paths remain the target of the next search. See `PYTHON/necessary_tree.py` and `EVIDENCE/necessary_tree.csv`.
