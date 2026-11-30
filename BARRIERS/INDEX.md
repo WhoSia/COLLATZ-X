@@ -36,3 +36,6 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E32 — Research evaluation](E32.md)
 
 - [E33 — Fixed-depth bidirectional obstruction](E33.md)
+
+- [E34 — Equal-slope coalescence and maximal numerator](E34.md)
+- [E35 — Shift bound and prefix closure](E35.md)
