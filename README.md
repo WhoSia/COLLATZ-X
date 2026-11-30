@@ -31,3 +31,7 @@ The repository distinguishes established results, local derivations, computation
 ## Variable-length descent
 
 [E36](BARRIERS/E36.md): allowing arbitrary odd counts at equal depth gave zero additional coverage through depth 18. [E37](BARRIERS/E37.md): allowing shorter comparator paths removes 24.64% of the E34 survivors at depth 18. Example: 287 and 273 reach 410 in nine and one steps respectively; 287 is the smallest nine-step predecessor. Reproduction and exact residue counts are under PYTHON/ and EVIDENCE/. The global proof remains open.
+
+## Inverse cost and its obstruction
+
+[E38](BARRIERS/E38.md)–[E41](BARRIERS/E41.md): exact finite residue recurrence for minimum inverse length at prescribed odd count; subadditive upper bound 29/12 on the asymptotic worst unit-preserving cost per odd step; counting lower bound approximately 1.641794 > log2(3). Uniform contraction at large prescribed odd counts cannot hold. For sufficiently large endpoints, shortest inverse length minimizes the actual predecessor at fixed odd count. All results have explicit hypotheses; the conjecture remains OPEN.
