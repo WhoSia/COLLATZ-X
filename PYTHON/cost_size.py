@@ -41,6 +41,5 @@ def verify():
     else:
         print('no counterexample in this limited search')
 
-
 if __name__=='__main__':
     verify()
