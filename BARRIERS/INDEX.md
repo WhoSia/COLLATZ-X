@@ -39,3 +39,6 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 
 - [E34 — Equal-slope coalescence and maximal numerator](E34.md)
 - [E35 — Shift bound and prefix closure](E35.md)
+
+- [E36 — Same-length cross-count negative result](E36.md)
+- [E37 — Variable-length coalescence](E37.md)
