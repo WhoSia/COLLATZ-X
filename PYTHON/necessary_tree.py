@@ -55,10 +55,11 @@ def direct_one_step_geodesics(k,maximal_states):
         shift=1<<j
         nxt=[]
         for s,B in states:
-            comp[s].add((2*B)%(3**s) if s else 0)
             nxt.append((s,B))
             nxt.append((s+1,3*B+shift))
         states=nxt
+    for s,B in states:
+        comp[s].add((2*B)%(3**s) if s else 0)
     good=[]
     for w,s,B in maximal_states:
         r=B%(3**s) if s else 0
