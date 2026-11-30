@@ -42,3 +42,8 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 
 - [E36 — Same-length cross-count negative result](E36.md)
 - [E37 — Variable-length coalescence](E37.md)
+
+- [E38 — Exact inverse odd-count cost](E38.md)
+- [E39 — Subadditive uniform cost](E39.md)
+- [E40 — Counting obstruction to uniformly contracting paths](E40.md)
+- [E41 — Shortest-length ancestor ordering](E41.md)
