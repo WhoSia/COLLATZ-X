@@ -67,7 +67,6 @@ def direct(k):
         if min(inverse(y,k))>=n: surv+=1
     return base,surv
 
-
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--depth',type=int,default=18);parser.add_argument('--direct',type=int,default=6);a=parser.parse_args()
     print('depth,coefficient_count,equal_count,cross_count,modulus')
