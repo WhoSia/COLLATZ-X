@@ -34,3 +34,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E30 — Bidirectional descent](E30.md)
 - [E31 — Residual classes](E31.md)
 - [E32 — Research evaluation](E32.md)
+
+- [E33 — Fixed-depth bidirectional obstruction](E33.md)
