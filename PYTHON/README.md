@@ -37,3 +37,7 @@ The sieve enumerates affine branch domains, applies congruence guards, and marks
 ## 2026-12-01: independent audit and bridge diagnostics
 
 Run `python PYTHON/audit_tree.py --depth 20` to reproduce `EVIDENCE/audit_tree.csv` (full parity-word enumeration, not prefix-pruned enumeration). Run `python PYTHON/record_bridge.py` to reproduce `EVIDENCE/record_bridge.txt` (rational periodic words, affine transport, actual coefficient records, coherent reverse residue classes). The output counts periodic WORDS, not distinct cycles. These tests are diagnostics, not a global proof.
+
+## Record gap and precision diagnostics
+
+Run `python PYTHON/record_gaps.py` to reproduce `EVIDENCE/record_gaps.txt`: exact rational fixed points of 14,764 ladder words, 13,031 actual coefficient-record blocks, and the split-coordinate model. SHA-256 of executed script: fed41f1a61316fbc2edf2c9e9f583e3f4cf121880c956a1f40a07e578a489086. Remote source and output blob hashes match locally executed bytes. Independent cut-position enumeration checked lengths 1–10 separately.
