@@ -78,3 +78,7 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## 2026-12-02 — arithmetic work after reality audit
 [E73](BARRIERS/E73.md) independently derives the previously noted fixed-prime-pool obstruction without a wave-height hypothesis (Verger-Gaugry v1 Conjecture 3.2). [E74](BARRIERS/E74.md) proves an integer LCM divisor bound and a linear lower bound on distinct prime factors inside a long wave. Related prior work identified; no novelty claim. Neither supplies a conflicting upper bound on unrestricted prime growth. The cycle track includes a local audit of Hercher's corrigendum, not a new cycle-length bound. Both branches remain OPEN.
+
+## DFS attack frontier and verification
+
+[Attack cards](RESEARCH/ATTACK_CARDS.md) maintain broad mathematical candidates while selecting depth-first proof work. [E75](BARRIERS/E75.md) derives an exact two-sided integer window modulus; [E76](BARRIERS/E76.md) proves a restricted growth/complexity obstruction for a divergent orbit with a limiting valuation mean; [E77](BARRIERS/E77.md) excludes balanced positive integer cycles by rotation numerator differences (known related high-cycle results, independently derived). No universal exclusion is established. The [Lean](LEAN/README.md) and [Rust](RUST/README.md) environments are pinned, with a read-only hosted workflow; kernel and compiler receipts remain pending. Both divergence and nontrivial cycles are OPEN.
