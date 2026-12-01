@@ -1,0 +1,4 @@
+python PYTHON/defect_weighted.py
+weighted_dp_checks=8188; brute_profile_tables=127
+primitive_rational_word_controls=930; clean_windows=17390; congruence_groups=14378; finite_capacity_checks=13950
+Exit 0. Fraction and integer arithmetic. Primitive oriented rational words, not distinct integer cycles.
