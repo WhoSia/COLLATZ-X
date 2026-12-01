@@ -1,0 +1,11 @@
+2026-12-01 local verification attempt
+Python finite replay:
+checked=250001; witnesses=125000
+Lean: BLOCKED (lake or Mathlib project missing)
+Rust: BLOCKED (rustc missing)
+gate_exit=1
+The toolchain discovery found no lean, lake, elan, rustc or cargo on PATH or in the filesystem search. GitHub and Zenodo DNS resolution failed. No kernel execution or Rust compilation occurred. Source drafts have not been verified. The finite Python replay is not a proof.
+Local Git blob hashes:
+E45.lean dc99098e89b61fc699942106ea010d0d2b946d3f
+e45_independent.rs 8390b011ce63004c3d8ae8c62de4c3364bdf0a41
+check_e45.py 28f7de476da0b47eb9beeef8323357976c6246ff
