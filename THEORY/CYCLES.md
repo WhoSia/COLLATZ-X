@@ -27,3 +27,6 @@ E77 gives an independent special-case balanced-cycle exclusion (related to Knigh
 
 ## Phase-weighted defect density (E79)
 Paper 113/v1 already proves a positive canonical-defect density. E79 improves its finite window capacity by weighting the positive defect count and terminal height jointly, retaining the number of mechanical rises. Under the same imported polynomial clean-height bound, the sufficient entropy condition improves to (B+1)[f J(rho/f)+rho ln 2]<ln 3 for rho<f/2 and an upper bound f on A/p-1. This does not exclude arbitrary unbalanced cycles. See ../BARRIERS/E79.md.
+
+## E80 — Complementary-factor barrier
+Paper 252/253 use integer comparisons of shifted shortcut states; at |h|<=1 the sign invariant excludes a nonperiodic resonant shift. E80 constructs primitive positive rational cycles with |h|<=2, nonzero integer comparison values in {-2,-1,1,2}, both signs, full complementary-factor divisibility, and arbitrarily large minimum. Their actual reduced denominator satisfies q>3 epsilon 2^m/(4+3 epsilon), and grows without bound along an explicit existence subsequence. Therefore the remaining divisor 2^L-3^K cannot be discarded. Next: genuine common-denominator constraints at crossing anchors and global propagation. Neither nontrivial positive integer cycles nor divergence is ruled out.
