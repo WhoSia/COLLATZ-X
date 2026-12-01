@@ -20,3 +20,7 @@ E74 also gives a lower bound on the number of primes in each wave of any hypothe
 ## DFS continuation: integer rotation swaps
 
 E77 gives an independent special-case balanced-cycle exclusion (related to Knight 2026 and Christoffel/high-cycle work): for two rotations differing at one internal cumulative exponent by d, the common denominator D must divide 2^d-1 if the cycle is integral. In the unit-spacing balanced case D=1, excluding primitive periods p>=2 by reduction modulo 8. This is an infinite restricted subclass, not a new general cycle lower bound. The next unresolved step is multiple cumulative-exponent defects and genuinely unbalanced cycles; their weighted differences need not be units. See RESEARCH/ATTACK_CARDS.md. Both universal branches remain open.
+
+## Beyond balanced cycles: E78
+
+[Discrepancy defect budget](../BARRIERS/E78.md) starts from the Christoffel extremal numerator and quantifies its gap for an unbalanced valuation word. For K internal prefix defects, the minimum rational cycle state obeys m < B*/D - K*3^(p-1)/(4D). The explicit rational word (1,1,3,2) has K=1 but no pair of rotations differing at exactly one internal prefix coordinate: E77's unit-swap method does not automatically cover this class. Neither a new integer-cycle lower bound nor universal exclusion is established. Next: combine denominator divisibility with the complete weighted defect profile, not only its count.
