@@ -1,0 +1,53 @@
+name: Verify mathematical lemmas
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'LEAN/**'
+      - 'RUST/**'
+      - 'PYTHON/check_e45.py'
+      - '.github/workflows/verify-lemmas.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned elan
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve and verify
+        working-directory: LEAN
+        run: |
+          set -euxo pipefail
+          lean --version
+          lake update
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD
+          sha256sum E45.lean lean-toolchain lake-manifest.json
+          lake env lean E45.lean 2>&1 | tee /tmp/e45-lean.log
+          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log; then exit 1; fi
+  rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Independent replay
+        working-directory: RUST
+        run: |
+          set -euxo pipefail
+          rustup toolchain install 1.85.1 --profile minimal
+          rustc --version
+          sha256sum e45_independent.rs
+          rustc --edition=2021 -O e45_independent.rs -o /tmp/e45
+          /tmp/e45
