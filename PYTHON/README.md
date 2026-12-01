@@ -60,3 +60,7 @@ Run `python PYTHON/amplitude_series.py`. The finite identities are checked on 5,
 
 ## Wave prime reuse
 Run `python PYTHON/wave_lcm.py` for E74. Exact output in EVIDENCE/wave_lcm.txt: 889 LCM checks and 650 small prime-factor checks. Uses only Python standard library, no floating point. This is a diagnostic of a general integer divisibility lemma, not a proof of Collatz or a test of a divergent orbit.
+
+## DFS arithmetic diagnostics
+
+Run `python PYTHON/window_coupling.py` and `python PYTHON/cycle_swaps.py`. Exact integer/rational arithmetic only. E75 output includes 207,963 integer anchor checks and 21,324 rational anchor checks; E77 output includes 11,790 mechanical rotation pairs and 244 independently enumerated primitive balanced words. The four source/output blobs match the locally executed files. These finite diagnostics are not proofs of unrestricted convergence or exclusion of nontrivial cycles.
