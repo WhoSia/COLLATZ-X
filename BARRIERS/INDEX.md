@@ -98,3 +98,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E78 — Discrepancy defect budget beyond balanced cycles](E78.md)
 
 - [E79 — Phase-weighted canonical-defect windows](E79.md)
+
+- [E80 — Resonant comparison integrality and arbitrarily high rational cycles](E80.md)
