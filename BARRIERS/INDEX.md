@@ -96,3 +96,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E77 — Rotation numerator swaps and balanced cycles](E77.md)
 
 - [E78 — Discrepancy defect budget beyond balanced cycles](E78.md)
+
+- [E79 — Phase-weighted canonical-defect windows](E79.md)
