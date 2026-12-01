@@ -57,3 +57,6 @@ Run `python PYTHON/frontier.py` to reproduce `EVIDENCE/frontier.txt`. Exact rati
 ## Amplitude and valuation-series diagnostics
 
 Run `python PYTHON/amplitude_series.py`. The finite identities are checked on 5,001 odd starts through 10,001 (153,400 nontrivial prefix checks), 9,840 periodic valuation words over {1,2,3}, and 1,024 terms of a sparse nonperiodic valuation word. The 819 expanding periodic words have negative rational fixed points. Rational continuation at z=1/3 equals -3n on each tested convergent orbit; the real series does not converge there. Source blob 94f010cdebd3cc57b174f7de53a1b1f705981443 and output blob 8fd0af5710a7723e0e94370b4501e94ff73b638c match the locally executed bytes. No divergent positive integer was simulated.
+
+## Wave prime reuse
+Run `python PYTHON/wave_lcm.py` for E74. Exact output in EVIDENCE/wave_lcm.txt: 889 LCM checks and 650 small prime-factor checks. Uses only Python standard library, no floating point. This is a diagnostic of a general integer divisibility lemma, not a proof of Collatz or a test of a divergent orbit.
