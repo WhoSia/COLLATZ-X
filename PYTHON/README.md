@@ -53,3 +53,7 @@ Run `python PYTHON/packing_bound.py` (standard library only, exact integer and F
 ## Normalized inverse frontier diagnostic
 
 Run `python PYTHON/frontier.py` to reproduce `EVIDENCE/frontier.txt`. Exact rational inverse shadow arithmetic checks 5,487 distinct layer states across s=1..9 and l<=s+9. Small nonnegative integer forward trajectories independently bound the integral-prefix lengths for bands R=2,3,4,8,16,32. This is a mixed-coordinate model diagnostic, not a test of a divergent positive integer. Source blob SHA e2534ff01f8da1254f7e865dc1ea6d70bf17150a and output blob SHA e74694a9586d50882383354784df263b2bf5b5e4 match locally executed bytes.
+
+## Amplitude and valuation-series diagnostics
+
+Run `python PYTHON/amplitude_series.py`. The finite identities are checked on 5,001 odd starts through 10,001 (153,400 nontrivial prefix checks), 9,840 periodic valuation words over {1,2,3}, and 1,024 terms of a sparse nonperiodic valuation word. The 819 expanding periodic words have negative rational fixed points. Rational continuation at z=1/3 equals -3n on each tested convergent orbit; the real series does not converge there. Source blob 94f010cdebd3cc57b174f7de53a1b1f705981443 and output blob 8fd0af5710a7723e0e94370b4501e94ff73b638c match the locally executed bytes. No divergent positive integer was simulated.
