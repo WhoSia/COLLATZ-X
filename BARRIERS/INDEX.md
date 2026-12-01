@@ -71,3 +71,8 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E58 — Syracuse measure and reverse-ballot probability](E58.md)
 - [E59 — Disjoint escaping side trees](E59.md)
 - [E60 — Tao tightness and the inverse-tree quantifier gap](E60.md)
+
+- [E61 — Recursive orbit packing](E61.md)
+- [E62 — Uniform reciprocal bound above 2^71](E62.md)
+- [E63 — Global geodesicity of a least divergent orbit](E63.md)
+- [E64 — Global inverse-frontier countermodel and mass gap](E64.md)
