@@ -24,3 +24,6 @@ E77 gives an independent special-case balanced-cycle exclusion (related to Knigh
 ## Beyond balanced cycles: E78
 
 [Discrepancy defect budget](../BARRIERS/E78.md) starts from the Christoffel extremal numerator and quantifies its gap for an unbalanced valuation word. For K internal prefix defects, the minimum rational cycle state obeys m < B*/D - K*3^(p-1)/(4D). The explicit rational word (1,1,3,2) has K=1 but no pair of rotations differing at exactly one internal prefix coordinate: E77's unit-swap method does not automatically cover this class. Neither a new integer-cycle lower bound nor universal exclusion is established. Next: combine denominator divisibility with the complete weighted defect profile, not only its count.
+
+## Phase-weighted defect density (E79)
+Paper 113/v1 already proves a positive canonical-defect density. E79 improves its finite window capacity by weighting the positive defect count and terminal height jointly, retaining the number of mechanical rises. Under the same imported polynomial clean-height bound, the sufficient entropy condition improves to (B+1)[f J(rho/f)+rho ln 2]<ln 3 for rho<f/2 and an upper bound f on A/p-1. This does not exclude arbitrary unbalanced cycles. See ../BARRIERS/E79.md.
