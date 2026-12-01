@@ -89,3 +89,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## Literature-first defect capacity
 [E79](BARRIERS/E79.md) improves the finite capacity calculation in rStation Paper 113 using a joint weighted count of terminal height and positive defect sites. The sufficient entropy range is stronger under the same polynomial clean-height premise. Exact diagnostics pass; neither universal branch is resolved.
+
+## E80 — Comparison integrality does not imply cycle integrality
+[E80](BARRIERS/E80.md) gives explicit primitive positive rational cycles of unbounded minimum satisfying the width-two resonant integer-comparison conditions, and a denominator-growth bound for the construction. It isolates why the complementary-factor cancellation of the recent signed-window method is not sufficient. Exact tests passed; no resolution of either branch is claimed.
