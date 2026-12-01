@@ -15,3 +15,9 @@ Objective: prove or disprove ordinary Collatz, both divergent positive orbits an
 Selection rule: breadth-first maintain and periodically refresh candidates; depth-first pursue one concrete mathematical chain until proof, explicit obstruction, or a precisely stated dependency. Revisit alternate paths when stuck, without requiring novelty or accepting any review uncritically. Always inspect held primary text where available, mark abstract-only reads, and request missing relevant papers in the ONE existing Drive ledger. No invented proof scores; use the audit rubric and qualitative evidence.
 
 Current DFS: A -> C. E75–E77 actual derivations and finite diagnostics. Next C: examine high-cycle and beyond-balanced rotation exclusions, then A/F: controlled approximations and Subspace theorem. Both universal branches remain OPEN.
+
+## 2026-12-02 continuation
+
+- C: Halbeisen–Hungerbühler (1997), Lemmas 4–5 and Corollary 1, and Fernández–Ibáñez (2026), Theorem 7.3 and Section 8, give the extremal framework. E78 quantifies the discrepancy deficit; exact rational control shows E77 does not automatically extend even to one defect. Next: D-divisibility versus weighted defects, or a sharper primary high-cycle theorem. Knight full text unavailable in this session; only excerpts checked.
+- A: literature-first follow-up to Dubickas. rStation paper 173 reports superlinear complexity for rational aperiodic trajectories; post 105 reports a slope improvement via Bugeaud–Kim. These are unrefereed claims, not verified bounds. Full primary arguments required before adoption. Continue independent search for proof and publication status.
+- Verification: E45 hosted full-Mathlib kernel pass and pinned Rust 1.85.1 pass verified at Actions run 46684222676. E55/E75 cross-references and E77 external audit evidence recorded.
