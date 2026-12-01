@@ -1,0 +1,3 @@
+mechanical rotation pairs checked: 11790
+positive rational, unit-spacing primitive words excluded as integers: 4746
+independently enumerated primitive balanced words: 244
