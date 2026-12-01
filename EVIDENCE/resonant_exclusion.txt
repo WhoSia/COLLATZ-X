@@ -1,0 +1,7 @@
+python PYTHON/resonant_exclusion.py
+certified approximation p/q=8573543875303/5409303924479; denominator cap=4000000000000; m<= 45
+parameter_pairs=252; positive_denominators=145; full_integer=0
+candidates=0; integer=0; min_q=None; witness=None
+Exit 0. All numerical certificate checks use exact Fraction/integer arithmetic. Global finite reduction uses E81 proof and published Matveev theorem, not a finite-test extrapolation.
+Executed source SHA256 325c096cd12bccb8a791901f34b225c42f4f435894febe12cf07d6f9277e40f4
+Executed source git blob 55756e45a118939bc59e2ee189be4201b7d09447
