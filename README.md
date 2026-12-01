@@ -9,7 +9,7 @@ For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` f
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
-- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E67 research/error notebook and subsequent entries.
+- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E71 research/error notebook and subsequent entries.
 - THEORY/: lemmas and proof obligations.
 - PYTHON/: exact arithmetic experiments.
 - RUST/: independent computation and performance.
@@ -67,3 +67,7 @@ Every positive integer below 2^20 was checked by the memoized exact verifier in 
 ## Canonical amplitude and global inverse-frontier rigidity
 
 [E65](BARRIERS/E65.md) defines a finite asymptotic amplitude on a hypothetical divergent component and minimizes it to obtain exact global noncontracting comparator slopes without the external numerical verification floor. [E66](BARRIERS/E66.md) proves eventual stabilization of each bounded relative-slope band and coercivity of the limiting inverse-cost profile. [E67](BARRIERS/E67.md) shows why the split-coordinate model also survives this stronger finite-band pair condition for bands with known finite-shadow convergence. The remaining task is to force a contradiction using a genuine positive-integer orbit. No solution claimed.
+
+## Valuation series and the integer height obstruction
+
+[E68](BARRIERS/E68.md) gives an exact nonnegative penalty formula for the amplitude defect. [E69](BARRIERS/E69.md) evaluates the same valuation generating series at 1/3 in Q_2 and R: real convergence is equivalent to divergence of an actual positive integer orbit. [E70](BARRIERS/E70.md) uses the cited Bell–Smertnig theorem to characterize eventual periodicity by D-finiteness, rationality or algebraicity of the series. [E71](BARRIERS/E71.md) provides a sparse nonperiodic formal word with dual convergence but an irrational 2-adic start, and a height constraint for actual all-one runs. Forcing analytic regularity or an incompatible integer height bound remains open; nontrivial cycles remain separate. No solution claimed.
