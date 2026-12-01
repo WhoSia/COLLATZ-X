@@ -49,3 +49,7 @@ Run `python PYTHON/measure_audit.py` for the independently reproduced Claude rep
 ## Uniform orbit packing certificate
 
 Run `python PYTHON/packing_bound.py` (standard library only, exact integer and Fraction arithmetic). The two implementations agree on all 1,202 recurrence entries through k=600; 16,380 finite affine shift replay checks pass. The finite rational subtotal plus the analytic geometric tail is strictly below 19/20. This is an upper bound on the reciprocal sum of distinct odd orbit values above 2^71, not a simulation of a divergent trajectory. Exact output: `EVIDENCE/packing_bound.txt`. Source blob SHA 0f1bd054d09a16231f68a60e96307f4f3f6fe9ad; output blob SHA d806f55b5cf92d13b3ea5d720613f438751dd2ce; both match local execution.
+
+## Normalized inverse frontier diagnostic
+
+Run `python PYTHON/frontier.py` to reproduce `EVIDENCE/frontier.txt`. Exact rational inverse shadow arithmetic checks 5,487 distinct layer states across s=1..9 and l<=s+9. Small nonnegative integer forward trajectories independently bound the integral-prefix lengths for bands R=2,3,4,8,16,32. This is a mixed-coordinate model diagnostic, not a test of a divergent positive integer. Source blob SHA e2534ff01f8da1254f7e865dc1ea6d70bf17150a and output blob SHA e74694a9586d50882383354784df263b2bf5b5e4 match locally executed bytes.
