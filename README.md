@@ -9,7 +9,7 @@ For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` f
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
-- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E64 research/error notebook and subsequent entries.
+- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E67 research/error notebook and subsequent entries.
 - THEORY/: lemmas and proof obligations.
 - PYTHON/: exact arithmetic experiments.
 - RUST/: independent computation and performance.
@@ -63,3 +63,7 @@ Every positive integer below 2^20 was checked by the memoized exact verifier in 
 ## Uniform reciprocal packing and global least-divergent geodesicity
 
 [E61](BARRIERS/E61.md) gives a recursive interval packing bound for one injective orbit. [E62](BARRIERS/E62.md) certifies a reciprocal sum below 19/20 for distinct odd orbit values above 2^71. Combined with the published external verification floor, [E63](BARRIERS/E63.md) proves zero equal-odd-count inverse deficit at **every** prefix of a hypothetical least divergent orbit, maximality at every prefix, and H_s→+∞. [E64](BARRIERS/E64.md) shows why the relaxed mixed-adic constraints and relative linear side-tree mass alone still do not contradict divergence. The positive-integer diagonal constraint remains essential. No solution claimed.
+
+## Canonical amplitude and global inverse-frontier rigidity
+
+[E65](BARRIERS/E65.md) defines a finite asymptotic amplitude on a hypothetical divergent component and minimizes it to obtain exact global noncontracting comparator slopes without the external numerical verification floor. [E66](BARRIERS/E66.md) proves eventual stabilization of each bounded relative-slope band and coercivity of the limiting inverse-cost profile. [E67](BARRIERS/E67.md) shows why the split-coordinate model also survives this stronger finite-band pair condition for bands with known finite-shadow convergence. The remaining task is to force a contradiction using a genuine positive-integer orbit. No solution claimed.
