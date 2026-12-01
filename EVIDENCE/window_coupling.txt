@@ -1,0 +1,7 @@
+actual initial values: 1001
+integer CRT anchor checks: 207963
+distinct two-sided word classes: 4470
+classes with distinct anchors: 632
+adjacent distinct anchors checked: 6702
+signed rational periodic words checked: 3279
+rational CRT anchor checks: 21324
