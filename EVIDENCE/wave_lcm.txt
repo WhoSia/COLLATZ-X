@@ -1,0 +1,16 @@
+LCM exact checks: 889
+prime-count checks: 650
+k,minimum observed prime count among odd q<=99
+2,2
+3,4
+4,5
+5,7
+6,8
+7,10
+8,12
+9,13
+10,16
+11,17
+12,18
+13,20
+14,24
