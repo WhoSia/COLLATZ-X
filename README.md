@@ -92,3 +92,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E80 — Comparison integrality does not imply cycle integrality
 [E80](BARRIERS/E80.md) gives explicit primitive positive rational cycles of unbounded minimum satisfying the width-two resonant integer-comparison conditions, and a denominator-growth bound for the construction. It isolates why the complementary-factor cancellation of the recent signed-window method is not sufficient. Exact tests passed; no resolution of either branch is claimed.
+
+## E81 — complete classification of the E80 control family
+[E81](BARRIERS/E81.md) excludes every positive member of the E80 two-parameter family as an integer cycle using Matveev power separation and a certified finite rational calculation. The rational comparison barrier survives. No arbitrary width-two cycle or general divergence exclusion is claimed.
