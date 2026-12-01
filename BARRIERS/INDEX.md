@@ -80,3 +80,8 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E65 — Minimum asymptotic amplitude](E65.md)
 - [E66 — Saturation and coercivity of the normalized inverse frontier](E66.md)
 - [E67 — Mixed-coordinate finite-band obstruction](E67.md)
+
+- [E68 — Amplitude defect and nonminimal valuation penalty](E68.md)
+- [E69 — One valuation series at the real and 2-adic places](E69.md)
+- [E70 — D-finiteness dichotomy](E70.md)
+- [E71 — Sparse valuation word and rational height obstruction](E71.md)
