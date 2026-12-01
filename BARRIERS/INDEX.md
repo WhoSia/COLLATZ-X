@@ -100,3 +100,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E79 — Phase-weighted canonical-defect windows](E79.md)
 
 - [E80 — Resonant comparison integrality and arbitrarily high rational cycles](E80.md)
+
+- [E81 — Complete exclusion of the E80 resonant family](E81.md)
