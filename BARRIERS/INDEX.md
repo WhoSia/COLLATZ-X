@@ -87,3 +87,6 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E71 — Sparse valuation word and rational height obstruction](E71.md)
 
 - [E72 — Split-coordinate meta-barrier (scope-limited)](E72.md)
+
+- [E73 — Fixed-prime-pool obstruction without bounded wave height](E73.md)
+- [E74 — Prime reuse and linear wave prime-pool bound](E74.md)
