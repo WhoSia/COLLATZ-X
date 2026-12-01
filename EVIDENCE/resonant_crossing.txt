@@ -1,0 +1,12 @@
+python PYTHON/resonant_crossing.py
+r=0 m=4 period=20 denominator_bits=9 min=2.03728814 eps=0.28808594
+r=1 m=14 period=64 denominator_bits=30 min=4.39592775 eps=0.18816974
+r=5 m=53 period=238 denominator_bits=116 min=11.00943022 eps=0.084781859
+r=20 m=198 period=888 denominator_bits=442 min=6.49974335 eps=0.13576222
+r=50 m=488 period=2188 denominator_bits=1092 min=3.43919415 eps=0.22936186
+r=100 m=972 period=4356 denominator_bits=2173 min=5.14125498 eps=0.16579377
+cases=301; sites=662408; best_floor=326.85990317 at r=18,m=179,period=802,denominator_bits=393,eps=0.0031055393
+All assertions use exact integer/Fraction arithmetic. Display decimals only.
+Exit 0.
+Local source SHA256 2d4fa3b124ad8eb9dea685b49478da5e896dd229b632d9338b38c77ec9f38dd2
+Local git blob 19a67152b58c0ee3379168a10966504811b1dc06
