@@ -4,6 +4,8 @@ Independent, AI-assisted mathematical research on the Collatz conjecture.
 
 **Status: OPEN. No proof or disproof is claimed.**
 
+Two independent obligations remain open: exclude divergent positive orbits, and exclude nontrivial positive cycles. Neither has a complete proof route here. [Cycle track](THEORY/CYCLES.md). [Reality audit and superseding evaluations](RESEARCH/REALITY_AUDIT_05.md). Legacy PROVED labels designate unrefereed derivations, not kernel-checked proofs; see DOCTRINE.
+
 For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` for odd n. The objective is to prove that every positive integer reaches 1, or to produce a rigorously verified counterexample.
 
 ## Research map
@@ -42,7 +44,7 @@ The repository distinguishes established results, local derivations, computation
 
 ## Critical inverse frontier and joint prefix constraints
 
-[E46](BARRIERS/E46.md) reduces all contracting variable-odd-count comparators to one exact critical length per odd count. [E47](BARRIERS/E47.md) reduces equal-count geodesicity to a single length-(k-1) residue test. [E48](BARRIERS/E48.md) combines these with E34 maximality; a depth-20 necessary sieve leaves 72,558 parity classes beginning 11, or 145,116 CRT classes after the mod-3 restriction. This is a substantial finite reduction, not a proof; the surviving paths remain the target of the next search. See `PYTHON/necessary_tree.py` and `EVIDENCE/necessary_tree.csv`.
+[E46](BARRIERS/E46.md) reduces all contracting variable-odd-count comparators to one exact critical length per odd count. [E47](BARRIERS/E47.md) reduces equal-count geodesicity to a single length-(k-1) residue test. [E48](BARRIERS/E48.md) combines these with E34 maximality; a depth-20 necessary sieve leaves 72,558 parity classes beginning 11, or 145,116 CRT classes after the mod-3 restriction. This is a finite diagnostic reduction in residue-class count, not a demonstrated reduction in proof difficulty; the surviving paths remain the target of the next search. See `PYTHON/necessary_tree.py` and `EVIDENCE/necessary_tree.csv`.
 
 ## Finite branch below 2^20
 
@@ -66,8 +68,10 @@ Every positive integer below 2^20 was checked by the memoized exact verifier in 
 
 ## Canonical amplitude and global inverse-frontier rigidity
 
-[E65](BARRIERS/E65.md) defines a finite asymptotic amplitude on a hypothetical divergent component and minimizes it to obtain exact global noncontracting comparator slopes without the external numerical verification floor. [E66](BARRIERS/E66.md) proves eventual stabilization of each bounded relative-slope band and coercivity of the limiting inverse-cost profile. [E67](BARRIERS/E67.md) shows why the split-coordinate model also survives this stronger finite-band pair condition for bands with known finite-shadow convergence. The remaining task is to force a contradiction using a genuine positive-integer orbit. No solution claimed.
+[E65](BARRIERS/E65.md) defines a finite asymptotic amplitude on a hypothetical divergent component and minimizes it to obtain exact global noncontracting comparator slopes without the external numerical verification floor. [E66](BARRIERS/E66.md) proves eventual stabilization of each bounded relative-slope band and coercivity of the limiting inverse-cost profile. [E67](BARRIERS/E67.md) shows why the split-coordinate model also survives this stronger finite-band pair condition for bands with known finite-shadow convergence. The resulting divergence-exclusion targets are equivalent reformulations when the full divergence conditions are retained. No easier sufficient problem has been established. No solution claimed.
 
 ## Valuation series and the integer height obstruction
 
 [E68](BARRIERS/E68.md) gives an exact nonnegative penalty formula for the amplitude defect. [E69](BARRIERS/E69.md) evaluates the same valuation generating series at 1/3 in Q_2 and R: real convergence is equivalent to divergence of an actual positive integer orbit. [E70](BARRIERS/E70.md) uses the cited Bell–Smertnig theorem to characterize eventual periodicity by D-finiteness, rationality or algebraicity of the series. [E71](BARRIERS/E71.md) provides a sparse nonperiodic formal word with dual convergence but an irrational 2-adic start, and a height constraint for actual all-one runs. Forcing analytic regularity or an incompatible integer height bound remains open; nontrivial cycles remain separate. No solution claimed.
+
+The current work is focused on arithmetic tools that couple integer height and local divisibility, and on auditable verification rather than additional equivalent reformulations. See [Diophantine literature audit](LITERATURE/DIOPHANTINE_AUDIT.md).
