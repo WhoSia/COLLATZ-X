@@ -82,3 +82,7 @@ The current work is focused on arithmetic tools that couple integer height and l
 ## DFS attack frontier and verification
 
 [Attack cards](RESEARCH/ATTACK_CARDS.md) maintain broad mathematical candidates while selecting depth-first proof work. [E75](BARRIERS/E75.md) derives an exact two-sided integer window modulus; [E76](BARRIERS/E76.md) proves a restricted growth/complexity obstruction for a divergent orbit with a limiting valuation mean; [E77](BARRIERS/E77.md) excludes balanced positive integer cycles by rotation numerator differences (known related high-cycle results, independently derived). No universal exclusion is established. The [Lean](LEAN/README.md) and [Rust](RUST/README.md) environments are pinned, with a read-only hosted workflow; kernel and compiler receipts remain pending. Both divergence and nontrivial cycles are OPEN.
+
+## 2026-12-02 — verified formal lemma and discrepancy defects
+
+[E45](BARRIERS/E45.md)'s exact parameterized coalescence theorem now passes the hosted Lean 4.19.0 kernel with full Mathlib import and the independent pinned Rust 1.85.1 replay passes (250001 starts, 125000 witnesses). [E78](BARRIERS/E78.md) quantifies unbalanced-word deviation from the known Christoffel cycle extremum and records a rational obstruction to automatic extension of the E77 swap argument. Both universal branches remain OPEN.
