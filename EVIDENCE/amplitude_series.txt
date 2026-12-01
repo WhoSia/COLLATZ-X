@@ -1,0 +1,8 @@
+positive odd starts reaching 1: 5001
+exact finite prefix identities: 153400
+rational continuation values equal -3n: 5001
+periodic words replayed: 9840
+expanding words with identical real and 2-adic rational sums: 819
+sparse word prefix identities: 1024
+sparse word: first checked gaps k=2..9
+sparse word is an analytic model, not an integer orbit
