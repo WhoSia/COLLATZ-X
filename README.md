@@ -9,7 +9,7 @@ For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` f
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
-- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E53 research/error notebook and subsequent entries.
+- [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E64 research/error notebook and subsequent entries.
 - THEORY/: lemmas and proof obligations.
 - PYTHON/: exact arithmetic experiments.
 - RUST/: independent computation and performance.
@@ -59,3 +59,7 @@ Every positive integer below 2^20 was checked by the memoized exact verifier in 
 ## Inverse-tree mass and the Tao gap
 
 [E58](BARRIERS/E58.md) independently reproduces the Syracuse-vs-ballot measure audit. [E59](BARRIERS/E59.md) constructs disjoint escaping side trees of a hypothetical divergent orbit and applies Krasikov–Lagarias's published bounds to every fixed minimum cutoff. [E60](BARRIERS/E60.md) isolates the uniform logarithmic-mass condition needed to contradict Tao. Power-law lower bounds alone do not yield the required contradiction; the conjecture remains OPEN.
+
+## Uniform reciprocal packing and global least-divergent geodesicity
+
+[E61](BARRIERS/E61.md) gives a recursive interval packing bound for one injective orbit. [E62](BARRIERS/E62.md) certifies a reciprocal sum below 19/20 for distinct odd orbit values above 2^71. Combined with the published external verification floor, [E63](BARRIERS/E63.md) proves zero equal-odd-count inverse deficit at **every** prefix of a hypothetical least divergent orbit, maximality at every prefix, and H_s→+∞. [E64](BARRIERS/E64.md) shows why the relaxed mixed-adic constraints and relative linear side-tree mass alone still do not contradict divergence. The positive-integer diagonal constraint remains essential. No solution claimed.
