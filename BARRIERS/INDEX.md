@@ -94,3 +94,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E75 — Two-sided integer windows](E75.md)
 - [E76 — Growth versus valuation-word complexity](E76.md)
 - [E77 — Rotation numerator swaps and balanced cycles](E77.md)
+
+- [E78 — Discrepancy defect budget beyond balanced cycles](E78.md)
