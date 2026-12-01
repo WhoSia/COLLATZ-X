@@ -45,3 +45,7 @@ Run `python PYTHON/record_gaps.py` to reproduce `EVIDENCE/record_gaps.txt`: exac
 ## Syracuse measure audit
 
 Run `python PYTHON/measure_audit.py` for the independently reproduced Claude report 03 table, stored in `EVIDENCE/measure_audit.csv`. The mod-9 distribution and ballot word weights are exact rationals; the distribution through depth 8 uses floating-point arithmetic. Haar normalization on the full ring and on units is reported separately. This is a distribution diagnostic, not a trajectory-wise convergence result.
+
+## Uniform orbit packing certificate
+
+Run `python PYTHON/packing_bound.py` (standard library only, exact integer and Fraction arithmetic). The two implementations agree on all 1,202 recurrence entries through k=600; 16,380 finite affine shift replay checks pass. The finite rational subtotal plus the analytic geometric tail is strictly below 19/20. This is an upper bound on the reciprocal sum of distinct odd orbit values above 2^71, not a simulation of a divergent trajectory. Exact output: `EVIDENCE/packing_bound.txt`. Source blob SHA 0f1bd054d09a16231f68a60e96307f4f3f6fe9ad; output blob SHA d806f55b5cf92d13b3ea5d720613f438751dd2ce; both match local execution.
