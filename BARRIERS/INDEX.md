@@ -1,6 +1,6 @@
 # Error and research notebook
 
-Permanent identifiers, not research-round numbers. E01–E32 reconstructed from the 2026-11-30 discussion; not a verbatim transcript. Each note distinguishes its logical scope and audit status. Later entries must preserve this history.
+Permanent identifiers, not research-round numbers. E01–E32 reconstructed from the 2026-11-30 discussion; not a verbatim transcript. Each note distinguishes its logical scope and audit status. Later entries must preserve this history. All legacy PROVED statuses are unrefereed derivations unless a specific kernel-check receipt exists. Historical numerical evaluations are superseded by RESEARCH/REALITY_AUDIT_05.md; see DOCTRINE. E68–E71 are preserved, and the requested meta-barrier is E72.
 
 - [E01 — Fixed-depth descent](E01.md)
 - [E02 — Residue-weighted ranking](E02.md)
@@ -85,3 +85,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E69 — One valuation series at the real and 2-adic places](E69.md)
 - [E70 — D-finiteness dichotomy](E70.md)
 - [E71 — Sparse valuation word and rational height obstruction](E71.md)
+
+- [E72 — Split-coordinate meta-barrier (scope-limited)](E72.md)
