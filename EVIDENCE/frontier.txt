@@ -1,0 +1,14 @@
+R,max_actual_prefix_p
+2,7
+3,11
+4,13
+8,17
+16,23
+32,73
+visited distinct layer states: 5487
+R, hits, distinct offset pairs: 2 27 3
+R, hits, distinct offset pairs: 3 44 5
+R, hits, distinct offset pairs: 4 69 7
+R, hits, distinct offset pairs: 8 148 15
+R, hits, distinct offset pairs: 16 288 25
+R, hits, distinct offset pairs: 32 509 37
