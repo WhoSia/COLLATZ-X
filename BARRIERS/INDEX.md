@@ -76,3 +76,7 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E62 — Uniform reciprocal bound above 2^71](E62.md)
 - [E63 — Global geodesicity of a least divergent orbit](E63.md)
 - [E64 — Global inverse-frontier countermodel and mass gap](E64.md)
+
+- [E65 — Minimum asymptotic amplitude](E65.md)
+- [E66 — Saturation and coercivity of the normalized inverse frontier](E66.md)
+- [E67 — Mixed-coordinate finite-band obstruction](E67.md)
