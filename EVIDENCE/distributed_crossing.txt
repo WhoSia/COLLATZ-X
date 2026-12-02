@@ -1,0 +1,7 @@
+python PYTHON/distributed_crossing.py
+approximation=18340740190704/11571718688839; L_initial_cap=10000000000000; H_cap_bits=143; L_final_cap=432
+r_checked=20; within_bound=19; integer=0; sites=8628; complexity_checks=146
+controls=150; sites=494064; complexity_checks=1194; best_r=89; period=3880; min=16401.93449706; q_bits=1933; height_ratio=333.65523630
+Exit 0. Exact integer/Fraction arithmetic, display decimals only. Infinite proof is E82, not extrapolation.
+Executed source SHA256 c9b4f40949f1309422a1dd23bf3d07e1ac08a384209e832637a4a89f55300a44
+Executed source git blob cafc0e51c0c175a717d800cf808c0fadf5aa48d1 (matches GitHub).
