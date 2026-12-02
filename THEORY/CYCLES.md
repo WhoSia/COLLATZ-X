@@ -33,3 +33,6 @@ Paper 252/253 use integer comparisons of shifted shortcut states; at |h|<=1 the 
 
 ## E81 — All parameters in the E80 family excluded
 The E80 long odd run and bounded affine correction imply epsilon < (3/2)2^(-m) for any integral member. Matveev bounds m<10^12; exact rational logarithm enclosures reduce m<=45. Of 252 remaining parameter pairs, 145 have positive d, none satisfy the necessary inequality; direct denominator calculation agrees. Complete restricted family classification, no general cycle exclusion. Transfer target: bound affine correction and find long forced repeated blocks for general resonant anchors, or find another independent arithmetic condition. Do not optimize an already excluded family.
+
+## E82 — Bounded-run distributed comparison family
+A mechanically distributed version of E80 has all odd runs <=13, |h|<=2 and integral nonzero Z with |Z|<=2, arbitrarily high rational minima and uniform max/min<2^54. Its parity complexity C(n)<=5n+150. Whenever C(n)<P for a primitive rational cycle of period P and denominator q, q(max-min)>=2^n by common-word transport. Matveev plus the height cap gives L<10^13 under q=1; exact rational approximation reduces L<=432, with 19 admissible cases, zero integral. Entire defined family excluded, but arbitrary arrangements or high-complexity words remain open. See E82.
