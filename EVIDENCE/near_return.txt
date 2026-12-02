@@ -1,0 +1,18 @@
+python PYTHON/near_return.py
+D=0 determinant_cap=1102 lattice_pairs=406 retained=104
+  first_odd_count=72057431991 first_shortcut_length=114208327604 det=43 gap=5.51089009577e-12
+D=1 determinant_cap=1102 lattice_pairs=406 retained=104
+  first_odd_count=72057431991 first_shortcut_length=114208327604 det=43 gap=5.51089009577e-12
+D=1024 determinant_cap=1102 lattice_pairs=406 retained=104
+  first_odd_count=72057431991 first_shortcut_length=114208327604 det=43 gap=5.51089009577e-12
+D=1048576 determinant_cap=1102 lattice_pairs=406 retained=104
+  first_odd_count=72057431991 first_shortcut_length=114208327604 det=43 gap=5.51089009577e-12
+D=1073741824 determinant_cap=1106 lattice_pairs=408 retained=105
+  first_odd_count=72057431991 first_shortcut_length=114208327604 det=43 gap=5.51089009577e-12
+D=1099511627776 determinant_cap=4736 lattice_pairs=1750 retained=1443
+  first_odd_count=397573379 first_shortcut_length=630138897 det=826 gap=1.05843488432e-10
+independent_small_lattice_cases= 72
+actual_segment_interval_checks= 7096
+Exit 0. Exact Fraction/integer arithmetic except displayed gap decimals.
+Executed source SHA256 cdc5783d6afb4b267d2afa6916d77366967d3f5f28e3f899755b409078200128
+Executed source git blob 2c42836b9ff6d1f405979f7d8033845c0c316f46
