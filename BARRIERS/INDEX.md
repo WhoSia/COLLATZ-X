@@ -106,3 +106,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E82 — Distributed resonant crossings: bounded runs and complete family exclusion](E82.md)
 
 - [E83 — Exact lattice filter for high-floor near returns](E83.md)
+
+- [E84 — Sliding-window multiplicative independence at density one](E84.md)
