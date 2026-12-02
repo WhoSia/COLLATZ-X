@@ -1,0 +1,11 @@
+python PYTHON/local_rank.py
+distinct_prefixes= 557
+affine_pair_checks=136709
+window_gcd_checks=123530
+certified_windows=45243
+exact_rank_checks=19192
+exception_count_checks=16608
+All assertions passed. No divergent orbit assumed in finite diagnostics.
+Exit 0.
+Executed source SHA256 a8bf5fd46b1ae281b064864c2bbb348f551b8fabeb82005ec0cf1139a1654f6f
+Executed source git blob 02a52fe9afdaa611952e69734cd53c67f0e96aab
