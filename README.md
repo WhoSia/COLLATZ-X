@@ -98,3 +98,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E82 — Bounded-run comparison family
 [E82](BARRIERS/E82.md) distributes the long E80 odd run among mechanical short blocks, preserving integer comparison conditions at arbitrarily high rational minima. A repeated-window denominator bound, uniform height cap and certified arithmetic exclude the entire mechanically distributed family as integer cycles. No arbitrary cycle or divergent orbit exclusion claimed.
+
+## E83 — Actual high-floor near returns
+[E83](BARRIERS/E83.md) gives an exact determinant-lattice certificate for additive near returns and a general nonresonant fixed rational ratio bound. Under the published 2^71 floor, displacement <=2^30 requires at least 114208327604 shortcut steps. The zero-displacement clock is known; this is an independent certificate and restricted extension, not a new best cycle bound or a universal exclusion. No forced recurrence theorem established.
