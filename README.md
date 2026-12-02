@@ -101,3 +101,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E83 — Actual high-floor near returns
 [E83](BARRIERS/E83.md) gives an exact determinant-lattice certificate for additive near returns and a general nonresonant fixed rational ratio bound. Under the published 2^71 floor, displacement <=2^30 requires at least 114208327604 shortcut steps. The zero-displacement clock is known; this is an independent certificate and restricted extension, not a new best cycle bound or a universal exclusion. No forced recurrence theorem established.
+
+## E84 — Local multiplicative rank
+[E84](BARRIERS/E84.md) combines the known gcd-product independence criterion with a sliding-window excess-cost count. On a hypothetical divergent orbit almost all windows of growing length o(sqrt(log N)) have full multiplicative rank; the same holds along hypothetical primitive cycles of unbounded period. This is a local result, not an improvement claim over known global rank growth and not a convergence theorem.
