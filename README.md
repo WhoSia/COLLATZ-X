@@ -95,3 +95,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E81 — complete classification of the E80 control family
 [E81](BARRIERS/E81.md) excludes every positive member of the E80 two-parameter family as an integer cycle using Matveev power separation and a certified finite rational calculation. The rational comparison barrier survives. No arbitrary width-two cycle or general divergence exclusion is claimed.
+
+## E82 — Bounded-run comparison family
+[E82](BARRIERS/E82.md) distributes the long E80 odd run among mechanical short blocks, preserving integer comparison conditions at arbitrarily high rational minima. A repeated-window denominator bound, uniform height cap and certified arithmetic exclude the entire mechanically distributed family as integer cycles. No arbitrary cycle or divergent orbit exclusion claimed.
