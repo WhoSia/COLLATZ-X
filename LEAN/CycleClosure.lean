@@ -188,7 +188,7 @@ theorem binaryLowHeightEdge (P Q H t t' a b : ℤ)
   · have h1 := hzero t ht htu haD
     have h2 := hzero t' ht' ht'u hbD
     rw [h1, h2] at he
-    simp at he
+    simp only [mul_zero, add_zero] at he
     have hpos := mul_pos hp0 (sub_pos.mpr hp)
     exfalso; nlinarith
   · have h1 := hzero t ht htu haD
@@ -236,6 +236,47 @@ theorem sameDigitLarge (P Q H t d u v : ℤ)
     have hh := mul_le_mul_of_nonneg_left hlneg (le_of_lt hpq)
     nlinarith
 
+/-- Transfer an actual numerator edge to the normalized integer coordinate. -/
+theorem normalizedStep (P Q q g b0 H z z' t t' d : ℤ)
+    (hn : q*g ≠ 0)
+    (hz : P*z'=Q*z+q*(b0+g*d))
+    (ht : q*g*t=H*((P-Q)*z-q*b0))
+    (ht' : q*g*t'=H*((P-Q)*z'-q*b0)) :
+    P*t'=Q*t+H*(P-Q)*d := by
+  apply (mul_left_cancel₀ hn)
+  calc
+    (q*g)*(P*t') = P*(q*g*t') := by ring
+    _ = P*(H*((P-Q)*z'-q*b0)) := by rw [ht']
+    _ = H*((P-Q)*(P*z')-P*q*b0) := by ring
+    _ = H*((P-Q)*(Q*z+q*(b0+g*d))-P*q*b0) := by rw [hz]
+    _ = Q*(H*((P-Q)*z-q*b0))+(q*g)*(H*(P-Q)*d) := by ring
+    _ = (q*g)*(Q*t+H*(P-Q)*d) := by rw [← ht]; ring
+
+/-- A normalized edge supplies its forward and backward residue constraints. -/
+theorem normalizedResidues (P Q H t t' d u v : ℤ)
+    (hbez : u*Q+v*P=1)
+    (he : P*t'=Q*t+H*(P-Q)*d) :
+    (P ∣ t-H*d) ∧ (Q ∣ t'-H*d) := by
+  have heq : Q*(t-H*d) = P*(t'-H*d) := by linear_combination -he
+  have hP : P ∣ Q*(t-H*d) := ⟨t'-H*d, heq⟩
+  have hQ : Q ∣ P*(t'-H*d) := ⟨t-H*d, heq.symm⟩
+  have hbez' : v*P+u*Q=1 := by linarith only [hbez]
+  exact ⟨cancelFactor P Q u v _ hbez hP, cancelFactor Q P v u _ hbez' hQ⟩
+
+/-- Equal binary labels on adjacent normalized edges require height above PQ. -/
+theorem repeatedBinaryEdge (P Q H t₀ t₁ t₂ d u v : ℤ)
+    (hp : 0 < P) (hq : 0 < Q) (hbez : u*Q+v*P=1)
+    (ht : 0 < t₁) (htu : t₁ < H) (hd : d=0 ∨ d=1)
+    (hleft : P*t₁=Q*t₀+H*(P-Q)*d)
+    (hright : P*t₂=Q*t₁+H*(P-Q)*d) :
+    P*Q < H := by
+  have hP := (normalizedResidues P Q H t₁ t₂ d u v hbez hright).1
+  have hQ := (normalizedResidues P Q H t₀ t₁ d u v hbez hleft).2
+  exact sameDigitLarge P Q H t₁ d u v hp hq hbez ht htu hd hP hQ
+
+#print axioms normalizedStep
+#print axioms normalizedResidues
+#print axioms repeatedBinaryEdge
 #print axioms chainEval
 #print axioms geometricEval
 #print axioms cycleMean
