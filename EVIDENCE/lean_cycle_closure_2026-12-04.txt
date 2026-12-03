@@ -1,0 +1,26 @@
+# E90 verification receipt (2026-12-04 KST)
+
+First run 47140093251 at commit 54363f7c755ec86068b4605161cf3c90dbe50975 failed in binaryLowHeightEdge (broad simp produced a disjunction; nlinarith could not close the goal). The other printed core declarations had no sorryAx. This is not a successful file check.
+
+Corrected run: https://github.com/WhoSia/COLLATZ-X/actions/runs/47140707631
+Tested commit c6f5f0013b7ba6e4db5eaea31f0ec403268d8d02.
+Lean job 144375093048 and Rust job 144375091943 both completed successfully.
+Lean 4.19.0 (6caaee842e94); Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+CycleClosure.lean blob c2b4c61e8e37aec6688acaa6780c63d5a30e2a11
+Hosted SHA256 3d4bf0cff2740a6810df7dd29a9fbadbbc7e7c6ea37a53a049c6b4bc07ccf2d8
+Full import Mathlib via BlockLattice.lean; lake build BlockLattice and lake env lean CycleClosure.lean passed.
+
+The following nine printed declarations each depend only on [propext, Classical.choice, Quot.sound]:
+- normalizedStep
+- normalizedResidues
+- repeatedBinaryEdge
+- chainEval
+- geometricEval
+- cycleMean
+- closedChainSpan
+- binaryLowHeightEdge
+- sameDigitLarge
+
+No sorryAx; direct hosted logs inspected. Existing E45 and BlockLattice checks also passed. Rust job covers the existing E45 replay, not a new E90 Rust implementation.
+Python source matches executed blob 365f12096b5b4ac76cc51c545b8708e990cf15d2; exact E90 diagnostics passed.
+Scope: integer affine Chain closure, gcd mean, normalized state transport and local binary constraints under explicit hypotheses. The conversion from actual accelerated valuation sequences into the normalized equal-clock representation, simultaneous cyclic indexing, general period packing and unrestricted Collatz remain paper proofs or open questions as specified in E90.
