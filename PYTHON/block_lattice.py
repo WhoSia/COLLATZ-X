@@ -92,5 +92,4 @@ def main():
     print(f'large_raw_span_control: P={P} Q={Q} delta={abs(B-B2)}; normalized_K=1; all 494 mixed words pass')
     print('All exact assertions passed.')
 
-
 if __name__=='__main__':main()
