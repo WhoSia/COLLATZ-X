@@ -36,3 +36,6 @@ The E80 long odd run and bounded affine correction imply epsilon < (3/2)2^(-m) f
 
 ## E82 — Bounded-run distributed comparison family
 A mechanically distributed version of E80 has all odd runs <=13, |h|<=2 and integral nonzero Z with |Z|<=2, arbitrarily high rational minima and uniform max/min<2^54. Its parity complexity C(n)<=5n+150. Whenever C(n)<P for a primitive rational cycle of period P and denominator q, q(max-min)>=2^n by common-word transport. Matveev plus the height cap gives L<10^13 under q=1; exact rational approximation reduces L<=432, with 19 admissible cases, zero integral. Entire defined family excluded, but arbitrary arrangements or high-complexity words remain open. See E82.
+
+## E89 — normalized equal-clock block obstruction
+For mixed equal-clock blocks of length r, total cost C, P=2^C>Q=3^r, m blocks, S=(P^m-Q^m)/(P-Q), common reduced denominator q, g=gcd of block-numerator differences from the minimum, and K=range/g, one necessarily has gcd(qg,S)*K>P. Binary alphabets satisfy gcd(qg,S)>=P+Q. The homogeneous zero-evaluation kernel is Lean-checked (run 47136889484); the Collatz reduction and binary refinement are paper proofs. Paper 270/273 contain related stronger restricted results; no novelty claim. Equal-clock decomposition of arbitrary cycles remains unforced; do not generalize to unrestricted cycles.
