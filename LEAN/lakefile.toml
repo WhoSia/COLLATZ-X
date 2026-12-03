@@ -9,3 +9,6 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "E45"
+
+[[lean_lib]]
+name = "BlockLattice"
