@@ -116,3 +116,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E88 — Repetition forcing gate
 [E88](BARRIERS/E88.md) constructs a high-complexity, uniformly expanding symbolic valuation word with bounded powers and exact growing finite integer realizations. The word is not asserted to be an actual infinite integer orbit. After report 07 the E87 citation, constant-factor gain, and ineffective cutoff are explicit. E86/E87 extensions are retired until an independent actual-integer forcing result is obtained. Both universal proof obligations remain open.
+
+## E89 — Normalized block-lattice obstruction and Lean kernel
+[E89](BARRIERS/E89.md) gives a denominator constraint for mixed equal-clock blocks: gcd(qg,S)*K>P, with binary refinement >=P+Q. The general homogeneous-evaluation arithmetic kernel in [BlockLattice.lean](LEAN/BlockLattice.lean) passed the full Mathlib pinned CI [run 47136889484](https://github.com/WhoSia/COLLATZ-X/actions/runs/47136889484). Collatz-specific reduction and binary refinement are not yet formalized. Related recent literature overlaps; this is not an unrestricted cycle exclusion or proof of Collatz.
