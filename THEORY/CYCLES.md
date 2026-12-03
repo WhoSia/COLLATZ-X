@@ -39,3 +39,6 @@ A mechanically distributed version of E80 has all odd runs <=13, |h|<=2 and inte
 
 ## E89 — normalized equal-clock block obstruction
 For mixed equal-clock blocks of length r, total cost C, P=2^C>Q=3^r, m blocks, S=(P^m-Q^m)/(P-Q), common reduced denominator q, g=gcd of block-numerator differences from the minimum, and K=range/g, one necessarily has gcd(qg,S)*K>P. Binary alphabets satisfy gcd(qg,S)>=P+Q. The homogeneous zero-evaluation kernel is Lean-checked (run 47136889484); the Collatz reduction and binary refinement are paper proofs. Paper 270/273 contain related stronger restricted results; no novelty claim. Equal-clock decomposition of arbitrary cycles remains unforced; do not generalize to unrestricted cycles.
+
+## E90 — normalized cyclic states
+Under E89's equal-clock hypotheses, every rotation yields an integer t_i with 0<t_i<HK and q*g*t_i=H*((P-Q)*z_i-q*b0). They satisfy P*t_(i+1)=Q*t_i+H*(P-Q)*d_i. Hence t_i=H*d_i mod P and t_i=H*d_(i-1) mod Q. Binary repeated adjacent digits force H>PQ. As any actual valuation block has numerator below PQ, q=1 gives H<=g<PQ and binary mixed words must alternate (related Paper 270 result, not a priority claim). Alternation alone does not exclude an arbitrary two-block cycle. See E90 for bounds on the number of distinct states and Lean verification status.
