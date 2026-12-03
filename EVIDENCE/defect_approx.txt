@@ -1,0 +1,6 @@
+python PYTHON/defect_approx.py
+expanding_words=122; repeated_transport_checks=1952; product_checks=7808; primitive_checks=7808; truncation_checks=1952
+All exact rational/integer assertions passed; terminal defects are finite artificial controls.
+Exit 0.
+Executed SHA256 851aec9e813003769c4faeb0062adf29c54cde8b6e8290ed1242aa8112bafe6b
+Executed git blob b3db0d2ac22b92cceb556e475f6b34116b71251b
