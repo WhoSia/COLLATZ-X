@@ -119,3 +119,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E89 — Normalized block-lattice obstruction and Lean kernel
 [E89](BARRIERS/E89.md) gives a denominator constraint for mixed equal-clock blocks: gcd(qg,S)*K>P, with binary refinement >=P+Q. The general homogeneous-evaluation arithmetic kernel in [BlockLattice.lean](LEAN/BlockLattice.lean) passed the full Mathlib pinned CI [run 47136889484](https://github.com/WhoSia/COLLATZ-X/actions/runs/47136889484). Collatz-specific reduction and binary refinement are not yet formalized. Related recent literature overlaps; this is not an unrestricted cycle exclusion or proof of Collatz.
+
+## E90 — Normalized cycle dynamics and formal bridge
+[E90](BARRIERS/E90.md) derives integer normalized cycle states and two-sided residues from E89's equal-clock setting. Equal adjacent binary digits force H>PQ, independently recovering a related known exclusion of non-alternating mixed binary integer cycles. [CycleClosure.lean](LEAN/CycleClosure.lean) connects the closed integer affine recurrence to the normalized mean using Mathlib gcd identities; see verification receipt for exact checked scope. No arbitrary-cycle exclusion or Collatz proof.
