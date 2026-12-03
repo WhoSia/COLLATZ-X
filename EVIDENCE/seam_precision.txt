@@ -1,0 +1,6 @@
+python PYTHON/seam_precision.py
+seams=7776; distinct_targets=7434; equal_targets=342
+sharpness_controls=900; all exact assertions passed
+Exit 0. Exact integer/Fraction arithmetic. No divergent orbit simulated.
+Executed SHA256 997d28ce25594153b4d3a26e00daeca5e52ee761f7b1f8d01a86680e499551bd
+Executed git blob 33bf7fe665e9150e85e43d1391880b5463a25e2f
