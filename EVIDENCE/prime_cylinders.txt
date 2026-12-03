@@ -1,0 +1,9 @@
+python PYTHON/prime_cylinders.py
+words=363; positive_density=363; zero_density=0; exact_pairwise_checks=11616; prime_power_checks=69696
+p5_min_length_cover_count=1974; minimum_cost=14; word=(1, 1, 2, 2, 3, 1, 1, 2, 1); roots=[0, 3, 0, 3, 2, 4, 1, 4, 1, 2]
+same_length_cost_control=(1, 1, 1, 1, 1, 1, 1, 1, 6); pairwise_coprime_density=5228457984/42520826977
+all_one_pairwise_checks=713; max_edges=32
+private_prime_assignments=1638
+Exit 0. Exact integer/Fraction arithmetic.
+Executed source SHA256 ea5f6bf447376c2969b81e97f4664c9f345e98ce9d2872fb80ef2947e9c07577
+Executed source git blob a9ff7b56c5ee6a79e98e9c96a92a17bf16cc7f15
