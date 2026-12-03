@@ -112,3 +112,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E85 — Exact prime-collision cylinders and the local rank/cost obstruction](E85.md)
 
 - [E86 — Algebraic amplitude and odd-denominator approximation of the tail defect](E86.md)
+
+- [E87 — Two-sided periodic seams and unconditional joint repetition budget](E87.md)
