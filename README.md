@@ -113,3 +113,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E87 — Unconditional joint repetition budget
 [E87](BARRIERS/E87.md) uses fixed rational targets and the p-adic Subspace Theorem at a seam between two repeated words, giving a joint cost bound without assuming algebraicity of real amplitude. Exact CRT controls prove sharp leading coefficient for arbitrary finite segments. No proof that arbitrary divergent itineraries contain the required repetitions; both universal branches remain open.
+
+## E88 — Repetition forcing gate
+[E88](BARRIERS/E88.md) constructs a high-complexity, uniformly expanding symbolic valuation word with bounded powers and exact growing finite integer realizations. The word is not asserted to be an actual infinite integer orbit. After report 07 the E87 citation, constant-factor gain, and ineffective cutoff are explicit. E86/E87 extensions are retired until an independent actual-integer forcing result is obtained. Both universal proof obligations remain open.
