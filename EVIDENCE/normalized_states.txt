@@ -1,0 +1,7 @@
+python PYTHON/normalized_states.py
+collatz_mixed_words=107278; boundary_state_checks=382326; binary_words=100936; low_binary_words=17370
+generic_binary_controls=20254; low_binary_controls=268
+All exact integer assertions passed; words not deduplicated by rotation or period.
+Exit 0. Exact integer arithmetic.
+SHA256 267894bd56fde5e1fbcd9631d12457937575230c80c39698c457e3235a4a9959
+Git blob 365f12096b5b4ac76cc51c545b8708e990cf15d2
