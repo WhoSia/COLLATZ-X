@@ -1,0 +1,15 @@
+python PYTHON/repetition_barrier.py
+k=1 aligned_factors=4 lower=2
+k=2 aligned_factors=16 lower=4
+k=3 aligned_factors=48 lower=8
+k=4 aligned_factors=160 lower=16
+k=5 aligned_factors=384 lower=32
+k=6 aligned_factors=1015 lower=64
+k=7 aligned_factors=2376 lower=128
+k=8 aligned_factors=4161 lower=256
+k=9 aligned_factors=6099 lower=512
+cylinders=128 replay_steps=49536 finite_power_checks=50589
+All exact assertions passed. Infinite power bound uses the Thue-Morse cube-free theorem.
+Exit 0.
+Executed SHA256 16ffb0939546796296b3db844f95cd76a1757f13bf33ff97f8f2a1af372d441f
+Executed git blob 5169a17afa6be3d414029737aa41ca533acf664a
