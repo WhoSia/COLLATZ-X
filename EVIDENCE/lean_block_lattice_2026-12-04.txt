@@ -1,0 +1,21 @@
+# E89 verification receipt (2026-12-04 KST)
+
+GitHub Actions run: https://github.com/WhoSia/COLLATZ-X/actions/runs/47136889484
+Tested commit: 8028e73578e831f4516c9de2d540174293ec1a30
+Lean job: 144361309744, success; Rust job: 144361310476, success.
+Lean 4.19.0 (6caaee842e94), Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Full import Mathlib, lake env lean E45.lean and lake env lean BlockLattice.lean passed.
+BlockLattice.lean blob 5166cfa6e752f48f12964d854a8d7742cca09c20
+SHA256 a100e8926cab378238ab14ca043970f21ddaf4253378f3939689a4e8df0fd6e7 (hosted matches local)
+E45.lean SHA256 2b253ccf6e82f79291ef6362ee8d655aae76a842f813ff6bd6e9fcfafc953c14
+
+CollatzX.BlockLattice.cancelPower: [propext]
+CollatzX.BlockLattice.homogeneousZero: [propext, Classical.choice, Quot.sound]
+CollatzX.BlockLattice.mixedSpanLower: [propext, Classical.choice, Quot.sound]
+CollatzX.BlockLattice.transportDvd: [propext, Classical.choice, Quot.sound]
+CollatzX.BlockLattice.spanBound: [propext, Classical.choice, Quot.sound]
+CollatzX.e45: [propext, Classical.choice, Quot.sound]
+No sorryAx in audited axiom lists; CI exit success. Raw job logs inspected directly.
+Rust 1.85.1 E45 independent replay checked=250001; witnesses=125000. This Rust job does not cover E89.
+Local Python E89 source blob 2ccdb5f052b663e12bd6c360673f83524d0fe179 matches repository after whitespace correction.
+The formal theorem is the normalized integral weighted-mean span obstruction and supporting arithmetic, not a proof of the entire Collatz-cycle reduction, binary refinement, or the Collatz conjecture.
