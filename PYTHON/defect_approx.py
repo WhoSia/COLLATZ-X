@@ -85,5 +85,4 @@ def main():
     print(f'expanding_words={words}; repeated_transport_checks={transport}; product_checks={product_checks}; primitive_checks={primitive_checks}; truncation_checks={truncation}')
     print('All exact rational/integer assertions passed; terminal defects are finite artificial controls.')
 
-
 if __name__=='__main__':main()
