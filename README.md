@@ -104,3 +104,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E84 — Local multiplicative rank
 [E84](BARRIERS/E84.md) combines the known gcd-product independence criterion with a sliding-window excess-cost count. On a hypothetical divergent orbit almost all windows of growing length o(sqrt(log N)) have full multiplicative rank; the same holds along hypothetical primitive cycles of unbounded period. This is a local result, not an improvement claim over known global rank growth and not a convergence theorem.
+
+## 2026-12-03 — E85 exact prime-collision cylinders
+[E85](BARRIERS/E85.md) gives an exact finite CRT product for pairwise-coprime realizations of a valuation word, and proves that any finite word admits arbitrarily many private primes per state. Explicit all-one growing integer segments can be pairwise coprime at arbitrary length and height. Thus local high rank does not force excess valuation cost; a global fixed-start argument is required. Both universal branches remain OPEN.
