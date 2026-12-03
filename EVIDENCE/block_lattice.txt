@@ -1,0 +1,8 @@
+clocks= 20 mixed_words= 141838 integer_words= 0 normalized_improves_raw= 141838
+smallest observed ratio (display only)= (1.002471923828125, 32768, 81, (2531, 2603), 1073735263, 1, 1, 32849)
+large_raw_span_control: P=8589934592 Q=1594323 delta=123834728448; normalized_K=1; all 494 mixed words pass
+All exact assertions passed.
+Exit 0. Exact integer assertions; printed ratio only is floating point.
+SHA256 df6f93025304fc0e2b4dd67b9f50a295f00f8f085a2988cdc5294e4d7664c8ad
+Git blob 2ccdb5f052b663e12bd6c360673f83524d0fe179
+Initial worked-control difference formula was off by factor 2/3; corrected to 2^21*3^10 before the successful full rerun.
