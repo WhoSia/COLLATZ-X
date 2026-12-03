@@ -110,3 +110,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E86 — Fixed-place approximation of the real amplitude defect
 [E86](BARRIERS/E86.md) applies Schlickewei's p-adic Subspace Theorem to the real amplitude of a hypothetical divergent orbit, conditionally on its algebraicity. It excludes exponentially accurate odd-denominator approximations of the tail defect and restricts repeated expanding words with controlled terminal defect. Ordinary truncations cannot activate the criterion. Algebraicity and required repetitions are not established; no divergence or cycle exclusion claimed.
+
+## E87 — Unconditional joint repetition budget
+[E87](BARRIERS/E87.md) uses fixed rational targets and the p-adic Subspace Theorem at a seam between two repeated words, giving a joint cost bound without assuming algebraicity of real amplitude. Exact CRT controls prove sharp leading coefficient for arbitrary finite segments. No proof that arbitrary divergent itineraries contain the required repetitions; both universal branches remain open.
