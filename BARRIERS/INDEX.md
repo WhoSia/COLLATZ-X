@@ -110,3 +110,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E84 — Sliding-window multiplicative independence at density one](E84.md)
 
 - [E85 — Exact prime-collision cylinders and the local rank/cost obstruction](E85.md)
+
+- [E86 — Algebraic amplitude and odd-denominator approximation of the tail defect](E86.md)
