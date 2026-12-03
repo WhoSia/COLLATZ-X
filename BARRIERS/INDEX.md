@@ -114,3 +114,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E86 — Algebraic amplitude and odd-denominator approximation of the tail defect](E86.md)
 
 - [E87 — Two-sided periodic seams and unconditional joint repetition budget](E87.md)
+
+- [E88 — Repetition-forcing gate: positive drift, high complexity and bounded powers](E88.md)
