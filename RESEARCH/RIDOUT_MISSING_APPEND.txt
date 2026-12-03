@@ -1,0 +1,12 @@
+# Pending append to canonical 00_MISSING_LITERATURE.txt — 2026-12-03
+# Deduplicate by DOI and allocate entry numbers after rereading the current ledger.
+
+Ridout, D. (1958) — The p-adic generalization of the Thue–Siegel–Roth theorem. Mathematika 5(1), 40–48.
+    #Independent-Collatz / COLLATZ-X / E87 / p-adic simultaneous approximation · original text pending
+    https://doi.org/10.1112/S0025579300001339
+    Publisher metadata and extract checked 2026-12-03; Wiley PDF inaccessible; no exact historical theorem attribution claimed without full text.
+
+Ridout, D. (1957) — Rational approximations to algebraic numbers. Mathematika 4(2), 125–131.
+    #Independent-Collatz / COLLATZ-X / E86–E87 / restricted numerator and denominator approximation · original text pending
+    https://doi.org/10.1112/S0025579300001182
+    Cambridge PDF route redirected to extract; Wiley PDF inaccessible; distinct paper from 1958.
