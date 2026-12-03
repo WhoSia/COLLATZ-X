@@ -107,3 +107,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## 2026-12-03 — E85 exact prime-collision cylinders
 [E85](BARRIERS/E85.md) gives an exact finite CRT product for pairwise-coprime realizations of a valuation word, and proves that any finite word admits arbitrarily many private primes per state. Explicit all-one growing integer segments can be pairwise coprime at arbitrary length and height. Thus local high rank does not force excess valuation cost; a global fixed-start argument is required. Both universal branches remain OPEN.
+
+## E86 — Fixed-place approximation of the real amplitude defect
+[E86](BARRIERS/E86.md) applies Schlickewei's p-adic Subspace Theorem to the real amplitude of a hypothetical divergent orbit, conditionally on its algebraicity. It excludes exponentially accurate odd-denominator approximations of the tail defect and restricts repeated expanding words with controlled terminal defect. Ordinary truncations cannot activate the criterion. Algebraicity and required repetitions are not established; no divergence or cycle exclusion claimed.
