@@ -118,3 +118,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E88 — Repetition-forcing gate: positive drift, high complexity and bounded powers](E88.md)
 
 - [E89 — Normalized block-lattice obstruction and residual geometric factor](E89.md)
+
+- [E90 — Normalized cycle dynamics and the affine-chain formal bridge](E90.md)
