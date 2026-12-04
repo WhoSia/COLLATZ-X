@@ -84,5 +84,4 @@ def main():
     print('All exact checks passed. Hypothetical tripling implications are unproved.')
 
 
-if __name__=='__main__':
-    main()
+if __name__=='__main__':main()
