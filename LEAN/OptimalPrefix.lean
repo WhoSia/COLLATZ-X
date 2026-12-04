@@ -83,9 +83,9 @@ theorem chainAppend (q x z y : ℤ) (u v : List ℕ)
 /-- Lexicographic optimality among every finite actual accelerated path
 to the specified endpoint; no search-depth restriction. -/
 def Optimal (u : List ℕ) (n y : ℤ) : Prop :=
-    ValChain 1 u n y ∧ 0<n ∧
-      ∀ (v : List ℕ) (m : ℤ), 0<m → ValChain 1 v m y →
-        ¬ preferred v u m n
+    ValChain 1 u n y ∧ (0 < n) ∧
+      (∀ (v : List ℕ) (m : ℤ), (0 < m) → ValChain 1 v m y →
+        ¬ preferred v u m n)
 
 theorem optimalPrefix (u v : List ℕ) (n z y : ℤ)
     (hopt : Optimal (u++v) n y)
