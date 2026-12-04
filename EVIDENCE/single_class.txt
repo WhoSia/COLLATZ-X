@@ -1,0 +1,8 @@
+python PYTHON/single_class.py
+rank_checks 999999 {'even': 500000, 'inverse': 83333, 'multiple3_long_run': 20832, 'multiple3_short_run_OE': 10416, 'multiple3_short_run_lower': 5208, 'multiple3_short_run_tripling': 5209, 'one_mod4': 249999, 'run_lower': 83334, 'run_upper_tripling': 41668}
+long_run_controls {'lower': 6132, 'upper': 6132}
+All exact checks passed. Hypothetical tripling implications are unproved.
+Local execution, exit 0.
+SHA256 90808ea3ed3b8414ede68b7057969bd42939d4873e32755a574dca28a73964da
+Git blob d65353f647a897bb9e3262a3a3ab95af2e1be1d3
+No universal propagation proved. No new Lean or Rust check.
