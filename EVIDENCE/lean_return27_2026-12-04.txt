@@ -1,0 +1,9 @@
+E96 hosted verification receipt, 2026-12-04 KST.
+Run 47347276305 at 5d2cfaab1dbc3008f8c69ba2431ca6f33eb682df; Lean job 145090150473 and Rust job 145090150886 both success.
+Lean 4.19.0 (6caaee842e94), Return27.lean blob e52b787f4f5390edfe05159e0f04016dd2b63af7, hosted SHA256 6127e2595b6302f52a6f39364bbe5c480386cbd423c0756d30c25f90b23a14e0.
+edgeCertificate: [propext].
+actualResidue: [propext, Quot.sound].
+exit26: no axioms.
+walkBound, globalBound, rationalCutoffs: [propext, Classical.choice, Quot.sound].
+No sorryAx. All previous Lean checks passed. Existing E45 Rust replay only.
+Scope: finite residue graph, actual residue transport, arbitrary finite abstract path weight telescoping, exact rational cutoffs. The height-dependent deadline, sharp-order family and infinite orbit occupation consequences remain paper proofs.
