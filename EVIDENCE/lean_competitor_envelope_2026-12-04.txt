@@ -1,0 +1,6 @@
+E95 corrected hosted Lean verification, 2026-12-04.
+Run 47325986789, corrected source commit 2381b6283631649764037e5e65ce79fc8cb64a25.
+Lean job 145017144114 succeeded; Rust job 145017143803 succeeded.
+Lean 4.19.0 (6caaee842e94); CompetitorEnvelope.lean SHA256 4b9691c2ed7cd86a0a30d60e7d5d97fbfb7df8bfa5fea40cd78f599366ed2eab.
+All four printed declarations sourceEnvelope, largerSourceGap, cancelThreePowerTwo, commonWordResidue use [propext, Classical.choice, Quot.sound]; no sorryAx. Two unused-variable warnings.
+This certifies the scalar arithmetic only, not E95's full infinite-chain or orbit-packing theorem. Rust is existing E45 replay.
