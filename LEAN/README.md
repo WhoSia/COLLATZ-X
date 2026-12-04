@@ -52,3 +52,8 @@ E94 corrected run 47321901228 passed both jobs. Six audited declarations have no
 
 ## E95 — finite competitor arithmetic
 `CompetitorEnvelope.lean` formalizes the scalar affine source envelope, strict inequality for a larger rival, cancellation of powers of 3 modulo a power of 2, and the common valuation-word residue. First run 47325592967 failed in two rewrites; `sourceEnvelope` and `cancelThreePowerTwo` printed standard axioms only, but the full file did not pass. Explicit arithmetic rewrites repaired at 2381b6283631649764037e5e65ce79fc8cb64a25; corrected run [47325986789](https://github.com/WhoSia/COLLATZ-X/actions/runs/47325986789) tracked separately. The infinite chain decomposition and asymptotic envelope from shell packing are paper proofs.
+
+E95 corrected run 47325986789 passed; four audited declarations without sorryAx. Receipt `../EVIDENCE/lean_competitor_envelope_2026-12-04.txt`.
+
+## E96 — finite residue occupation certificate
+`Return27.lean` uses kernel `decide` on Fin 27 and Bool, proves actual residue transport and arbitrary finite walk weight telescoping, checks exact rational cutoffs. First run [47347276305](https://github.com/WhoSia/COLLATZ-X/actions/runs/47347276305) passed both jobs. Six audited declarations without sorryAx, exit26 axiom-free. Hosted source SHA256 6127e2595b6302f52a6f39364bbe5c480386cbd423c0756d30c25f90b23a14e0. Receipt `../EVIDENCE/lean_return27_2026-12-04.txt`. Height/return deadline, sharpness and infinite occupation argument are paper proofs.
