@@ -32,12 +32,13 @@ jobs:
           lake update
           lake exe cache get
           git -C .lake/packages/mathlib rev-parse HEAD
-          sha256sum E45.lean BlockLattice.lean CycleClosure.lean lean-toolchain lake-manifest.json
+          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean lean-toolchain lake-manifest.json
           lake env lean E45.lean 2>&1 | tee /tmp/e45-lean.log
           lake env lean BlockLattice.lean 2>&1 | tee /tmp/block-lattice-lean.log
           lake build BlockLattice
           lake env lean CycleClosure.lean 2>&1 | tee /tmp/cycle-closure-lean.log
-          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log; then exit 1; fi
+          lake env lean VariableClock.lean 2>&1 | tee /tmp/variable-clock-lean.log
+          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log; then exit 1; fi
   rust:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
