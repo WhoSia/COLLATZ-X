@@ -1,0 +1,25 @@
+# E91 verification receipt (2026-12-04 KST)
+
+Hosted verification: https://github.com/WhoSia/COLLATZ-X/actions/runs/47311055954
+Tested commit a295ed19f6f60d6461958b93f51870130b9f26c0.
+Lean job 144966205915 and Rust job 144966206274 completed successfully.
+Lean 4.19.0 (6caaee842e94); Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+VariableClock.lean Git blob 7b7ae4edc22c413ec501d8688e2fa3c87467076a
+Hosted SHA256 e6562006cd2f1b746fc8cab3401975600b5fd3ac5d316b359498e38d9651461e.
+Full Mathlib via BlockLattice.lean, lake env lean VariableClock.lean passed on first run.
+
+Audited E91 declarations:
+- valStepUnique
+- valEval
+- valClosed
+- phaseTransport
+- phaseGcdClosed
+- numeratorPhase
+- reducedNumeratorPhase
+- oneEdgeGap
+
+All eight printed axiom lists contain only [propext, Classical.choice, Quot.sound].
+No sorryAx. Prior E45, BlockLattice, CycleClosure checks also passed. Rust job is the existing E45 replay, not E91.
+Local Python exact diagnostics passed; executed source SHA256 7acbb5ddb144c3a5398fcedf2c5e220cb1c874875a0c42985b9808cc78d38c6f, blob 7624fea5aeea434f2d9a25ae26ffbf6dabf0b380 matches repository.
+
+Scope: uniqueness of an exact valuation step with odd endpoints, affine evaluation of variable-length/cost chains, closure, modular phase transport, Bézout cofactor condition, raw/reduced numerator divisibility, and local gap identity. Global cyclic indexing, multiplicative order, Mersenne gcd identity, division by gcd, exact full lattice gcd, height packing, actual accelerated-step existence/positivity and unrestricted Collatz are not claimed formally proved by this file.
