@@ -128,3 +128,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E93 — Forward records and actual integer first-hit localization](E93.md)
 
 - [E94 — Natural-density transfer and finite-horizon optimality obstruction](E94.md)
+
+- [E95 — Canonical optimal chains and the finite competitor envelope](E95.md)
