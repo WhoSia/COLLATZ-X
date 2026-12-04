@@ -1,0 +1,17 @@
+COLLATZ-X engine initial local verification, 2026-12-04 KST.
+Environment: Python 3.13.5. No local rustc or lean found.
+Commands from ENGINE:
+python -m unittest -v (4 tests, all OK)
+python engine.py --out run.json
+python engine.py --verify run.json
+python engine.py --power 5 --charge 8 --returns 32 --out extended.json
+python engine.py --verify extended.json
+Default: 75 graph candidates, 36 valid potentials, 39 positive relaxed closed-walk witnesses; 8 actual integer first-return witnesses.
+Extended: 243 candidates, 168 valid potentials, 75 positive relaxed closed-walk witnesses; 32 actual integer first-return witnesses.
+Every tested modulus (27,81,243): unique Pareto-minimal charges (2,1). Gate STOP_SAME_FRONT_IN_TESTED_RANGE. Universal status OPEN.
+engine.py SHA256 1de19a4e829178a819044719242c8f166a3f2ba6184a7be50edd6a1a0372b95e; Git blob eee6b12001d566e7ce9619e6727bfbec26a7ab3f.
+test_engine.py SHA256 c415711e4ae92e6160ac140cbb63eebfa803b1e18db76dd747d98762ae3532a5; Git blob 14873b4f7333eb1fc930a578534370b43b2aaa79.
+run.json SHA256 be7e539bd680129fd275e9f54857cfd674222ed739ec9a37af8adad222bb54df (14543 bytes).
+extended.json SHA256 c705e8710953cd14c951e783b6307a160af6281eed693368b8522e23036dcf0e (58201 bytes).
+Both source blobs matched GitHub readback after commit 9d8b6fdce2d55e14df0fbfa9565843b0bc41c721. Full JSON reports reproducible with those commands, not stored in Git to avoid duplicating generated artifacts.
+The all-modulus lift obstruction and arbitrary finite return family are paper proofs in ENGINE/README.md; no new Lean or independent Rust implementation in this development turn.

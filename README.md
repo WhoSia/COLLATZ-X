@@ -137,3 +137,9 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E95 — Canonical optimal chains and finite competitor envelope
 [E95](BARRIERS/E95.md) partitions the actual integer graph into disjoint optimal chains; exactly one infinite chain would arise per divergent component. At the first loss of a fixed root n, a selected rival source is at most n+O(n^.97), independent of loss time. The finite candidate set does not guarantee any rival meets the path. [CompetitorEnvelope.lean](LEAN/CompetitorEnvelope.lean) formalizes scalar inequalities and same-word divisibility; see actual CI status. No unrestricted exclusion.
+
+## E96 — Strongly sufficient section and actual return bounds
+[E96](BARRIERS/E96.md) derives an exact mod-27 occupation inequality and logarithmic hit-or-descent deadline. [Return27.lean](LEAN/Return27.lean) passed hosted CI 47347276305; height and infinite-orbit conclusions remain paper proofs.
+
+## Research engine
+[ENGINE](ENGINE/README.md) contains a bounded exact certificate-synthesis and counterexample runner, verifier, tests and decision gates. It stops the fixed-weight modulus refinement via an all-lift paper argument and constructs arbitrarily long finite increasing first-return sequences. No autonomous proof, no scheduled writes, both universal obligations OPEN.
