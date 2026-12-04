@@ -134,3 +134,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E94 — Actual integer density and finite optimal prefixes
 [E94](BARRIERS/E94.md) transfers the all-time inverse-slope law from 3-adic Haar measure to actual natural density and proves positive lower density of globally slope-optimal finite paths of any prescribed minimum odd length. Alternative comparators have no depth restriction. The starts vary with length; no infinite optimal path or universal proof is obtained. Related Paper 177 overlaps the tail argument. [OptimalPrefix.lean](LEAN/OptimalPrefix.lean) formalizes auxiliary cardinality loss and suffix optimality; see exact CI status, not the paper theorem. Both universal obligations remain open.
+
+## E95 — Canonical optimal chains and finite competitor envelope
+[E95](BARRIERS/E95.md) partitions the actual integer graph into disjoint optimal chains; exactly one infinite chain would arise per divergent component. At the first loss of a fixed root n, a selected rival source is at most n+O(n^.97), independent of loss time. The finite candidate set does not guarantee any rival meets the path. [CompetitorEnvelope.lean](LEAN/CompetitorEnvelope.lean) formalizes scalar inequalities and same-word divisibility; see actual CI status. No unrestricted exclusion.
