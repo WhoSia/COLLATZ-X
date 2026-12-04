@@ -12,3 +12,6 @@ name = "E45"
 
 [[lean_lib]]
 name = "BlockLattice"
+
+[[lean_lib]]
+name = "VariableClock"
