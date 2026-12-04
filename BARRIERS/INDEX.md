@@ -126,3 +126,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E92 — First-contracting inverse words leave a positive-measure unit set](E92.md)
 
 - [E93 — Forward records and actual integer first-hit localization](E93.md)
+
+- [E94 — Natural-density transfer and finite-horizon optimality obstruction](E94.md)
