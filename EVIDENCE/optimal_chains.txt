@@ -1,0 +1,9 @@
+PYTHONPATH=PYTHON python PYTHON/optimal_chains.py
+X=118098; roots=62752; selected_edges_inside=46940; forward_edges_leaving_range=19683; maximum_certified_coefficient_stop=135
+root_scan= {'first_loss': 46692, 'same_rival': 1, 'smaller_rival': 46691, 'outside': 16060} ; larger_rival_common_prefix_checks= 0
+examples_larger_rivals= []
+actual_common_valuation_word_checks=5000
+All assertions passed. Paths leaving the range are not classified at their later endpoints.
+Exit 0. Larger rival branch not exercised; no claim of universal absence.
+SHA256 8cb474c88436d6f62ae4294e204014e0b4d12f215eaf8d433ff7f919bc616e80
+Git blob cfd3f70a016720d694ad8b2bdaf5b45b3994198e
