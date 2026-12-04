@@ -1,0 +1,12 @@
+# E93 verification receipt (2026-12-04)
+
+Hosted run https://github.com/WhoSia/COLLATZ-X/actions/runs/47316990227
+Tested commit c4d3c05dcca93fa3e5381a71880967563f4410a8.
+Lean job 144986454264 and Rust job 144986454649 both completed successfully.
+Lean 4.19.0 (6caaee842e94), pinned Mathlib v4.19.0.
+RecordFrontier.lean blob f75c0c3245267987a178030c5920df9235502f93.
+Hosted SHA256 08abad7be32bb25bfee8ff6e8ca7f5df474aa31c8f150f5d6fd931d0437ba20e.
+First-run full Mathlib check passed.
+Audited declarations recordIff, wordRecordIff, positivePrefix, lastExponentOne, realGrowth all depend only on [propext, Classical.choice, Quot.sound]. No sorryAx in their printed axiom lists. Existing E45 Rust replay passed, not an E93 independent implementation.
+Python local exact replay source SHA256 1fe974c1b4c223d27a8e05c31eaf328aa5cdbcef517cec35197c43ca2b91dceb; blob 0a71fc368a4e638953145cb5018e299d41534a2b matches repository.
+Scope: scalar word splitting, growth and last-exponent arithmetic, not formalized enumeration completeness, infinite orbit packing, threshold localization, comparator existence, or the Collatz conjecture.
