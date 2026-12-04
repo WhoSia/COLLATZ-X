@@ -1,0 +1,9 @@
+E94 corrected Lean verification receipt
+CI: 47321901228; source commit 25d7ac4390f9ca8e9ab165f36006d67930f15628
+Lean job 145003234470 success; Rust job 145003234880 success.
+Lean 4.19.0, commit 6caaee842e94.
+OptimalPrefix.lean SHA256 b7116994ffa37c45ef4c646d1d8e98529c54c4fb47ffdb597434ce3ed78a1d92.
+lossFromBad, iterLoss, preferredAppend, optimalPrefix: propext, Classical.choice, Quot.sound.
+slopeDiffAppend: propext, Quot.sound.
+chainAppend: propext.
+No sorryAx in the six printed declarations. This checks the auxiliary finite packing and suffix-invariant optimality lemmas, not the full natural-density transfer or positive lower-density theorem.
