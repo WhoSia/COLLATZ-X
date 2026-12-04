@@ -1,0 +1,7 @@
+python PYTHON/clock_defect.py
+finite exact characterization {'tripling': (1280, 171, (1, 3, 0, 1)), 'affine': (1821, 257, (1, 5, 0, 2))}
+explicit prefix controls [127, 43] full finite joins to 1 [11, 4] maximum observed defects [72, 45]
+All exact assertions passed; no claim of convergence for the infinite families.
+SHA256 68e99c08a1ca8dd229908802e4f5d27a104173c0180a300b3ee58bc29bbacde1
+Git blob e3791c3650cb89247b540e760c4255ae17f06a11
+Local exact Python replay, exit 0. No new formal kernel check.
