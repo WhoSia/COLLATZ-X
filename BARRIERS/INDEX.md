@@ -124,3 +124,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E91 — Variable valuation clocks, shifted congruence phases and exact cycle lattice](E91.md)
 
 - [E92 — First-contracting inverse words leave a positive-measure unit set](E92.md)
+
+- [E93 — Forward records and actual integer first-hit localization](E93.md)
