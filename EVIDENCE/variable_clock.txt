@@ -1,0 +1,8 @@
+python PYTHON/variable_clock.py
+mixed_words=21372; states=142603; base_one=18114; d_gt_one=664; phase_order_gt_one=48
+large_surplus_controls=224
+finite_integer_edges=3840
+All exact assertions passed. Rational cycle words are not deduplicated or claimed integer.
+Exit 0. Exact integer arithmetic.
+SHA256 7acbb5ddb144c3a5398fcedf2c5e220cb1c874875a0c42985b9808cc78d38c6f
+Git blob 7624fea5aeea434f2d9a25ae26ffbf6dabf0b380
