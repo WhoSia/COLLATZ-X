@@ -37,3 +37,5 @@ Corrected E90 run 47140707631 passed both jobs. Nine printed CycleClosure declar
 
 ## E92 — inverse words
 `InverseWords.lean` imports the `VariableClock` Lake target. It develops the exact inverse affine equation, sufficiency of terminal integrality for positive odd paths, conversion to forward ValChain, strict slope descent, and first contracting prefix. CI run [47314351593](https://github.com/WhoSia/COLLATZ-X/actions/runs/47314351593) checks the file at commit 50b4fc026806fcaff3b540d94a7627b7eb649d7d; see exact result before claiming a kernel pass. The infinite Haar union estimate and its exact Python certificate are outside the Lean formalization. Reproduce with `lake build VariableClock` and `lake env lean InverseWords.lean` in the pinned environment.
+
+E92 run 47314351593 passed both jobs on first run. Six audited InverseWords declarations use standard Lean axioms only, no sorryAx. Hosted SHA256 4846a6fcb74ccc5c1f3bc6cb6cea1ff1c22094cd877629c20a6146c6757f3f59; exact receipt in `../EVIDENCE/lean_inverse_words_2026-12-04.txt`. The counting/Haar estimate is not kernel-checked.
