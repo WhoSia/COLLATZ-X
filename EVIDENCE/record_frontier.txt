@@ -1,0 +1,16 @@
+python PYTHON/record_frontier.py --power 12
+X=1062882; odd_sources=531441; max_stop=115; total_first_hit_records_in_range=274814; unsafe_targets=249050; deepest_record=(381727, 431245, 108, 171); max_minimum_hit=84
+k=4; X=162; units=54; safe=16; safe_fraction=0.296296296; unsafe_depth_le12=37; unsafe_only_deeper=1
+k=5; X=486; units=162; safe=47; safe_fraction=0.290123457; unsafe_depth_le12=114; unsafe_only_deeper=1
+k=6; X=1458; units=486; safe=144; safe_fraction=0.296296296; unsafe_depth_le12=340; unsafe_only_deeper=2
+k=7; X=4374; units=1458; safe=436; safe_fraction=0.299039781; unsafe_depth_le12=1015; unsafe_only_deeper=7
+k=8; X=13122; units=4374; safe=1306; safe_fraction=0.298582533; unsafe_depth_le12=3055; unsafe_only_deeper=13
+k=9; X=39366; units=13122; safe=3915; safe_fraction=0.298353909; unsafe_depth_le12=9170; unsafe_only_deeper=37
+k=10; X=118098; units=39366; safe=11720; safe_fraction=0.297718844; unsafe_depth_le12=27529; unsafe_only_deeper=117
+k=11; X=354294; units=118098; safe=35093; safe_fraction=0.297151518; unsafe_depth_le12=82630; unsafe_only_deeper=375
+k=12; X=1062882; units=354294; safe=105244; safe_fraction=0.297052730; unsafe_depth_le12=247889; unsafe_only_deeper=1161
+independent_inverse_depth12_checks=667; all passed
+Finite interval classification is exact because all sources reached a coefficient failure. No asymptotic density claim.
+Exit 0.
+Executed SHA256 1fe974c1b4c223d27a8e05c31eaf328aa5cdbcef517cec35197c43ca2b91dceb
+Executed Git blob 0a71fc368a4e638953145cb5018e299d41534a2b
