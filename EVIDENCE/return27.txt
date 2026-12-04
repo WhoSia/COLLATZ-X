@@ -1,0 +1,8 @@
+python PYTHON/return27.py
+potential_edges=36; dp_edges=4608; graph certificates pass
+actual_starts=66665; ordinary=62962; return20=3703; survival_steps=69436; loop_runs=7869; max_loops=13
+max_survival_clock=[16, 13]; longest_examples=[(32767, 7174453, 16, 12), (86015, 5580130, 13, 10)]
+All exact assertions passed. No convergence or uniform fixed-depth hitting claim.
+Exit 0. Exact integer/Fraction assertions.
+SHA256 829e45b61f3561ca7db133f8f559976c10443c19351491e9d18d88f270a944e3
+Git blob 6ae2cf208054eda8ef04d07ef2433396b278b61c
