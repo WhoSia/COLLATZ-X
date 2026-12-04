@@ -128,3 +128,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E92 — First contracting inverse words
 [E92](BARRIERS/E92.md) certifies that more than 28.37% of 3-adic units by normalized Haar measure admit no inverse word of slope <1, even with unbounded depth. This is a paper/ exact Python proof, not an integer natural-density claim. [InverseWords.lean](LEAN/InverseWords.lean) verifies exact reverse-word legality, conversion to ValChain, descent and first contraction; [CI 47314351593](https://github.com/WhoSia/COLLATZ-X/actions/runs/47314351593) passed on first run. Global forward-endpoint optimality remains open.
+
+## E93 — Actual integer first-hit records
+[E93](BARRIERS/E93.md) characterizes first inverse contractions as positive forward low records and classifies all odd unit targets <=1,062,882 at unlimited reverse depth using verified finite coefficient stopping. A finite injective segment bound localizes any shortest threshold-crossing witness to the scale of the threshold times its target. Witness existence remains unproved, and the finite safe fraction is not an asymptotic density. [RecordFrontier.lean](LEAN/RecordFrontier.lean) is the scalar arithmetic formalization; consult actual CI receipt. Both universal obligations remain open.
