@@ -1,0 +1,11 @@
+python PYTHON/modified_repair.py
+potential_edges=32; contraction_exact=True; base=99; max_base_steps=21
+depth 4 counts [((9, False), 1), ((15, False), 1)]
+depth 10 counts [((9, False), 63), ((9, True), 1), ((15, False), 64)]
+depth 16 counts [((9, False), 3796), ((9, True), 300), ((15, False), 4094), ((15, True), 2)]
+affine_repair_controls=200
+negative_shadow_controls=246; all passed
+Executed locally, exit 0.
+SHA256 6d12e99d08d1f4080469a04e1da14394324d8f16c662a6866a92820663b97505
+Git blob 6ad18ce7da36778aab64151e6c2d9d6f95518c0f
+No universal repair or formal kernel check.
