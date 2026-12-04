@@ -42,3 +42,5 @@ E92 run 47314351593 passed both jobs on first run. Six audited InverseWords decl
 
 ## E93 — forward record arithmetic
 `RecordFrontier.lean` formalizes comparison of a forward prefix ratio with a full word ratio, positive growth of earlier prefixes, the final exponent of a first inverse contraction, and growth from a positive affine correction. CI [47316990227](https://github.com/WhoSia/COLLATZ-X/actions/runs/47316990227) checks commit c4d3c05dcca93fa3e5381a71880967563f4410a8. The full forward enumeration completeness, finite segment packing and threshold localization are paper proofs; the Python finite classification is separate. Verify the actual run before claiming kernel success. Reproduce with `lake env lean RecordFrontier.lean`.
+
+E93 hosted run 47316990227 passed on first attempt. All five audited declarations have standard axioms only, no sorryAx. Receipt: `../EVIDENCE/lean_record_frontier_2026-12-04.txt`. Packing and threshold localization are not formalized.
