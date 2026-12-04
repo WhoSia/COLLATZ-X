@@ -1,0 +1,8 @@
+python PYTHON/tripling_descent.py
+forced_high_join_controls [127, 43]
+ranks 199999 routes {'C': 16667, 'DIC': 5556, 'DII': 5555, 'E': 100000, 'I': 16666, 'ODDIIC': 5556, 'OE': 49999}
+conditional_tripling_edges 27779 negative_shadow_pairs 238
+All checks passed. No universal tripling implication established.
+SHA256 19214e6fe19e5fa8f208d255a9deb8138e7848ff4711925dbbac609c18cb3610
+Git blob 3af5447c17f222c70a074ea4c851fb9b4fae78c5
+Local exact Python replay, exit 0. No universal propagation or formal kernel check.
