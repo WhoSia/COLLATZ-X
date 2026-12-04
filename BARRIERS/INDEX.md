@@ -120,3 +120,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E89 — Normalized block-lattice obstruction and residual geometric factor](E89.md)
 
 - [E90 — Normalized cycle dynamics and the affine-chain formal bridge](E90.md)
+
+- [E91 — Variable valuation clocks, shifted congruence phases and exact cycle lattice](E91.md)
