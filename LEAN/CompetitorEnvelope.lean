@@ -27,8 +27,10 @@ theorem largerSourceGap (p q p' q' n m y b b' : ℤ)
     q*q'*n < q*p'*y := by
   have h1 := mul_lt_mul_of_pos_left hnm (mul_pos hq hq')
   have h2 := mul_nonneg (le_of_lt hq) hb'
-  rw [he']
-  nlinarith only [h1,h2]
+  calc
+    q*q'*n < q*q'*m := h1
+    _ ≤ q*(q'*m+b') := by nlinarith only [h2]
+    _ = q*p'*y := by rw [← he']; ring
 
 theorem cancelThreeTwo (a : ℕ) (z : ℤ)
     (h : (2 : ℤ)^a ∣ 3*z) : (2 : ℤ)^a ∣ z := by
@@ -77,8 +79,10 @@ theorem commonWordResidue (as : List ℕ) (x x' y y' : ℤ)
   have hodd : y'-y=2*((y'-y)/2) := by omega
   have hd : (2 : ℤ)^(as.sum+1) ∣ (3 : ℤ)^as.length*(x'-x) := by
     refine ⟨(y'-y)/2,?_⟩
-    rw [hdiff,hodd,pow_succ]
-    ring
+    calc
+      (3 : ℤ)^as.length*(x'-x) = (2 : ℤ)^as.sum*(y'-y) := hdiff
+      _ = (2 : ℤ)^as.sum*(2*((y'-y)/2)) := congrArg (fun z : ℤ => (2 : ℤ)^as.sum*z) hodd
+      _ = (2 : ℤ)^(as.sum+1)*((y'-y)/2) := by rw [pow_succ]; ring
   exact cancelThreePowerTwo (as.sum+1) as.length (x'-x) hd
 
 #print axioms sourceEnvelope
