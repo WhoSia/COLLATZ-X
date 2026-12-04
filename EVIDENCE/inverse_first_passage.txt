@@ -1,0 +1,10 @@
+python PYTHON/inverse_first_passage.py
+N=256; partial=0.517160542738; tail_bound=0.000037670081; upper=0.517198212819
+unit_safe_lower=0.224202680771; certified > 22.42%
+exhaustive_depth=12; first_words=3331; residue_cylinders=3331; actual_inverse_edges=38879
+finite_union=247889/531441; unit_safe=106405/354294
+overlap_corrected_upper=0.477494840291; unit_safe_lower=0.283757739564; certified > 28.37%
+All exact assertions passed. Infinite Haar bound is not a natural-density theorem.
+Exit 0. Exact integer/Fraction assertions; decimals for display.
+SHA256 77ccdaaba3decc8a0e4ac72c899b6758f0fde091979be62a450c6ae09e947aa4
+Git blob 99f321f31bba5ff5d447c1fa26b268385516e22c
