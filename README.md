@@ -122,3 +122,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E90 — Normalized cycle dynamics and formal bridge
 [E90](BARRIERS/E90.md) derives integer normalized cycle states and two-sided residues from E89's equal-clock setting. Equal adjacent binary digits force H>PQ, independently recovering a related known exclusion of non-alternating mixed binary integer cycles. [CycleClosure.lean](LEAN/CycleClosure.lean) connects the closed integer affine recurrence to the normalized mean using Mathlib gcd identities; see verification receipt for exact checked scope. No arbitrary-cycle exclusion or Collatz proof.
+
+## E91 — Variable-clock valuation arithmetic
+[E91](BARRIERS/E91.md) derives modular phase transport, a cofactor condition and a shifted-state lattice without an equal-clock assumption. [VariableClock.lean](LEAN/VariableClock.lean) formally verifies exact valuation-step uniqueness, arbitrary valuation-chain evaluation, closure and modular arithmetic; [CI 47311055954](https://github.com/WhoSia/COLLATZ-X/actions/runs/47311055954) passed. Global order and lattice consequences remain paper proofs. No universal cycle or divergence exclusion.
