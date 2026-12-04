@@ -125,3 +125,6 @@ The current work is focused on arithmetic tools that couple integer height and l
 
 ## E91 — Variable-clock valuation arithmetic
 [E91](BARRIERS/E91.md) derives modular phase transport, a cofactor condition and a shifted-state lattice without an equal-clock assumption. [VariableClock.lean](LEAN/VariableClock.lean) formally verifies exact valuation-step uniqueness, arbitrary valuation-chain evaluation, closure and modular arithmetic; [CI 47311055954](https://github.com/WhoSia/COLLATZ-X/actions/runs/47311055954) passed. Global order and lattice consequences remain paper proofs. No universal cycle or divergence exclusion.
+
+## E92 — First contracting inverse words
+[E92](BARRIERS/E92.md) certifies that more than 28.37% of 3-adic units by normalized Haar measure admit no inverse word of slope <1, even with unbounded depth. This is a paper/ exact Python proof, not an integer natural-density claim. [InverseWords.lean](LEAN/InverseWords.lean) verifies exact reverse-word legality, conversion to ValChain, descent and first contraction; [CI 47314351593](https://github.com/WhoSia/COLLATZ-X/actions/runs/47314351593) passed on first run. Global forward-endpoint optimality remains open.
