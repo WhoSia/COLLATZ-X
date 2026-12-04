@@ -1,0 +1,17 @@
+python PYTHON/optimal_prefix.py --power 10
+X=118098; odd_sources=59049; all_coefficient_stops_found; max_shortcut_stop=135; prefix_checks=126189; updates=55346; closed_forward_union=165415
+odd_units=39366; slope_safe=11720; actual_ancestor_minimal=11720; difference=0
+optimal_prefix_replay=250738; independent_table_checks=192413; outside_scan=58325
+L=1; forced_targets=19683; distinct_optimal_sources=10184; min_odd_depth=1; max_clock=132
+L=2; forced_targets=6561; distinct_optimal_sources=3800; min_odd_depth=2; max_clock=71
+L=3; forced_targets=2187; distinct_optimal_sources=1341; min_odd_depth=3; max_clock=71
+L=4; forced_targets=729; distinct_optimal_sources=463; min_odd_depth=4; max_clock=71
+L=5; forced_targets=243; distinct_optimal_sources=155; min_odd_depth=5; max_clock=71
+L=6; forced_targets=81; distinct_optimal_sources=54; min_odd_depth=6; max_clock=32
+L=7; forced_targets=27; distinct_optimal_sources=18; min_odd_depth=7; max_clock=30
+L=8; forced_targets=9; distinct_optimal_sources=6; min_odd_depth=8; max_clock=30
+finite_orbit_union_checks=9180; image_shell_checks=14; exact_entropy_inequalities=4; all passed
+No infinite forward orbit constructed; no claim of finite proof of convergence.
+Exit 0. Exact integer arithmetic and Fraction inequalities.
+SHA256 58e2f2d09c95218a539110bb23062cefa31ad845496825f6e5599b1474631cc2
+Git blob bb41e75b2e0662de43c861fd08ceb7a16fcaa91f
