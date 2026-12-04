@@ -1,0 +1,19 @@
+# E92 verification receipt (2026-12-04 KST)
+
+Hosted run https://github.com/WhoSia/COLLATZ-X/actions/runs/47314351593
+Tested commit 50b4fc026806fcaff3b540d94a7627b7eb649d7d.
+Lean job 144977435257 and Rust job 144977434780 both completed successfully.
+Lean 4.19.0 (6caaee842e94), Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+InverseWords.lean blob 7d7117c9da035264bf910838c13a908598387e8d.
+Hosted SHA256 4846a6fcb74ccc5c1f3bc6cb6cea1ff1c22094cd877629c20a6146c6757f3f59.
+Full Mathlib via imported modules; lake build VariableClock and lake env lean InverseWords.lean passed on first run.
+Audited declarations:
+revEval: [propext]
+inverseExact: [propext, Classical.choice, Quot.sound]
+inverseIff: [propext, Classical.choice, Quot.sound]
+reverseToForward: [propext]
+inverseDescent: [propext, Classical.choice, Quot.sound]
+firstContractIndex: [propext, Classical.choice, Quot.sound]
+No sorryAx. Existing E45/E89/E90/E91 checks passed; Rust job is prior E45 replay, not E92.
+Exact local Python execution: source SHA256 77ccdaaba3decc8a0e4ac72c899b6758f0fde091979be62a450c6ae09e947aa4, blob 99f321f31bba5ff5d447c1fa26b268385516e22c matches repository.
+Scope: inverse-word affine evaluation, sufficiency of integrality and positivity/oddness, forward ValChain conversion, strict slope descent, existence of first contracting prefix. The infinite Haar measure bound and counting recurrence have paper/Python proof only; no claim of natural density of the infinite integer intersection, universal divergence or cycle exclusion, or formalization of measure theory.
