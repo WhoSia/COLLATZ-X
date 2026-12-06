@@ -509,4 +509,76 @@ theorem uniqueHitClock (x a : ℤ) (k l : ℕ)
 #print axioms branchWeightCertificate
 #print axioms uniqueHitClock
 
+
+/-! Basin invariance and the exact odd-prefix clock.
+    The external Emerick source package is NOT imported: its Collatz.lean
+    assumes the conjecture as an axiom. These proofs use only our kernel. -/
+
+def reachesOne (x : ℤ) : Prop := ∃ k : ℕ, walk k x = 1
+
+theorem stepOne : shortcut 1 = 2 := by
+  norm_num [shortcut]
+
+theorem stepTwo : shortcut 2 = 1 := by
+  norm_num [shortcut]
+
+theorem reachesStepIff (x : ℤ) :
+    reachesOne (shortcut x) ↔ reachesOne x := by
+  constructor
+  · rintro ⟨k, hk⟩
+    exact ⟨k+1, by simpa only [walk] using hk⟩
+  · rintro ⟨k, hk⟩
+    cases k with
+    | zero =>
+      have hx : x=1 := by simpa only [walk] using hk
+      subst x
+      exact ⟨1, by simp [walk, stepOne, stepTwo]⟩
+    | succ k =>
+      exact ⟨k, by simpa only [walk] using hk⟩
+
+theorem reachesEvenIff (n : ℤ) :
+    reachesOne (2*n) ↔ reachesOne n := by
+  have h := reachesStepIff (2*n)
+  rw [stepEven] at h
+  exact h.symm
+
+theorem reachesOddIff (n : ℤ) :
+    reachesOne (2*n+1) ↔ reachesOne (3*n+2) := by
+  have hs : shortcut (2*n+1)=3*n+2 := by
+    have he : 2*n+1=2*(n+1)-1 := by ring
+    rw [he, stepOddShift]
+    ring
+  have h := reachesStepIff (2*n+1)
+  rw [hs] at h
+  exact h.symm
+
+/-- A prefix of an arbitrarily long odd run, with a residual exponent.
+    Writing h=i+j avoids truncated subtraction in the exponent. -/
+theorem oddRunPrefix (i j : ℕ) (u : ℤ) :
+    walk i ((2 : ℤ)^(i+j)*u-1) =
+      (2 : ℤ)^j*(3 : ℤ)^i*u-1 := by
+  have he : (2 : ℤ)^(i+j)*u-1 =
+      (2 : ℤ)^i*((2 : ℤ)^j*u)-1 := by rw [pow_add]; ring
+  rw [he, oddRun]
+  ring
+
+/-- A guaranteed remaining factor of four forces another single-halving
+    compound odd-to-odd step. -/
+theorem oddPrefixModFour (i j : ℕ) (u : ℤ) :
+    walk i ((2 : ℤ)^(i+(j+2))*u-1) % 4 = 3 := by
+  rw [oddRunPrefix]
+  have he : (2 : ℤ)^(j+2)*(3 : ℤ)^i*u-1 =
+      4*((2 : ℤ)^j*(3 : ℤ)^i*u)-1 := by
+    rw [pow_add]
+    norm_num
+    ring
+  rw [he]
+  omega
+
+#print axioms reachesStepIff
+#print axioms reachesEvenIff
+#print axioms reachesOddIff
+#print axioms oddRunPrefix
+#print axioms oddPrefixModFour
+
 end CollatzX.MixedLadder
