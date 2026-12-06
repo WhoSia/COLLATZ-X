@@ -796,4 +796,39 @@ theorem sentinelNumerator (w : List Bool) (p : ℕ) :
 #print axioms sentinelGapsPos
 #print axioms sentinelNumerator
 
+
+/-! Low-position splitting for signed histograms.
+    The words are read highest position first. -/
+
+theorem reverseOffsetAppendLowFalse (w : List Bool) :
+    reverseOffset (w++[false])=2*reverseOffset w := by
+  induction w with
+  | nil => norm_num [reverseOffset]
+  | cons b w ih =>
+    cases b <;> simp [reverseOffset, ih, List.length_append, pow_succ] <;> ring
+
+theorem reverseOffsetAppendLowTrue (w : List Bool) :
+    reverseOffset (w++[true])=2*reverseOffset w+2*3^(wordOnes w) := by
+  induction w with
+  | nil => norm_num [reverseOffset, wordOnes]
+  | cons b w ih =>
+    cases b <;> simp [reverseOffset, wordOnes, ih, List.length_append, pow_succ] <;> ring
+
+theorem wordOnesAppendLow (w : List Bool) (b : Bool) :
+    wordOnes (w++[b])=wordOnes w+(if b then 1 else 0) := by
+  induction w with
+  | nil => cases b <;> simp [wordOnes]
+  | cons c w ih =>
+    cases c <;> cases b <;> simp [wordOnes, ih, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+theorem signedHistogramSplit (a b c d : ℝ) (h : a+b=c+d) :
+    |a-c|≤|b-d| := by
+  have he : a-c=-(b-d) := by linarith
+  rw [he, abs_neg]
+
+#print axioms reverseOffsetAppendLowFalse
+#print axioms reverseOffsetAppendLowTrue
+#print axioms wordOnesAppendLow
+#print axioms signedHistogramSplit
+
 end CollatzX.MixedLadder
