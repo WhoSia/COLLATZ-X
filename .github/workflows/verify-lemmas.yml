@@ -32,7 +32,7 @@ jobs:
           lake update
           lake exe cache get
           git -C .lake/packages/mathlib rev-parse HEAD
-          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean InverseWords.lean RecordFrontier.lean OptimalPrefix.lean CompetitorEnvelope.lean Return27.lean lean-toolchain lake-manifest.json
+          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean InverseWords.lean RecordFrontier.lean OptimalPrefix.lean CompetitorEnvelope.lean Return27.lean MixedLadder.lean lean-toolchain lake-manifest.json
           lake env lean E45.lean 2>&1 | tee /tmp/e45-lean.log
           lake env lean BlockLattice.lean 2>&1 | tee /tmp/block-lattice-lean.log
           lake build BlockLattice
@@ -44,7 +44,8 @@ jobs:
           lake env lean OptimalPrefix.lean 2>&1 | tee /tmp/optimal-prefix-lean.log
           lake env lean CompetitorEnvelope.lean 2>&1 | tee /tmp/competitor-envelope-lean.log
           lake env lean Return27.lean 2>&1 | tee /tmp/return27-lean.log
-          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log /tmp/inverse-words-lean.log /tmp/record-frontier-lean.log /tmp/optimal-prefix-lean.log /tmp/competitor-envelope-lean.log /tmp/return27-lean.log; then exit 1; fi
+          lake env lean MixedLadder.lean 2>&1 | tee /tmp/mixed-ladder-lean.log
+          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log /tmp/inverse-words-lean.log /tmp/record-frontier-lean.log /tmp/optimal-prefix-lean.log /tmp/competitor-envelope-lean.log /tmp/return27-lean.log /tmp/mixed-ladder-lean.log; then exit 1; fi
   rust:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
