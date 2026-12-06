@@ -467,7 +467,9 @@ theorem exponentTable : ∀ r : Fin 9, r.val%3≠0 →
     unitResidue (exponentFirst r.val) r.val ∧
     unitResidue (exponentSecond r.val) r.val ∧
     unitResidue (exponentFirst r.val+6) r.val ∧
-    unitResidue (exponentSecond r.val+6) r.val := by decide
+    unitResidue (exponentSecond r.val+6) r.val := by
+  unfold unitResidue
+  decide
 
 /-- Integer certificates for the four rational lower bounds on the
     branching weights (3/2^k)^(3/10). No real approximations. -/
