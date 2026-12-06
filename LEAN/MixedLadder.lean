@@ -649,4 +649,79 @@ theorem balancedLiftBasin (m : ℕ) (x y t : ℤ)
 #print axioms reachesWalkIff
 #print axioms balancedLiftBasin
 
+
+/-! Monks (2006), modular affine routing, and exact sufficient-set interface.
+    A and B are inverse even/odd affine branches, C and D their inverses.
+    The ring identities do not assert that an arbitrary modular path is legal. -/
+
+section Routing
+variable {R : Type*} [CommRing R]
+
+def invEven (x : R) : R := 2*x
+def invOdd (j x : R) : R := j*(2*x-1)
+def fwdEven (i x : R) : R := i*x
+def fwdOdd (i x : R) : R := i*(3*x+1)
+
+/-- Commutator B A B⁻¹ A⁻¹ is translation by 1/3. -/
+theorem routingTranslation (i j x : R)
+    (hi : 2*i=1) (hj : 3*j=1) :
+    invOdd j (invEven (fwdOdd i (fwdEven i x)))=x+j := by
+  unfold invOdd invEven fwdOdd fwdEven
+  calc
+    j*(2*(2*(i*(3*(i*x)+1)))-1)
+        = j*(2*i*(2*i)*(3*x)+2*(2*i)-1) := by ring
+    _ = j*(3*x+1) := by rw [hi]; ring
+    _ = x+j := by
+      calc
+        j*(3*x+1)=(3*j)*x+j := by ring
+        _=x+j := by rw [hj]; ring
+
+theorem routingOddFixedPoint (j x : R) (hj : 3*j=1) :
+    invOdd j x+1=(2*j)*(x+1) := by
+  unfold invOdd
+  linear_combination -hj
+
+end Routing
+
+def merges (x y : ℤ) : Prop := ∃ k l : ℕ, walk k x=walk l y
+
+theorem mergesRefl (x : ℤ) : merges x x := ⟨0,0,rfl⟩
+
+theorem mergesSymm {x y : ℤ} (h : merges x y) : merges y x := by
+  obtain ⟨k,l,h⟩ := h
+  exact ⟨l,k,h.symm⟩
+
+theorem mergesTrans {x y z : ℤ} (h : merges x y) (g : merges y z) :
+    merges x z := by
+  obtain ⟨k,l,h⟩ := h
+  obtain ⟨m,n,g⟩ := g
+  refine ⟨k+m,n+l,?_⟩
+  rw [walkAdd,h,walkAdd,← g,← walkAdd,← walkAdd]
+  rw [Nat.add_comm l m]
+
+theorem mergesBasin {x y : ℤ} (h : merges x y) :
+    reachesOne x ↔ reachesOne y := by
+  obtain ⟨k,l,h⟩ := h
+  calc
+    reachesOne x ↔ reachesOne (walk k x) := (reachesWalkIff k x).symm
+    _ ↔ reachesOne (walk l y) := by rw [h]
+    _ ↔ reachesOne y := reachesWalkIff l y
+
+/-- Monks's sufficient-set implication, not the AP sufficiency theorem. -/
+theorem sufficientBasin (S : Set ℤ)
+    (hs : ∀ x : ℤ, 0<x → ∃ y ∈ S, merges x y)
+    (hc : ∀ y ∈ S, reachesOne y) :
+    ∀ x : ℤ, 0<x → reachesOne x := by
+  intro x hx
+  obtain ⟨y,hy,hm⟩ := hs x hx
+  exact (mergesBasin hm).mpr (hc y hy)
+
+#print axioms routingTranslation
+#print axioms routingOddFixedPoint
+#print axioms mergesRefl
+#print axioms mergesSymm
+#print axioms mergesTrans
+#print axioms mergesBasin
+#print axioms sufficientBasin
+
 end CollatzX.MixedLadder
