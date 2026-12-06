@@ -903,7 +903,7 @@ theorem sideBranchDisjoint (f : α → α) (S : Set α) {p q : α}
     Disjoint {x | predecessorOf f x p} {x | predecessorOf f x q} := by
   rw [Set.disjoint_left]
   intro x hx hy
-  have h := sideBranchIncomparable f S hp hq hfp hfq hne
+  have h := sideBranchIncomparable f S hf hp hq hfp hfq hne
   rcases commonPredecessorComparable f hx hy with hxy | hyx
   · exact h.1 hxy
   · exact h.2 hyx
@@ -915,18 +915,19 @@ end SideBranches
 theorem reciprocalBudget {ι : Type*} (I : Finset ι)
     (w mass : ι → ℝ) (c X : ℝ)
     (hc : 0<c) (hX : 0<X)
-    (hl : ∀ i ∈ I, c*X*w i≤mass i)
+    (hl : ∀ i ∈ I, c * X * w i ≤ mass i)
     (hu : ∑ i ∈ I, mass i ≤ X) :
     ∑ i ∈ I, w i ≤ 1/c := by
   have h := Finset.sum_le_sum hl
   rw [← Finset.mul_sum] at h
   have h' : c*X*(∑ i ∈ I, w i)≤X := h.trans hu
   apply (le_div_iff₀ hc).2
-  apply (le_of_mul_le_mul_left ?_ hX)
-  calc
-    X*((∑ i ∈ I, w i)*c)=c*X*(∑ i ∈ I, w i) := by ring
-    _≤X := h'
-    _=X*1 := by ring
+  have h'' : X * ((∑ i ∈ I, w i) * c) ≤ X * 1 := by
+    calc
+      X * ((∑ i ∈ I, w i) * c) = c * X * (∑ i ∈ I, w i) := by ring
+      _ ≤ X := h'
+      _ = X * 1 := by ring
+  exact le_of_mul_le_mul_left h'' hX
 
 #print axioms mapWalkAdd
 #print axioms commonPredecessorComparable
