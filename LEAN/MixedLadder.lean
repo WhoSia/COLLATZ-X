@@ -291,4 +291,121 @@ theorem normalizedTerminalInjective (x y : ℚ)
 #print axioms terminalOffset
 #print axioms normalizedTerminalInjective
 
+
+/-! Signed general blocks. Clear denominators before using the dyadic
+    separation lemma. The S-unit theorem is external, not an axiom. -/
+
+theorem shiftedBlockTransport (h e : ℕ) (u y : ℤ)
+    (hc : (3 : ℤ)^h*u-1=(2 : ℤ)^e*y) :
+    (2 : ℤ)^(h+e)*(y+1) =
+      (3 : ℤ)^h*((2 : ℤ)^h*u)+(2 : ℤ)^(h+e)-(2 : ℤ)^h := by
+  rw [pow_add]
+  calc
+    (2 : ℤ)^h*2^e*(y+1) =
+      (2 : ℤ)^h*((2 : ℤ)^e*y+(2 : ℤ)^e) := by ring
+    _ = (3 : ℤ)^h*((2 : ℤ)^h*u)+(2 : ℤ)^h*2^e-(2 : ℤ)^h := by
+      rw [← hc]
+      ring
+
+def dyadicSum : List (ℕ × ℤ) → ℤ
+  | [] => 0
+  | p::ps => (2 : ℤ)^p.1*p.2+dyadicSum ps
+
+theorem dyadicPowerDvd (k d : ℕ) (h : k≤d) :
+    (2 : ℤ)^k ∣ (2 : ℤ)^d := by
+  have hd : d=k+(d-k) := by omega
+  refine ⟨(2 : ℤ)^(d-k), ?_⟩
+  calc
+    (2 : ℤ)^d = (2 : ℤ)^(k+(d-k)) := congrArg (fun n : ℕ => (2 : ℤ)^n) hd
+    _ = (2 : ℤ)^k*(2 : ℤ)^(d-k) := pow_add _ _ _
+
+theorem dyadicSumDvd (k : ℕ) (xs : List (ℕ × ℤ))
+    (h : ∀ p ∈ xs, k≤p.1) :
+    (2 : ℤ)^k ∣ dyadicSum xs := by
+  induction xs with
+  | nil => simp [dyadicSum]
+  | cons p ps ih =>
+    have hp := dyadicPowerDvd k p.1 (h p (by simp))
+    have ht := ih (fun q hq => h q (List.mem_cons_of_mem _ hq))
+    change (2 : ℤ)^k ∣ (2 : ℤ)^p.1*p.2+dyadicSum ps
+    exact dvd_add (dvd_mul_of_dvd_left hp _) ht
+
+/-- The uniquely lowest dyadic exponent cannot cancel with higher terms. -/
+theorem dyadicHeadNotDvd (k : ℕ) (c : ℤ) (xs : List (ℕ × ℤ))
+    (hc : c%2=1) (ht : ∀ p ∈ xs, k<p.1) :
+    ¬ ((2 : ℤ)^(k+1) ∣ dyadicSum ((k,c)::xs)) := by
+  obtain ⟨t, hsum⟩ := dyadicSumDvd (k+1) xs (fun p hp => by
+    have h := ht p hp
+    omega)
+  rintro ⟨q,hq⟩
+  change (2 : ℤ)^k*c+dyadicSum xs=(2 : ℤ)^(k+1)*q at hq
+  rw [hsum] at hq
+  simp only [pow_succ] at hq
+  have he : (2 : ℤ)^k*(c+2*t)=(2 : ℤ)^k*(2*q) := by
+    linear_combination hq
+  have hp : (2 : ℤ)^k≠0 := by positivity
+  have hcancel : c+2*t=2*q := mul_left_cancel₀ hp he
+  omega
+
+/-- For a selected ordered list of cleared correction terms, the only
+    sums divisible by the common denominator are zero (empty selection)
+    or the terminal coefficient 2^D. -/
+theorem dyadicIntegralCorrection (D : ℕ) (xs : List (ℕ × ℤ))
+    (ho : xs.Pairwise (fun p q => p.1<q.1))
+    (hb : ∀ p ∈ xs, p.1≤D)
+    (hc : ∀ p ∈ xs, p.2%2=1)
+    (hterm : ∀ p ∈ xs, p.1=D → p.2=1)
+    (hd : (2 : ℤ)^D ∣ dyadicSum xs) :
+    dyadicSum xs=0 ∨ dyadicSum xs=(2 : ℤ)^D := by
+  cases xs with
+  | nil => simp [dyadicSum]
+  | cons p ps =>
+    obtain ⟨k,c⟩ := p
+    have hk : k≤D := hb (k,c) (by simp)
+    have hh : c%2=1 := hc (k,c) (by simp)
+    have ht : ∀ q ∈ ps, k<q.1 := (List.pairwise_cons.mp ho).1
+    by_cases he : k=D
+    · have hnil : ps=[] := by
+        cases ps with
+        | nil => rfl
+        | cons q qs =>
+          have hl := ht q (by simp)
+          have hu := hb q (by simp)
+          omega
+      have hcoef : c=1 := hterm (k,c) (by simp) he
+      right
+      simp [dyadicSum, hnil, he, hcoef]
+    · have hkd : k+1≤D := by omega
+      exact False.elim ((dyadicHeadNotDvd k c ps hh ht)
+        (dvd_trans (dyadicPowerDvd (k+1) D hkd) hd))
+
+/-- The complement of a vanishing subsum containing the initial term
+    cannot equal a positive endpoint X >= 2. -/
+theorem dyadicComplementImpossible (D : ℕ) (xs : List (ℕ × ℤ)) (X : ℤ)
+    (ho : xs.Pairwise (fun p q => p.1<q.1))
+    (hb : ∀ p ∈ xs, p.1≤D)
+    (hc : ∀ p ∈ xs, p.2%2=1)
+    (hterm : ∀ p ∈ xs, p.1=D → p.2=1)
+    (hX : 2≤X) :
+    dyadicSum xs≠(2 : ℤ)^D*X := by
+  intro he
+  have hd : (2 : ℤ)^D ∣ dyadicSum xs := ⟨X,he⟩
+  have hp : 0 < (2 : ℤ)^D := by positivity
+  rcases dyadicIntegralCorrection D xs ho hb hc hterm hd with hz | hz
+  · rw [he] at hz
+    have hpos : 0 < (2 : ℤ)^D*X := mul_pos hp (by omega)
+    omega
+  · rw [he] at hz
+    have hlt : (2 : ℤ)^D*1 < (2 : ℤ)^D*X :=
+      mul_lt_mul_of_pos_left (by omega) hp
+    rw [mul_one] at hlt
+    omega
+
+#print axioms shiftedBlockTransport
+#print axioms dyadicPowerDvd
+#print axioms dyadicSumDvd
+#print axioms dyadicHeadNotDvd
+#print axioms dyadicIntegralCorrection
+#print axioms dyadicComplementImpossible
+
 end CollatzX.MixedLadder
