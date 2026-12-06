@@ -408,4 +408,103 @@ theorem dyadicComplementImpossible (D : ℕ) (xs : List (ℕ × ℤ)) (X : ℤ)
 #print axioms dyadicIntegralCorrection
 #print axioms dyadicComplementImpossible
 
+
+/-! Threshold-avoiding inverse trees. The analytic KL bound is external.
+    This section formalizes the local inverse path and branching certificate. -/
+
+theorem oddBranchPath (d : ℕ) (n p : ℤ)
+    (h : 3*p+1=2*((2 : ℤ)^d*n)) :
+    walk (d+1) p=n := by
+  have hp : p%2≠0 := by omega
+  have hs : shortcut p=(2 : ℤ)^d*n := by
+    unfold shortcut
+    rw [if_neg hp,h]
+    omega
+  change walk d (shortcut p)=n
+  rw [hs, evenRun]
+
+theorem branchSize (n p B : ℤ) (hn : 1<n)
+    (hlo : 4≤B) (hhi : B≤8192) (he : 3*p+1=B*n) :
+    n<p ∧ 3*p<8192*n := by
+  have hl := mul_le_mul_of_nonneg_right hlo (show 0≤n by omega)
+  have hu := mul_le_mul_of_nonneg_right hhi (show 0≤n by omega)
+  constructor <;> omega
+
+theorem branchUnit (n p B : ℤ)
+    (he : 3*p+1=B*n)
+    (hr : (B*n)%9=4 ∨ (B*n)%9=7) : p%3≠0 := by
+  omega
+
+def exponentFirst (r : ℕ) : ℕ :=
+  match r with
+  | 1 => 2
+  | 2 => 3
+  | 4 => 2
+  | 5 => 3
+  | 7 => 4
+  | 8 => 5
+  | _ => 0
+
+def exponentSecond (r : ℕ) : ℕ :=
+  match r with
+  | 1 => 4
+  | 2 => 7
+  | 4 => 6
+  | 5 => 5
+  | 7 => 6
+  | 8 => 7
+  | _ => 0
+
+def unitResidue (k r : ℕ) : Prop :=
+  (2^k*r)%9=4 ∨ (2^k*r)%9=7
+
+/-- Exact six-residue certificate for four inverse choices.
+    The other two exponents are obtained by adding six. -/
+theorem exponentTable : ∀ r : Fin 9, r.val%3≠0 →
+    2≤exponentFirst r.val ∧ exponentFirst r.val≤5 ∧
+    exponentFirst r.val<exponentSecond r.val ∧ exponentSecond r.val≤7 ∧
+    exponentSecond r.val<exponentFirst r.val+6 ∧
+    unitResidue (exponentFirst r.val) r.val ∧
+    unitResidue (exponentSecond r.val) r.val ∧
+    unitResidue (exponentFirst r.val+6) r.val ∧
+    unitResidue (exponentSecond r.val+6) r.val := by decide
+
+/-- Integer certificates for the four rational lower bounds on the
+    branching weights (3/2^k)^(3/10). No real approximations. -/
+theorem branchWeightCertificate :
+    (49 : ℕ)^10*2^15<3^3*100^10 ∧
+    (32 : ℕ)^10*2^21<3^3*100^10 ∧
+    (14 : ℕ)^10*2^33<3^3*100^10 ∧
+    (9 : ℕ)^10*2^39<3^3*100^10 ∧
+    (100 : ℕ)<49+32+14+9 := by norm_num
+
+/-- Two starts of a single trajectory that reach a nonperiodic target
+    cannot do so at two different clocks. -/
+theorem uniqueHitClock (x a : ℤ) (k l : ℕ)
+    (hk : walk k x=a) (hl : walk l x=a)
+    (hn : ∀ t : ℕ, 0<t → walk t a≠a) : k=l := by
+  by_contra hne
+  rcases le_total k l with hkl | hlk
+  · have he : l=k+(l-k) := by omega
+    have hpos : 0<l-k := by omega
+    have hh : walk (l-k) a=a := by
+      calc
+        walk (l-k) a=walk (k+(l-k)) x := by rw [walkAdd,hk]
+        _=a := by rw [← he,hl]
+    exact hn _ hpos hh
+  · have he : k=l+(k-l) := by omega
+    have hpos : 0<k-l := by omega
+    have hh : walk (k-l) a=a := by
+      calc
+        walk (k-l) a=walk (l+(k-l)) x := by rw [walkAdd,hl]
+        _=a := by rw [← he,hk]
+    exact hn _ hpos hh
+
+#print axioms oddBranchPath
+#print axioms branchSize
+#print axioms branchUnit
+#print axioms exponentTable
+#print axioms branchWeightCertificate
+#print axioms uniqueHitClock
+
 end CollatzX.MixedLadder
