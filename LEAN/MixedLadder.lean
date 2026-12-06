@@ -724,4 +724,76 @@ theorem sufficientBasin (S : Set ℤ)
 #print axioms mergesBasin
 #print axioms sufficientBasin
 
+
+/-! Sentinel encoding for fixed-cardinality parity words. Read the word
+    from the highest position down. All numerators are exact naturals;
+    no probabilistic mixing theorem is assumed here. -/
+
+def wordOnes : List Bool → ℕ
+  | [] => 0
+  | b::w => wordOnes w + if b then 1 else 0
+
+def sentinelGaps : ℕ → List Bool → List ℕ
+  | p, [] => [p+1]
+  | p, false::w => sentinelGaps (p+1) w
+  | p, true::w => (p+1)::sentinelGaps 0 w
+
+def gapNumerator : List ℕ → ℕ
+  | [] => 0
+  | _::g => 2^g.sum+3*gapNumerator g
+
+def reverseOffset : List Bool → ℕ
+  | [] => 0
+  | false::w => reverseOffset w
+  | true::w => 2^(w.length+1)+3*reverseOffset w
+
+theorem sentinelGapsSum (w : List Bool) (p : ℕ) :
+    (sentinelGaps p w).sum=p+w.length+1 := by
+  induction w generalizing p with
+  | nil => simp [sentinelGaps]
+  | cons b w ih =>
+    cases b
+    · simp only [sentinelGaps, List.length_cons, ih]
+      omega
+    · simp only [sentinelGaps, List.sum_cons, List.length_cons, ih]
+      omega
+
+theorem sentinelGapsLength (w : List Bool) (p : ℕ) :
+    (sentinelGaps p w).length=wordOnes w+1 := by
+  induction w generalizing p with
+  | nil => simp [sentinelGaps, wordOnes]
+  | cons b w ih =>
+    cases b <;> simp [sentinelGaps, wordOnes, ih, Nat.add_assoc]
+
+theorem sentinelGapsPos (w : List Bool) (p : ℕ) :
+    ∀ a ∈ sentinelGaps p w, 0<a := by
+  induction w generalizing p with
+  | nil => simp [sentinelGaps]
+  | cons b w ih =>
+    cases b
+    · simpa only [sentinelGaps] using ih (p+1)
+    · intro a ha
+      simp only [sentinelGaps, List.mem_cons] at ha
+      rcases ha with h | h
+      · omega
+      · exact ih 0 a h
+
+/-- Multiplying the Syracuse offset by the fixed power of two
+    gives the subset numerator plus exactly one sentinel digit. -/
+theorem sentinelNumerator (w : List Bool) (p : ℕ) :
+    gapNumerator (sentinelGaps p w)=reverseOffset w+3^(wordOnes w) := by
+  induction w generalizing p with
+  | nil => simp [sentinelGaps, gapNumerator, reverseOffset, wordOnes]
+  | cons b w ih =>
+    cases b
+    · simpa [sentinelGaps, reverseOffset, wordOnes] using ih (p+1)
+    · simp only [sentinelGaps, gapNumerator, reverseOffset, wordOnes, if_true,
+        sentinelGapsSum, ih, Nat.zero_add, pow_succ]
+      ring
+
+#print axioms sentinelGapsSum
+#print axioms sentinelGapsLength
+#print axioms sentinelGapsPos
+#print axioms sentinelNumerator
+
 end CollatzX.MixedLadder
