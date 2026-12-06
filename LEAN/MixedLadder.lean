@@ -192,4 +192,103 @@ theorem repeatedDoubleOdd (L : ℕ) (t : ℤ) :
 #print axioms doubleOddBlock
 #print axioms repeatedDoubleOdd
 
+
+/-! Sparse defect blocks. The S-unit finiteness theorem is external;
+    the elementary expansion and extraction of the final offset are
+    formalized here without adding it as an axiom. -/
+
+theorem halfBlock (t : ℤ) : walk 2 (4*t+1)=3*t+1 := by
+  have h₁ : shortcut (4*t+1)=6*t+2 := by
+    have he : 4*t+1=2*(2*t+1)-1 := by ring
+    rw [he, stepOddShift]
+    ring
+  have h₂ : shortcut (6*t+2)=3*t+1 := by
+    have he : 6*t+2=2*(3*t+1) := by ring
+    rw [he, stepEven]
+  change shortcut (shortcut (4*t+1))=3*t+1
+  rw [h₁,h₂]
+
+/-- The arithmetic seam equation comes from an actual finite path. -/
+theorem episodePath (L : ℕ) (t s : ℤ)
+    (hs : (9 : ℤ)^L*t-5=4*s+1) :
+    4*(walk (3*L+2) ((8 : ℤ)^L*t-5)+5)=3*(9 : ℤ)^L*t+6 := by
+  rw [walkAdd, repeatedDoubleOdd, hs, halfBlock]
+  linarith only [hs]
+
+def episodeSlope (L : ℕ) : ℚ := (3/4)*(9/8)^L
+
+def episodeWalk : List ℕ → ℚ → ℚ
+  | [], x => x
+  | L::ls, x => episodeWalk ls (episodeSlope L*x+3/2)
+
+def episodeGain : List ℕ → ℚ
+  | [] => 1
+  | L::ls => episodeSlope L*episodeGain ls
+
+def episodeOffsets : List ℕ → List ℚ
+  | [] => []
+  | _::ls => (3/2*episodeGain ls)::episodeOffsets ls
+
+theorem episodeGainPos (ls : List ℕ) : 0 < episodeGain ls := by
+  induction ls with
+  | nil => norm_num [episodeGain]
+  | cons L ls ih =>
+    change 0 < episodeSlope L*episodeGain ls
+    have hp : 0 < episodeSlope L := by
+      unfold episodeSlope
+      positivity
+    exact mul_pos hp ih
+
+theorem episodeExpansion (ls : List ℕ) (x : ℚ) :
+    episodeWalk ls x = episodeGain ls*x+(episodeOffsets ls).sum := by
+  induction ls generalizing x with
+  | nil => simp [episodeWalk, episodeGain, episodeOffsets]
+  | cons L ls ih =>
+    change episodeWalk ls (episodeSlope L*x+3/2) =
+      (episodeSlope L*episodeGain ls)*x+
+        (3/2*episodeGain ls+(episodeOffsets ls).sum)
+    rw [ih]
+    ring
+
+theorem episodeOffsetsPos (ls : List ℕ) :
+    ∀ c ∈ episodeOffsets ls, 0<c := by
+  induction ls with
+  | nil => simp [episodeOffsets]
+  | cons L ls ih =>
+    intro c hc
+    simp only [episodeOffsets,List.mem_cons] at hc
+    rcases hc with hc | hc
+    · rw [hc]
+      have hp : 0 < episodeGain ls := episodeGainPos ls
+      positivity
+    · exact ih c hc
+
+/-- Every nonempty episode word contains the same terminal correction. -/
+theorem terminalOffset (ls : List ℕ) (hne : ls≠[]) :
+    (3/2 : ℚ) ∈ episodeOffsets ls := by
+  induction ls with
+  | nil => exact False.elim (hne rfl)
+  | cons L ls ih =>
+    cases ls with
+    | nil => norm_num [episodeOffsets, episodeGain]
+    | cons K ks =>
+      have ht : (3/2 : ℚ) ∈ episodeOffsets (K::ks) := ih (by simp)
+      exact List.mem_cons_of_mem _ ht
+
+/-- Recover the final state from its normalized terminal correction. -/
+theorem normalizedTerminalInjective (x y : ℚ)
+    (hx : 0<x) (hy : 0<y) (he : (3/2)/x=(3/2)/y) : x=y := by
+  have hx0 : x≠0 := ne_of_gt hx
+  have hy0 : y≠0 := ne_of_gt hy
+  field_simp [hx0,hy0] at he
+  linarith
+
+#print axioms halfBlock
+#print axioms episodePath
+#print axioms episodeGainPos
+#print axioms episodeExpansion
+#print axioms episodeOffsetsPos
+#print axioms terminalOffset
+#print axioms normalizedTerminalInjective
+
 end CollatzX.MixedLadder
