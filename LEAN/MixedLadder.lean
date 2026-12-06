@@ -831,4 +831,107 @@ theorem signedHistogramSplit (a b c d : ℝ) (h : a+b=c+d) :
 #print axioms wordOnesAppendLow
 #print axioms signedHistogramSplit
 
+
+/-! A generic deterministic side-branch antichain argument.
+    No uniform density result is assumed as a Lean axiom. -/
+section SideBranches
+variable {α : Type*}
+
+def mapWalk (f : α → α) : ℕ → α → α
+  | 0, x => x
+  | k+1, x => mapWalk f k (f x)
+
+theorem mapWalkAdd (f : α → α) (k l : ℕ) (x : α) :
+    mapWalk f (k+l) x=mapWalk f l (mapWalk f k x) := by
+  induction k generalizing x with
+  | zero => simp [mapWalk]
+  | succ k ih =>
+    rw [Nat.succ_add]
+    change mapWalk f (k+l) (f x)=mapWalk f l (mapWalk f k (f x))
+    exact ih (f x)
+
+def predecessorOf (f : α → α) (x y : α) : Prop :=
+  ∃ k : ℕ, mapWalk f k x=y
+
+theorem commonPredecessorComparable (f : α → α) {x p q : α}
+    (hp : predecessorOf f x p) (hq : predecessorOf f x q) :
+    predecessorOf f p q ∨ predecessorOf f q p := by
+  obtain ⟨k,hk⟩ := hp
+  obtain ⟨l,hl⟩ := hq
+  rcases le_total k l with h | h
+  · left
+    refine ⟨l-k,?_⟩
+    have he : k+(l-k)=l := by omega
+    calc
+      mapWalk f (l-k) p=mapWalk f (k+(l-k)) x := by rw [mapWalkAdd,hk]
+      _=q := by rw [he,hl]
+  · right
+    refine ⟨k-l,?_⟩
+    have he : l+(k-l)=k := by omega
+    calc
+      mapWalk f (k-l) q=mapWalk f (l+(k-l)) x := by rw [mapWalkAdd,hl]
+      _=p := by rw [he,hk]
+
+theorem sideBranchIncomparable (f : α → α) (S : Set α) {p q : α}
+    (hf : ∀ x ∈ S, f x ∈ S)
+    (hp : p ∉ S) (hq : q ∉ S)
+    (hfp : f p ∈ S) (hfq : f q ∈ S) (hne : p ≠ q) :
+    ¬ predecessorOf f p q ∧ ¬ predecessorOf f q p := by
+  have closed : ∀ (k : ℕ) (x : α), x ∈ S → mapWalk f k x ∈ S := by
+    intro k
+    induction k with
+    | zero => intro x hx; exact hx
+    | succ k ih =>
+      intro x hx
+      exact ih (f x) (hf x hx)
+  constructor
+  · rintro ⟨k,hk⟩
+    cases k with
+    | zero => exact hne hk
+    | succ k =>
+      exact hq (hk ▸ closed k (f p) hfp)
+  · rintro ⟨k,hk⟩
+    cases k with
+    | zero => exact hne hk.symm
+    | succ k =>
+      exact hp (hk ▸ closed k (f q) hfq)
+
+theorem sideBranchDisjoint (f : α → α) (S : Set α) {p q : α}
+    (hf : ∀ x ∈ S, f x ∈ S)
+    (hp : p ∉ S) (hq : q ∉ S)
+    (hfp : f p ∈ S) (hfq : f q ∈ S) (hne : p ≠ q) :
+    Disjoint {x | predecessorOf f x p} {x | predecessorOf f x q} := by
+  rw [Set.disjoint_left]
+  intro x hx hy
+  have h := sideBranchIncomparable f S hp hq hfp hfq hne
+  rcases commonPredecessorComparable f hx hy with hxy | hyx
+  · exact h.1 hxy
+  · exact h.2 hyx
+
+end SideBranches
+
+/-- Finite reciprocal budget. The uniform predecessor estimate and
+    disjointness count enter as explicit hypotheses, not axioms. -/
+theorem reciprocalBudget {ι : Type*} (I : Finset ι)
+    (w mass : ι → ℝ) (c X : ℝ)
+    (hc : 0<c) (hX : 0<X)
+    (hl : ∀ i ∈ I, c*X*w i≤mass i)
+    (hu : ∑ i ∈ I, mass i ≤ X) :
+    ∑ i ∈ I, w i ≤ 1/c := by
+  have h := Finset.sum_le_sum hl
+  rw [← Finset.mul_sum] at h
+  have h' : c*X*(∑ i ∈ I, w i)≤X := h.trans hu
+  apply (le_div_iff₀ hc).2
+  apply (le_of_mul_le_mul_left ?_ hX)
+  calc
+    X*((∑ i ∈ I, w i)*c)=c*X*(∑ i ∈ I, w i) := by ring
+    _≤X := h'
+    _=X*1 := by ring
+
+#print axioms mapWalkAdd
+#print axioms commonPredecessorComparable
+#print axioms sideBranchIncomparable
+#print axioms sideBranchDisjoint
+#print axioms reciprocalBudget
+
 end CollatzX.MixedLadder
