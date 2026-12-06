@@ -581,4 +581,72 @@ theorem oddPrefixModFour (i j : ℕ) (u : ℤ) :
 #print axioms oddRunPrefix
 #print axioms oddPrefixModFour
 
+
+/-! Terras affine cylinder transport (Petojević–Tamura, Lemma 2.1).
+    Integer proof, independent of any global convergence assumption. -/
+
+def oddCount : ℕ → ℤ → ℕ
+  | 0, _ => 0
+  | k+1, x => oddCount k (shortcut x) + if x%2=0 then 0 else 1
+
+theorem shortcutShift (x c : ℤ) :
+    shortcut (x+2*c)=shortcut x+(if x%2=0 then c else 3*c) := by
+  have hp : (x+2*c)%2=x%2 := by omega
+  by_cases h : x%2=0
+  · simp only [shortcut, hp, h, if_true]
+    omega
+  · simp only [shortcut, hp, h, if_false]
+    omega
+
+theorem walkDyadicShift (k : ℕ) (x c : ℤ) :
+    walk k (x+2^k*c)=walk k x+3^(oddCount k x)*c ∧
+    oddCount k (x+2^k*c)=oddCount k x := by
+  induction k generalizing x c with
+  | zero => simp [walk, oddCount]
+  | succ k ih =>
+    have he : x+(2 : ℤ)^(k+1)*c=x+2*((2 : ℤ)^k*c) := by
+      rw [pow_succ]
+      ring
+    have hp : (x+2*((2 : ℤ)^k*c))%2=x%2 := by omega
+    rw [he]
+    simp only [walk, oddCount, hp, shortcutShift]
+    by_cases h : x%2=0
+    · simp only [h, if_true, Nat.add_zero]
+      exact ih (shortcut x) c
+    · simp only [h, if_false]
+      have hh : 3*((2 : ℤ)^k*c)=(2 : ℤ)^k*(3*c) := by ring
+      rw [hh]
+      obtain ⟨h1,h2⟩ := ih (shortcut x) (3*c)
+      rw [h1,h2]
+      constructor
+      · rw [pow_succ]
+        ring
+      · rfl
+
+theorem balancedLift (m : ℕ) (x y t : ℤ)
+    (hm : walk m x=walk m y) (hq : oddCount m x=oddCount m y) :
+    walk m (x+2^m*t)=walk m (y+2^m*t) := by
+  rw [(walkDyadicShift m x t).1,(walkDyadicShift m y t).1,hm,hq]
+
+theorem reachesWalkIff (k : ℕ) (x : ℤ) :
+    reachesOne (walk k x) ↔ reachesOne x := by
+  induction k generalizing x with
+  | zero => rfl
+  | succ k ih =>
+    change reachesOne (walk k (shortcut x)) ↔ reachesOne x
+    exact (ih (shortcut x)).trans (reachesStepIff x)
+
+theorem balancedLiftBasin (m : ℕ) (x y t : ℤ)
+    (hm : walk m x=walk m y) (hq : oddCount m x=oddCount m y) :
+    reachesOne (x+2^m*t) ↔ reachesOne (y+2^m*t) := by
+  have h := balancedLift m x y t hm hq
+  exact (reachesWalkIff m _).symm.trans
+    (h ▸ reachesWalkIff m (y+2^m*t))
+
+#print axioms shortcutShift
+#print axioms walkDyadicShift
+#print axioms balancedLift
+#print axioms reachesWalkIff
+#print axioms balancedLiftBasin
+
 end CollatzX.MixedLadder
