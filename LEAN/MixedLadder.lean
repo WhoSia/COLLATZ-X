@@ -1165,7 +1165,7 @@ theorem walkAffineLower (k : ℕ) (x : ℤ) :
         _ ≤ 2*(2^k*walk k (shortcut x)) := h2
         _ = _ := by ring
 
-def normalizedClock (k : ℕ) (x : ℤ) : ℝ :=
+noncomputable def normalizedClock (k : ℕ) (x : ℤ) : ℝ :=
   (2:ℝ)^k*(walk k x:ℝ)/(3:ℝ)^(oddCount k x)
 
 theorem normalizedClockLower (k : ℕ) (x : ℤ) :
