@@ -1092,4 +1092,116 @@ theorem equalClockOddCount (x y r s : ℝ) (m n : ℕ)
 #print axioms multiplicativeStripUnique
 #print axioms equalClockOddCount
 
+
+/-! Bounded normalized clock implies finite balanced equivalence class.
+    The analytic boundedness premise is explicit. -/
+theorem oddCountAdd (k l : ℕ) (x : ℤ) :
+    oddCount (k+l) x=oddCount k x+oddCount l (walk k x) := by
+  induction k generalizing x with
+  | zero => simp [oddCount, walk]
+  | succ k ih =>
+    simp only [Nat.succ_add, oddCount, walk, ih]
+    omega
+
+def balancedAt (k : ℕ) (x y : ℤ) : Prop :=
+  walk k x=walk k y ∧ oddCount k x=oddCount k y
+
+def balancedMerge (x y : ℤ) : Prop := ∃ k : ℕ, balancedAt k x y
+
+theorem balancedAtExtend (k l : ℕ) (x y : ℤ)
+    (h : balancedAt k x y) : balancedAt (k+l) x y := by
+  constructor
+  · rw [walkAdd, walkAdd, h.1]
+  · rw [oddCountAdd, oddCountAdd, h.1,h.2]
+
+theorem balancedMergeTrans (x y z : ℤ)
+    (h : balancedMerge x y) (g : balancedMerge y z) :
+    balancedMerge x z := by
+  obtain ⟨k,hk⟩ := h
+  obtain ⟨l,hl⟩ := g
+  have A := balancedAtExtend k l x y hk
+  have B := balancedAtExtend l k y z hl
+  rw [Nat.add_comm l k] at B
+  exact ⟨k+l,A.1.trans B.1,A.2.trans B.2⟩
+
+theorem walkAffineLower (k : ℕ) (x : ℤ) :
+    (3 : ℤ)^(oddCount k x)*x ≤ 2^k*walk k x := by
+  induction k generalizing x with
+  | zero => simp [walk,oddCount]
+  | succ k ih =>
+    have h := ih (shortcut x)
+    have h2 := mul_le_mul_of_nonneg_left h (show (0:ℤ)≤2 by norm_num)
+    have hp : (0:ℤ)≤3^(oddCount k (shortcut x)) := by positivity
+    by_cases he : x%2=0
+    · have hs : 2*shortcut x=x := by
+        unfold shortcut
+        rw [if_pos he]
+        omega
+      simp only [walk,oddCount,he,if_true,Nat.add_zero,pow_succ]
+      calc
+        3^(oddCount k (shortcut x))*x =
+          2*(3^(oddCount k (shortcut x))*shortcut x) := by
+            calc
+              _ = 3^(oddCount k (shortcut x))*(2*shortcut x) := by rw [hs]
+              _ = _ := by ring
+        _ ≤ 2*(2^k*walk k (shortcut x)) := h2
+        _ = _ := by ring
+    · have hs : 2*shortcut x=3*x+1 := by
+        unfold shortcut
+        rw [if_neg he]
+        omega
+      simp only [walk,oddCount,he,if_false,pow_succ]
+      calc
+        3^(oddCount k (shortcut x))*3*x ≤
+            3^(oddCount k (shortcut x))*(3*x+1) := by
+          have hh := mul_le_mul_of_nonneg_left
+            (show (3*x:ℤ)≤3*x+1 by omega) hp
+          calc
+            _ = 3^(oddCount k (shortcut x))*(3*x) := by ring
+            _ ≤ _ := hh
+        _ = 2*(3^(oddCount k (shortcut x))*shortcut x) := by
+          rw [← hs]
+          ring
+        _ ≤ 2*(2^k*walk k (shortcut x)) := h2
+        _ = _ := by ring
+
+def normalizedClock (k : ℕ) (x : ℤ) : ℝ :=
+  (2:ℝ)^k*(walk k x:ℝ)/(3:ℝ)^(oddCount k x)
+
+theorem normalizedClockLower (k : ℕ) (x : ℤ) :
+    (x:ℝ) ≤ normalizedClock k x := by
+  unfold normalizedClock
+  apply (le_div_iff₀ (show (0:ℝ)<3^(oddCount k x) by positivity)).2
+  have h : (3:ℝ)^(oddCount k x)*(x:ℝ)≤(2:ℝ)^k*(walk k x:ℝ) := by
+    exact_mod_cast walkAffineLower k x
+  simpa only [mul_comm (x:ℝ)] using h
+
+theorem balancedClockEq (k : ℕ) (x y : ℤ) (h : balancedAt k x y) :
+    normalizedClock k x=normalizedClock k y := by
+  unfold normalizedClock
+  rw [h.1,h.2]
+
+theorem boundedClockClassBound (x y B : ℤ) (h : balancedMerge x y)
+    (hb : ∀ k : ℕ, normalizedClock k x ≤ (B:ℝ)) : y ≤ B := by
+  obtain ⟨k,hk⟩ := h
+  have hy := normalizedClockLower k y
+  rw [← balancedClockEq k x y hk] at hy
+  exact_mod_cast hy.trans (hb k)
+
+theorem boundedClockClassFinite (x B : ℤ)
+    (hb : ∀ k : ℕ, normalizedClock k x ≤ (B:ℝ)) :
+    {y : ℤ | 0<y ∧ balancedMerge x y}.Finite := by
+  apply (Set.finite_Icc (0:ℤ) B).subset
+  intro y hy
+  exact ⟨hy.1.le,boundedClockClassBound x y B hy.2 hb⟩
+
+#print axioms oddCountAdd
+#print axioms balancedAtExtend
+#print axioms balancedMergeTrans
+#print axioms walkAffineLower
+#print axioms normalizedClockLower
+#print axioms balancedClockEq
+#print axioms boundedClockClassBound
+#print axioms boundedClockClassFinite
+
 end CollatzX.MixedLadder
