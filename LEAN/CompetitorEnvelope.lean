@@ -89,4 +89,48 @@ theorem commonWordResidue (as : List ℕ) (x x' y y' : ℤ)
 #print axioms largerSourceGap
 #print axioms cancelThreePowerTwo
 #print axioms commonWordResidue
+
+/-- Arithmetic kernel of E97: cancellation of the odd denominator,
+nonzero integer spacing, and a strict mismatch budget. The derivation
+of the hypotheses from valuation words is not yet formalized. -/
+theorem collisionGap (a r : ℕ) (x z h : ℤ)
+    (hne : x ≠ z)
+    (hd : (2 : ℤ)^a ∣ 3^r*(x-z))
+    (hbound : 3 * |x-z| < h) :
+    3*(2 : ℤ)^a < h := by
+  obtain ⟨q,hq⟩ := cancelThreePowerTwo a r (x-z) hd
+  have hq0 : q ≠ 0 := by
+    intro hh
+    rw [hh, mul_zero] at hq
+    exact hne (sub_eq_zero.mp hq)
+  have hp : 0 < (2 : ℤ)^a := by positivity
+  have hqa : 1 ≤ |q| := by
+    have hs : 0 < |q| := abs_pos.mpr hq0
+    omega
+  have hge : (2 : ℤ)^a ≤ |x-z| := by
+    rw [hq, abs_mul, abs_of_pos hp]
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hqa (le_of_lt hp)
+  linarith
+
+/-- The same bound directly in the affine numerator variables. -/
+theorem collisionPacking (a r : ℕ) (x z h B C : ℤ)
+    (hne : x ≠ z)
+    (he : (3 : ℤ)^r*(x-z)=C-B)
+    (hd : (2 : ℤ)^a ∣ C-B)
+    (hbound : 3 * |C-B| < (3 : ℤ)^r*h) :
+    3*(2 : ℤ)^a < h := by
+  have hp : 0 < (3 : ℤ)^r := by positivity
+  have hd' : (2 : ℤ)^a ∣ (3 : ℤ)^r*(x-z) := by
+    rw [he]
+    exact hd
+  rw [← he, abs_mul, abs_of_pos hp] at hbound
+  have hh : (3 : ℤ)^r * (3 * |x-z|) < (3 : ℤ)^r*h := by
+    calc
+      _ = 3 * ((3 : ℤ)^r * |x-z|) := by ring
+      _ < _ := hbound
+  exact collisionGap a r x z h hne hd' ((mul_lt_mul_left hp).mp hh)
+
+#print axioms collisionGap
+#print axioms collisionPacking
+
 end CollatzX.CompetitorEnvelope
