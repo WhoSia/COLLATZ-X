@@ -57,3 +57,8 @@ E95 corrected run 47325986789 passed; four audited declarations without sorryAx.
 
 ## E96 — finite residue occupation certificate
 `Return27.lean` uses kernel `decide` on Fin 27 and Bool, proves actual residue transport and arbitrary finite walk weight telescoping, checks exact rational cutoffs. First run [47347276305](https://github.com/WhoSia/COLLATZ-X/actions/runs/47347276305) passed both jobs. Six audited declarations without sorryAx, exit26 axiom-free. Hosted source SHA256 6127e2595b6302f52a6f39364bbe5c480386cbd423c0756d30c25f90b23a14e0. Receipt `../EVIDENCE/lean_return27_2026-12-04.txt`. Height/return deadline, sharpness and infinite occupation argument are paper proofs.
+
+
+## Equal-clock reverse suffix order (2026-12-07)
+
+`InverseWords.lean`, commit `0d2851ee3705d10836b5ea7fd48f379f53e7df33`, blob `7b1397d0d04a163c0ce48600f61f6cb7e1775d6b`, hosted SHA-256 `39dd63364cfd9c1a954a9133b91fca11c5f3948c967a8fe6526b0aec955fd422`. [Run 47805634278](https://github.com/WhoSia/COLLATZ-X/actions/runs/47805634278), Lean job 146582756632 and Rust job 146582756892: success on first attempt. Five printed new declarations: `suffixLELength` (propext); `suffixLEOffset`, `suffixLEOffsetEq`, `suffixLESourceOrder`, `suffixLESourceStrict` (propext, Classical.choice, Quot.sound). No sorryAx. Rust checks the existing E45 regression, not the new theorem. See `RESEARCH/REVERSE_SUFFIX_ORDER_AND_PROPORTIONAL_WINDOWS.md` for the mathematical scope; the proportional-window theorem and amplitude-minimizer corollary are hand proofs, not Lean theorems.
