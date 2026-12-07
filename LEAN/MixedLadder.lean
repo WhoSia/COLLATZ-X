@@ -1204,4 +1204,36 @@ theorem boundedClockClassFinite (x B : ℤ)
 #print axioms boundedClockClassBound
 #print axioms boundedClockClassFinite
 
+
+/-! Exact clock shift and integer coefficient-gap obstruction. -/
+theorem normalizedClockShift (k l : ℕ) (x : ℤ) :
+    normalizedClock (k+l) x =
+      ((2:ℝ)^k / 3^(oddCount k x)) * normalizedClock l (walk k x) := by
+  unfold normalizedClock
+  rw [walkAdd, oddCountAdd, pow_add, pow_add]
+  ring
+
+theorem integerCoefficientGapDrop (k q : ℕ) (x y C : ℤ)
+    (hx : 0 < x)
+    (hg : (3:ℤ)^q < 2^k)
+    (hc : 3^q * C < x)
+    (hu : 2^k * y ≤ 3^q * (x+C)) : y < x := by
+  by_contra! h
+  have hp : (0:ℤ) ≤ 2^k := by positivity
+  have h1 : (3:ℤ)^q+1 ≤ 2^k := by omega
+  have h2 := mul_le_mul_of_nonneg_right h1 hx.le
+  have h3 := mul_le_mul_of_nonneg_left h hp
+  nlinarith
+
+theorem finiteClockGapDrop (k : ℕ) (x C : ℤ)
+    (hx : 0 < x) (hg : (3:ℤ)^(oddCount k x) < 2^k)
+    (hc : 3^(oddCount k x) * C < x)
+    (hu : 2^k * walk k x ≤ 3^(oddCount k x) * (x+C)) :
+    walk k x < x :=
+  integerCoefficientGapDrop k (oddCount k x) x (walk k x) C hx hg hc hu
+
+#print axioms normalizedClockShift
+#print axioms integerCoefficientGapDrop
+#print axioms finiteClockGapDrop
+
 end CollatzX.MixedLadder
