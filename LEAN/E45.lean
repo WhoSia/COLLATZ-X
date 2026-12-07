@@ -1,6 +1,8 @@
 import Mathlib
 
-/- Draft: not kernel-checked in the current environment.
+/- The parameterized E45 identity was kernel-checked in hosted CI
+   (run 46684222676; exact original source receipt in LEAN/README.md).
+   This revision changes only this comment; see subsequent CI for its own hash.
    U is the shortcut map. The theorem proves the parameterized E45
    coalescence identity, not the entire Collatz conjecture. -/
 namespace CollatzX
