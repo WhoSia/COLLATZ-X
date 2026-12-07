@@ -1024,4 +1024,72 @@ theorem fiveBitCompressionCertificate :
 #print axioms injectiveOrbitNoSync
 #print axioms fiveBitCompressionCertificate
 
+
+/-! Count rigidity in a multiplicative strip. The residue bounds
+    are explicit hypotheses, not imported conjectural axioms. -/
+theorem realPowerGap (B : ℝ) (hB : 1 ≤ B) (m n : ℕ) (h : m < n) :
+    B * B^m ≤ B^n := by
+  have hp : ∀ k : ℕ, 1 ≤ B^k := by
+    intro k
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ]
+      calc
+        1 = 1 * 1 := by ring
+        _ ≤ B^k * B := mul_le_mul ih hB (by norm_num) (by linarith)
+  have he : n = m + 1 + (n-m-1) := by omega
+  conv_rhs => rw [he, pow_add, pow_succ]
+  have hnon : 0 ≤ B^m * B := by positivity
+  calc
+    B * B^m = B^m * B * 1 := by ring
+    _ ≤ B^m * B * B^(n-m-1) := mul_le_mul_of_nonneg_left (hp _) hnon
+
+theorem multiplicativeStripUnique (B x y : ℝ) (hB : 1 ≤ B)
+    (hx : 0 < x) (hy : 0 < y) (hxy : x < B*y) (hyx : y < B*x)
+    (m n : ℕ) (he : B^m*x=B^n*y) : m=n := by
+  have hb : 0 < B := by linarith
+  rcases lt_trichotomy m n with h | h | h
+  · have hg := mul_le_mul_of_nonneg_right (realPowerGap B hB m n h) hy.le
+    have ht : B^m*x < B^n*y := calc
+      _ < B^m*(B*y) := mul_lt_mul_of_pos_left hxy (pow_pos hb _)
+      _ = B*B^m*y := by ring
+      _ ≤ _ := hg
+    exact False.elim ((ne_of_lt ht) he)
+  · exact h
+  · have hg := mul_le_mul_of_nonneg_right (realPowerGap B hB n m h) hx.le
+    have ht : B^n*y < B^m*x := calc
+      _ < B^n*(B*x) := mul_lt_mul_of_pos_left hyx (pow_pos hb _)
+      _ = B*B^n*x := by ring
+      _ ≤ _ := hg
+    exact False.elim ((ne_of_lt ht) he.symm)
+
+/-- Equal shortcut clocks and equal endpoints force equal odd counts
+    for sufficiently close starts when both residue products are <4/3. -/
+theorem equalClockOddCount (x y r s : ℝ) (m n : ℕ)
+    (hx : 0 < x) (hy : 0 < y)
+    (hr : 1 ≤ r) (hs : 1 ≤ s) (hr' : r < 4/3) (hs' : s < 4/3)
+    (hxy : x < (9/4)*y) (hyx : y < (9/4)*x)
+    (he : (3:ℝ)^m*(x*r)=(3:ℝ)^n*(y*s)) : m=n := by
+  have h₁ : x*r < 3*(y*s) := calc
+    _ < x*(4/3) := mul_lt_mul_of_pos_left hr' hx
+    _ < ((9/4)*y)*(4/3) := mul_lt_mul_of_pos_right hxy (by norm_num)
+    _ = 3*y := by ring
+    _ ≤ 3*(y*s) := by
+      have h := mul_le_mul_of_nonneg_left hs (show 0 ≤ y by linarith)
+      nlinarith
+  have h₂ : y*s < 3*(x*r) := calc
+    _ < y*(4/3) := mul_lt_mul_of_pos_left hs' hy
+    _ < ((9/4)*x)*(4/3) := mul_lt_mul_of_pos_right hyx (by norm_num)
+    _ = 3*x := by ring
+    _ ≤ 3*(x*r) := by
+      have h := mul_le_mul_of_nonneg_left hr (show 0 ≤ x by linarith)
+      nlinarith
+  exact multiplicativeStripUnique 3 (x*r) (y*s) (by norm_num)
+    (mul_pos hx (by linarith)) (mul_pos hy (by linarith)) h₁ h₂ m n he
+
+#print axioms realPowerGap
+#print axioms multiplicativeStripUnique
+#print axioms equalClockOddCount
+
 end CollatzX.MixedLadder
