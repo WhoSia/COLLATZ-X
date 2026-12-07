@@ -935,4 +935,93 @@ theorem reciprocalBudget {ι : Type*} (I : Finset ι)
 #print axioms sideBranchDisjoint
 #print axioms reciprocalBudget
 
+
+/-! Explicit classical Garcia–Tal compression: affine cylinder height
+    and synchronous noncollision, without any density premise. -/
+
+theorem shortcutNonneg (x : ℤ) (hx : 0 ≤ x) : 0 ≤ shortcut x := by
+  unfold shortcut
+  split <;> omega
+
+theorem walkAffineUpper (k : ℕ) (x : ℤ) :
+    (2 : ℤ)^k * (walk k x + 1) ≤
+      3^(oddCount k x) * (x + 2^k) := by
+  induction k generalizing x with
+  | zero => simp [walk, oddCount]
+  | succ k ih =>
+    have h := ih (shortcut x)
+    have h2 := mul_le_mul_of_nonneg_left h (show (0 : ℤ) ≤ 2 by norm_num)
+    have hp : (0 : ℤ) ≤ 3^(oddCount k (shortcut x)) := by positivity
+    have hd : (1 : ℤ) ≤ 2^k := by
+      have hpos : (0 : ℤ) < 2^k := by positivity
+      omega
+    by_cases he : x % 2 = 0
+    · have hs : 2 * shortcut x = x := by
+        unfold shortcut
+        rw [if_pos he]
+        omega
+      simp only [walk, oddCount, he, if_true, Nat.add_zero, pow_succ]
+      calc
+        2^k * 2 * (walk k (shortcut x) + 1)
+            ≤ 2 * (3^(oddCount k (shortcut x)) * (shortcut x + 2^k)) := by
+              calc
+                _ = 2 * (2^k * (walk k (shortcut x) + 1)) := by ring
+                _ ≤ _ := h2
+        _ = 3^(oddCount k (shortcut x)) * (x + 2^k * 2) := by
+          calc
+            _ = 3^(oddCount k (shortcut x)) * (2 * shortcut x + 2^k * 2) := by ring
+            _ = _ := by rw [hs]
+    · have hs : 2 * shortcut x = 3*x+1 := by
+        unfold shortcut
+        rw [if_neg he]
+        omega
+      simp only [walk, oddCount, he, if_false, pow_succ]
+      calc
+        2^k * 2 * (walk k (shortcut x) + 1)
+            ≤ 2 * (3^(oddCount k (shortcut x)) * (shortcut x + 2^k)) := by
+              calc
+                _ = 2 * (2^k * (walk k (shortcut x) + 1)) := by ring
+                _ ≤ _ := h2
+        _ = 3^(oddCount k (shortcut x)) * (3*x+1+2^k*2) := by
+          calc
+            _ = 3^(oddCount k (shortcut x)) * (2*shortcut x+2^k*2) := by ring
+            _ = _ := by rw [hs]
+        _ ≤ 3^(oddCount k (shortcut x)) * (3*(x+2^k*2)) := by
+          apply mul_le_mul_of_nonneg_left _ hp
+          omega
+        _ = 3^(oddCount k (shortcut x)) * 3 * (x+2^k*2) := by ring
+
+theorem cylinderEndpointUpper (k : ℕ) (x : ℤ) (hx : x < (2 : ℤ)^k) :
+    walk k x < 2 * 3^(oddCount k x) := by
+  have h := walkAffineUpper k x
+  have hp : (0 : ℤ) < 3^(oddCount k x) := by positivity
+  have hd : (0 : ℤ) < 2^k := by positivity
+  have hlt := mul_lt_mul_of_pos_left
+    (show x+(2 : ℤ)^k < 2^k+2^k by omega) hp
+  have h' : (2 : ℤ)^k * (walk k x+1) < 2^k * (2*3^(oddCount k x)) := by
+    calc
+      _ ≤ _ := h
+      _ < 3^(oddCount k x)*(2^k+2^k) := hlt
+      _ = _ := by ring
+  have h'' := lt_of_mul_lt_mul_left h' (le_of_lt hd)
+  omega
+
+theorem injectiveOrbitNoSync (f : α → α) (x : α)
+    (hinj : Function.Injective (fun k : ℕ => mapWalk f k x))
+    (i j k : ℕ) (h : mapWalk f k (mapWalk f i x) =
+        mapWalk f k (mapWalk f j x)) : i=j := by
+  rw [← mapWalkAdd, ← mapWalkAdd] at h
+  have he := hinj h
+  omega
+
+theorem fiveBitCompressionCertificate :
+    (27 : ℕ) < 29 ∧ 29 < 32 ∧ (5 : ℕ)^5 < 108*29 := by
+  norm_num
+
+#print axioms shortcutNonneg
+#print axioms walkAffineUpper
+#print axioms cylinderEndpointUpper
+#print axioms injectiveOrbitNoSync
+#print axioms fiveBitCompressionCertificate
+
 end CollatzX.MixedLadder
