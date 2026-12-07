@@ -152,4 +152,105 @@ theorem firstContractIndex (as : List ℕ) (hc : Contract as) :
 #print axioms reverseToForward
 #print axioms inverseDescent
 #print axioms firstContractIndex
+
+/-! Equal-clock reverse-word order. A comparison of every remaining
+cost is stronger than a comparison of total costs alone. -/
+def SuffixLE : List ℕ → List ℕ → Prop
+  | [], [] => True
+  | _ :: as, _ :: bs => as.sum ≤ bs.sum ∧ SuffixLE as bs
+  | _, _ => False
+
+theorem suffixLELength (as bs : List ℕ) (h : SuffixLE as bs) :
+    as.length = bs.length := by
+  induction as generalizing bs with
+  | nil =>
+    cases bs with
+    | nil => rfl
+    | cons b bs => exact False.elim h
+  | cons a as ih =>
+    cases bs with
+    | nil => exact False.elim h
+    | cons b bs =>
+      change as.sum ≤ bs.sum ∧ SuffixLE as bs at h
+      simp only [List.length_cons, ih bs h.2]
+
+theorem suffixLEOffset (as bs : List ℕ) (h : SuffixLE as bs) :
+    offset as ≤ offset bs := by
+  induction as generalizing bs with
+  | nil =>
+    cases bs with
+    | nil => simp [offset]
+    | cons b bs => exact False.elim h
+  | cons a as ih =>
+    cases bs with
+    | nil => exact False.elim h
+    | cons b bs =>
+      change as.sum ≤ bs.sum ∧ SuffixLE as bs at h
+      have hp : (2 : ℤ)^as.sum ≤ 2^bs.sum :=
+        pow_le_pow_right₀ (by norm_num) h.1
+      have ht := ih bs h.2
+      change (2 : ℤ)^as.sum + 3*offset as ≤ 2^bs.sum + 3*offset bs
+      linarith
+
+theorem suffixLEOffsetEq (as bs : List ℕ) (h : SuffixLE as bs)
+    (hs : as.sum = bs.sum) (he : offset as = offset bs) : as = bs := by
+  induction as generalizing bs with
+  | nil =>
+    cases bs with
+    | nil => rfl
+    | cons b bs => exact False.elim h
+  | cons a as ih =>
+    cases bs with
+    | nil => exact False.elim h
+    | cons b bs =>
+      change as.sum ≤ bs.sum ∧ SuffixLE as bs at h
+      have hp : (2 : ℤ)^as.sum ≤ 2^bs.sum :=
+        pow_le_pow_right₀ (by norm_num) h.1
+      have ht := suffixLEOffset as bs h.2
+      change (2 : ℤ)^as.sum + 3*offset as = 2^bs.sum + 3*offset bs at he
+      have ho : offset as = offset bs := by linarith
+      have hsum : as.sum = bs.sum := by
+        by_contra hn
+        have hlt : as.sum < bs.sum := lt_of_le_of_ne h.1 hn
+        have hp' : (2 : ℤ)^as.sum < 2^bs.sum :=
+          pow_lt_pow_right₀ (by norm_num) hlt
+        linarith
+      have hw := ih bs h.2 hsum ho
+      simp only [List.sum_cons] at hs
+      have hab : a=b := by omega
+      rw [hab, hw]
+
+/-- For a fixed target and total cost, the word with smaller remaining
+suffix costs has a weakly larger source. Equality forces identical words. -/
+theorem suffixLESourceOrder (as bs : List ℕ) (y x z : ℤ)
+    (ha : RevPath as y x) (hb : RevPath bs y z)
+    (h : SuffixLE as bs) (hs : as.sum = bs.sum) :
+    z ≤ x ∧ (x=z → as=bs) := by
+  have hl := suffixLELength as bs h
+  have ho := suffixLEOffset as bs h
+  have hA := revEval as y x ha
+  have hB := revEval bs y z hb
+  rw [← hs, ← hl] at hB
+  have hp : 0 < (3 : ℤ)^as.length := by positivity
+  constructor
+  · by_contra! hzx
+    have hm := mul_lt_mul_of_pos_left hzx hp
+    linarith
+  · intro hEq
+    have hO : offset as = offset bs := by rw [hEq] at hA; linarith
+    exact suffixLEOffsetEq as bs h hs hO
+
+theorem suffixLESourceStrict (as bs : List ℕ) (y x z : ℤ)
+    (ha : RevPath as y x) (hb : RevPath bs y z)
+    (h : SuffixLE as bs) (hs : as.sum = bs.sum) (hne : as ≠ bs) :
+    z < x := by
+  have hc := suffixLESourceOrder as bs y x z ha hb h hs
+  exact lt_of_le_of_ne hc.1 (fun hzx => hne (hc.2 hzx.symm))
+
+#print axioms suffixLELength
+#print axioms suffixLEOffset
+#print axioms suffixLEOffsetEq
+#print axioms suffixLESourceOrder
+#print axioms suffixLESourceStrict
+
 end CollatzX.InverseWords
