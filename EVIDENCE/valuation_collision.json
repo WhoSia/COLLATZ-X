@@ -1,0 +1,149 @@
+{
+  "scope": "finite exact diagnostics, not proof of Collatz",
+  "rows": [
+    {
+      "depth": 2,
+      "words": 3,
+      "pairs": 0,
+      "both_survive": 0,
+      "survivor_words": 2,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 3,
+      "words": 4,
+      "pairs": 0,
+      "both_survive": 0,
+      "survivor_words": 3,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 4,
+      "words": 15,
+      "pairs": 0,
+      "both_survive": 0,
+      "survivor_words": 7,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 5,
+      "words": 21,
+      "pairs": 0,
+      "both_survive": 0,
+      "survivor_words": 12,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 6,
+      "words": 84,
+      "pairs": 0,
+      "both_survive": 0,
+      "survivor_words": 30,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 7,
+      "words": 330,
+      "pairs": 5,
+      "both_survive": 0,
+      "survivor_words": 85,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 8,
+      "words": 495,
+      "pairs": 6,
+      "both_survive": 0,
+      "survivor_words": 173,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 9,
+      "words": 2002,
+      "pairs": 79,
+      "both_survive": 0,
+      "survivor_words": 476,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 10,
+      "words": 3003,
+      "pairs": 95,
+      "both_survive": 0,
+      "survivor_words": 961,
+      "mixed_pairs": 0,
+      "single_mismatch": 0
+    },
+    {
+      "depth": 11,
+      "words": 12376,
+      "pairs": 874,
+      "both_survive": 0,
+      "survivor_words": 2652,
+      "mixed_pairs": 0,
+      "single_mismatch": 1
+    },
+    {
+      "depth": 12,
+      "words": 50388,
+      "pairs": 6444,
+      "both_survive": 0,
+      "survivor_words": 8045,
+      "mixed_pairs": 18,
+      "single_mismatch": 13
+    }
+  ],
+  "first_mixed_example": {
+    "depth": 12,
+    "total": 18,
+    "p": [
+      0,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      13,
+      14,
+      15,
+      18
+    ],
+    "q": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      17,
+      18
+    ],
+    "x": 445437,
+    "z": 445439,
+    "y": 903035,
+    "survivor_p": false,
+    "survivor_q": true,
+    "first_exponent": 1,
+    "mismatches": 11,
+    "delta": 2
+  },
+  "packing_pairs_without_collision": 1214,
+  "python": "3.13.5",
+  "source_sha256": "d701f094a06e0994be3217c5a16491e29ac99769f4fa2d010430e5db665f97b3"
+}
