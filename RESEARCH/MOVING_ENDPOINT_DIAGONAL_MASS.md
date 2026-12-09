@@ -1,6 +1,9 @@
 # Diagonal localization of inverse first-crossing mass at moving endpoints
 2026-12-09. Conditional on a hypothetical divergent component, but not on an unverified external mixing theorem. Elementary proof, independent finite arithmetic control. This is a constraint on a putative counterexample, not its exclusion. No novelty priority claim.
 
+
+Audit scope (2026-12-10): E61's coarse shell estimate and E93's finite-path extension as used by E95 are PROVED (unrefereed derivation; independent Claude hand-check within E95's scope). C0=249.0629...; the unfloored envelope is below 2n only for n>10^69.28; the log-separation lower bound becomes positive only for n>10^63.97. At n=10^5 the envelope ratio is about 3.35e25. The X=118098 diagnostic checks exact finite identities, not quantitative sharpness. This does not audit every downstream proof or establish a competing path's existence.
+
 ## Source and return to the actual problem
 Reread the held original lean_assurance_lab, Worst-Root Inverse Cost and Smaller Visitors to Collatz Triples, rStation 229v1 §§1–6, especially §5's conditional weight and visit-square summation. https://drive.google.com/file/d/18wp-LS6xqJ2H6dkrzvnoOgli5FOM4ecA/view ; SHA-256 metadata 81ed1f3428322961a099db1f9f44f7ee9af9f5f48b3bd0bc4d911ef8005d053c ; improved educational note https://app.notion.com/p/430ef561cf9281289c0ed6553422eb11 . The source's stationary inverse policy theorem is not used in the deductions below. It bounds late visits for fixed reference integers; here the target moves on a given hypothetical divergent orbit. In contrast to TWO_SIDED_CORRECTION.md, do not attempt to identify two distinct optimizers: bound the total mass available for an E95 competitor at the supplied target. Related 127v1 is not located in Drive by title; public original is https://rstation.ai/problems/collatz/papers/127/v1 ; not studied as a full held source.
 
