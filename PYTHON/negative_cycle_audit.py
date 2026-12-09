@@ -87,7 +87,6 @@ def audit(max_m=16, negative_depth=16):
             cases+=1
     return dict(max_m=max_m,negative_depth=negative_depth,cases=cases,visited_nodes=visited,positive_replays=endpoint_checks,table=table)
 
-
 if __name__=='__main__':
     start=perf_counter();r=audit();r['elapsed_s']=perf_counter()-start
     print(json.dumps(r,indent=2))
