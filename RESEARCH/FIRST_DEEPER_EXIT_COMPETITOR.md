@@ -25,3 +25,7 @@ Using the exact enumeration functions from PYTHON/negative_cycle_audit.py, enume
 
 ## 5. Next target
 Use this exact layer classification to enumerate the NEXT cost excess classes (at depth r) without enumerating all valuation words: a fixed cost excess bounds the negative endpoint via the strict product comparison, hence gives finitely many candidates with deterministic tails. Study their ternary conditions for deeper inverse extensions and ask whether every remaining actual source eventually has a smaller rival. The universal question remains OPEN.
+
+
+## 2026-12-10 primary-source attribution
+Weaver's rStation 1v3 is now held and its Lemmas 1/3, Theorems 2/4/6 and Proposition 5 were directly inspected. Proposition 5 already supplies the source (64n-33)/81 for n=1275 mod2592; Theorem 4 excludes all smaller ancestors through r+3 for the larger safe-word family (1/2 letters, no adjacent twos, initial one, 3|n). Attribute the overlapping construction and sharp safe-word depth gap to Weaver; our mod1296 identity allows a variable third exponent, and the e=3,4 first-exit slope classification falls outside that safe-word theorem. No priority claim for those variants either. See https://rstation.ai/problems/collatz/papers/1/v3 and NONPERIODIC_SIGNED_ANCHOR_MINIMA.md. This correction changes attribution/scope, not the earlier exact calculations.
