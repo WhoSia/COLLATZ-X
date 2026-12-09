@@ -133,4 +133,43 @@ theorem collisionPacking (a r : ℕ) (x z h B C : ℤ)
 #print axioms collisionGap
 #print axioms collisionPacking
 
+/-- First crossing of an integer clock by steps of size at most three. -/
+theorem hClockOvershoot (p c k : ℤ) (hp : p < k)
+    (hc : c ≤ p + 3) (hk : k ≤ c) : k ≤ c ∧ c ≤ k + 2 := by
+  omega
+
+/-- Affine H-word evaluations with the same carry are unique within
+an interval of width strictly less than their dyadic modulus. -/
+theorem hClockShellUnique (p q : ℕ) (x x' y y' b : ℤ)
+    (h : (2 : ℤ)^p*y = (3 : ℤ)^q*x+b)
+    (h' : (2 : ℤ)^p*y' = (3 : ℤ)^q*x'+b)
+    (hw : |x'-x| < (2 : ℤ)^p) : x = x' := by
+  have hd : (2 : ℤ)^p ∣ (3 : ℤ)^q*(x'-x) := by
+    refine ⟨y'-y, ?_⟩
+    linarith only [h,h']
+  obtain ⟨t,ht⟩ := cancelThreePowerTwo p q (x'-x) hd
+  by_contra hne
+  have ht0 : t ≠ 0 := by
+    intro hz
+    rw [hz, mul_zero] at ht
+    exact hne (sub_eq_zero.mp ht).symm
+  have hp : 0 < (2 : ℤ)^p := by positivity
+  have hta : 1 ≤ |t| := by
+    have hpos : 0 < |t| := abs_pos.mpr ht0
+    omega
+  have hge : (2 : ℤ)^p ≤ |x'-x| := by
+    rw [ht, abs_mul, abs_of_pos hp]
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hta (le_of_lt hp)
+  exact (not_lt_of_ge hge) hw
+
+/-- Arithmetic induction step for the weighted 2/3-clock counting bound. -/
+theorem hClockCountStep (u v t : ℚ) (ht : 0 ≤ t)
+    (hu : u ≤ (3/4)^2*t) (hv : v ≤ (3/4)^3*t) : u+v ≤ t := by
+  norm_num at hu hv
+  linarith only [ht, hu, hv]
+
+#print axioms hClockOvershoot
+#print axioms hClockShellUnique
+#print axioms hClockCountStep
+
 end CollatzX.CompetitorEnvelope
