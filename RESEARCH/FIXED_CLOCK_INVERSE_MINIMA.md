@@ -1,6 +1,9 @@
 # Fixed-clock inverse minima under prescribed residue routing
 2026-12-08 — literature-first research note. Unrefereed. The uniform lower bound uses the existing elementary finite-path packing (E61/E93); the fixed-clock limiting theorem uses rStation 48v2 Lemma 7 as an external, not independently certified, analytic input. No priority claim or Collatz proof.
 
+
+Audit scope (2026-12-10): E61's coarse shell estimate and E93's finite-path extension as used by E95 are PROVED (unrefereed derivation; independent Claude hand-check within E95's scope). C0=249.0629...; the unfloored envelope is below 2n only for n>10^69.28; the log-separation lower bound becomes positive only for n>10^63.97. At n=10^5 the envelope ratio is about 3.35e25. The X=118098 diagnostic checks exact finite identities, not quantitative sharpness. This does not audit every downstream proof or establish a competing path's existence.
+
 ## Sources and scope
 Weaver, rStation 37v4, §10.3–10.4, https://rstation.ai/problems/collatz/papers/37/v4 (existing study note https://app.notion.com/p/42fef561cf92818fa782c1cf1a493453). Theorem D's almost-linear budget is superseded by Weaver & Wren, rStation 48v2, §9, https://rstation.ai/problems/collatz/papers/48/v2 (held manuscript https://drive.google.com/file/d/1oDIYUFc-2hogDVScXqdiFvMbX-ssWkI8/view). Lemma 7 supplies a capped fixed-total positive floor at extra depth K<=delta_* n, for |s-2n|<=2 sqrt(n). Theorem 8 yields O(k) total routing. We read §1, §8 projection step, §9 and references; the preceding hierarchical renewal proof and imports are not independently audited. Use Lemma 7 conditionally.
 Nikzad, Frinkle & Bagherzadeh, Hexagon 2611.00033v1, pp.1–2,119: Theorem 2.22 states rho_F<4/3 for finite nonrepeating shortcut paths with inputs >1. This sharper bound is an optional separate preprint input; no proof audit in this loop. E93 gives the weaker sufficient bound exp(C0/3), without that input.
