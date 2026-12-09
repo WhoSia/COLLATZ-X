@@ -1,6 +1,9 @@
 # Optimal infinite inverse rays and the fixed-target critical-clock obstruction
 2026-12-08. Elementary paper-level results using the uniform orbit packing in E61/E93; no new Lean certificate. No priority or Collatz proof claim.
 
+
+Audit scope (2026-12-10): E61's coarse shell estimate and E93's finite-path extension as used by E95 are PROVED (unrefereed derivation; independent Claude hand-check within E95's scope). C0=249.0629...; the unfloored envelope is below 2n only for n>10^69.28; the log-separation lower bound becomes positive only for n>10^63.97. At n=10^5 the envelope ratio is about 3.35e25. The X=118098 diagnostic checks exact finite identities, not quantitative sharpness. This does not audit every downstream proof or establish a competing path's existence.
+
 ## Literature
 Kayadibi, Critical-Line Tails and Summable Near-Return Costs in Accelerated Odd Collatz Dynamics, https://zenodo.org/records/23227554, held preprint pp.1–14: forward normalized mass, common summability threshold, ranked deficits and suffix minima. This note transfers the reciprocal argument to arbitrary backwards rays and uses it for an optimization existence theorem, not a forward escape result. Weaver, rStation 140v1, §§1–4: fixed positive sources cannot realize arbitrarily long critical Sturmian prefixes (stronger quantitative exponent 2/3, conditional here on imported Evertse and earlier lattices). Neither result implies arbitrary trajectories have that language. Related inverse-minimum literature rStation 1,108,167,195: public search excerpts reviewed; full 1/108 requests inaccessible, so priority audit incomplete. Continue from FIXED_CLOCK_INVERSE_MINIMA.md; notation retained.
 
