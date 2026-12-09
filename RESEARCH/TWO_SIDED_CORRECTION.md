@@ -1,5 +1,8 @@
 # Two-sided extremal correction and finite stabilization in a divergent component
-2026-12-09. Elementary conditional-on-divergence deductions, using the established E61/E93 uniform finite-path packing and OPTIMAL_INVERSE_RAYS.md. Neither divergence nor nontrivial cycles are excluded. No priority claim.
+2026-12-09. Elementary conditional-on-divergence deductions, using E61/E93 uniform finite-path packing (PROVED, unrefereed derivation within the E95 use audited by Claude) and OPTIMAL_INVERSE_RAYS.md. Neither divergence nor nontrivial cycles are excluded. No priority claim.
+
+
+Audit scope (2026-12-10): E61's coarse shell estimate and E93's finite-path extension as used by E95 are PROVED (unrefereed derivation; independent Claude hand-check within E95's scope). C0=249.0629...; the unfloored envelope is below 2n only for n>10^69.28; the log-separation lower bound becomes positive only for n>10^63.97. At n=10^5 the envelope ratio is about 3.35e25. The X=118098 diagnostic checks exact finite identities, not quantitative sharpness. This does not audit every downstream proof or establish a competing path's existence.
 
 ## Literature consumed
 rStation 229v1, Worst-Root Inverse Cost and Smaller Visitors to Collatz Triples, §§1–3, https://rstation.ai/problems/collatz/papers/229/v1: distinguishes worst ternary inverse frequency from a small visitor to a fixed actual integer. Its stationary uniform Cesàro input yields worst-root cost M_d/d -> 1/Theta_infty and the first-visitor threshold is a distinct problem. The full external policy/mixing proofs and later-site certificates were not independently verified.
