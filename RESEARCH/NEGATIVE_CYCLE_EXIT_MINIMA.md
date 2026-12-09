@@ -37,3 +37,7 @@ Actually ran PYTHON/negative_cycle_audit.py (SHA256 0d8d3f83ae9a8aa81eb2a337f20c
 
 ## 5. Next attack
 The previous same-anchor barrier is strengthened to complete actual inverse-cost minimization at all d<=r, not a positive step toward universal coverage in these hard cylinders. Retire searching such rivals for these long first exits; study d>r with specified ternary source, and longer forward continuations. In particular Monks' sufficiency of progressions implies each coalescence component meets each of these fixed prefix cylinders, but that does not imply that its amplitude-minimal source lies in one. A reduction must control the actual size or amplitude. No claim of resolution or priority.
+
+
+## 2026-12-10 primary-source attribution
+Weaver's rStation 1v3 is now held and its Lemmas 1/3, Theorems 2/4/6 and Proposition 5 were directly inspected. Proposition 5 already supplies the source (64n-33)/81 for n=1275 mod2592; Theorem 4 excludes all smaller ancestors through r+3 for the larger safe-word family (1/2 letters, no adjacent twos, initial one, 3|n). Attribute the overlapping construction and sharp safe-word depth gap to Weaver; our mod1296 identity allows a variable third exponent, and the e=3,4 first-exit slope classification falls outside that safe-word theorem. No priority claim for those variants either. See https://rstation.ai/problems/collatz/papers/1/v3 and NONPERIODIC_SIGNED_ANCHOR_MINIMA.md. This correction changes attribution/scope, not the earlier exact calculations.
