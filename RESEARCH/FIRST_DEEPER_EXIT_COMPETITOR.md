@@ -29,3 +29,45 @@ Use this exact layer classification to enumerate the NEXT cost excess classes (a
 
 ## 2026-12-10 primary-source attribution
 Weaver's rStation 1v3 is now held and its Lemmas 1/3, Theorems 2/4/6 and Proposition 5 were directly inspected. Proposition 5 already supplies the source (64n-33)/81 for n=1275 mod2592; Theorem 4 excludes all smaller ancestors through r+3 for the larger safe-word family (1/2 letters, no adjacent twos, initial one, 3|n). Attribute the overlapping construction and sharp safe-word depth gap to Weaver; our mod1296 identity allows a variable third exponent, and the e=3,4 first-exit slope classification falls outside that safe-word theorem. No priority claim for those variants either. See https://rstation.ai/problems/collatz/papers/1/v3 and NONPERIODIC_SIGNED_ANCHOR_MINIMA.md. This correction changes attribution/scope, not the earlier exact calculations.
+
+
+## 2026-12-11 continuation: two actual sibling sources after five falls
+
+PROVED (unrefereed derivation); COMPUTATIONAL (exact finite certificate); priority AUDIT-PENDING. Read held Weaver 1v3's safe-word comparison and shifted-anchor Lemma 8 / Proposition 9 / Theorem 10, 319v1's H=dimer correspondence, and 300v4 §§1–4. The classical 2n+1 merger is prior art (Andaloro, as credited by 1v3). The following 2n+5 variant and coverage calculation have not undergone a complete priority audit. No universal smaller-source theorem is asserted.
+
+Let n>15 be a positive odd multiple of three, whose actual accelerated prefix is w=(1,2)^m (2)^t, m>=1, t>=5. Let r=2m+t and A=3m+2t. Define F_e(x)=(3x+1)/2^e. As rational affine maps, F_2 F_1 fixes -5 and multiplies x+5 by 9/8. Write R=(2,2,2,2,2) and V=(1,1,2,3,4) in chronological order. Their carries are C(R)=781, C(V)=347; costs 10,11; both have length 5. Therefore
+  F_V(2x+5)=(243(2x+5)+347)/2048=(243x+781)/1024=F_R(x).
+The identity 1215+347=2*781 proves this exactly, with no probabilistic assumption. Since F_(1,2)^m(2n+5)=2F_(1,2)^m(n)+5, z_5=2n+5 reaches y=U^r(n) by word (1,2)^m V (2)^(t-5). Its cost is A+1 and its length is r. Integrality and exact legality: the affine final value is the same positive odd integer y. For a positive odd final integer and a positive integer initial value, an exact inverse word with integral start is legal at every prefix: if a reduced intermediate denominator contains 3, subsequent inverse steps (2^e x-1)/3 cannot remove that factor; hence all intermediates are integers. All inverse integers are positive odd, and the forward exponents are exact by oddness. This also proves validity of the proposed alternative word rather than assuming arbitrary rational affine words are physical trajectories.
+
+The classical z_1=2n+1 also reaches y at depth r with cost A+1: if the first three exponents are (1,2,e), replace them by (1,1,e+2). Indeed F_1 F_1(z_1)=4F_2 F_1(n)+1, and F_(e+2)(4x+1)=F_e(x). Append the same remaining suffix. Here m>=1,t>=5 ensures three observed exponents exist.
+
+### Direct smaller-source theorem
+If n=6 mod9, I_1^2(z_5)=(4z_5-5)/9=(8n+15)/9 is an integer, positive odd, and strictly smaller than n for n>15. Thus
+  U^(2m+t)(n)=U^(2m+t+2)((8n+15)/9).
+Total competitor cost is A+3; its inverse slope relative to n is 8/9. In a divergent component, Phi(competitor)/Phi(n)=8/9. This directly excludes every such n as either a numerical or amplitude minimal nonconvergent start. It does not establish convergence of the family without the induction hypothesis on all smaller positive integers. The binary prefix fixes one class mod2^(A+1), independently compatible with the mod9 condition by CRT. If 9^m*3^t>8^m*4^t then EVERY nonempty observed prefix has slope>1: the initial complete dimers grow by 9/8 and their first substep by 3/2, and the successive final twos decrease the slope to the stated final ratio. Since carries are positive, every actual prefix stays above n. For t=5 the smallest m meeting the inequality is 13. Example m=13,t=5:
+  n=9300768859357179, b=8267350097206383, z_5=18601537718714363,
+  y=10204881365558413.
+This is a direct asynchronous descent certificate before any original prefix descent, not just a new necessary condition.
+
+### Complete first slope-crossing catalogue through six additional inverse steps
+From either z_c=2n+c, c in {1,5}, let a reverse word have length h and total exponent s. Its endpoint is (a n+b)/3^h, with a=2^(s+1). Start (a,b)=(2,c); append exponent e at index j (zero based) by (a,b)->(2^e a,2^e b-3^j). Require a<3^h and every proper prefix has slope>=1. A first strictly contracting word suffices to represent coverage by any contracting word of depth <=H, because its earlier prefix is legal. Enumerate all compositions of s into h positive parts with 2^(s+1)<3^h. The congruence n=-b*a^(-1) mod3^h is necessary and sufficient for all prefix integrality, and 3|n filters the triple sources. Positivity and oddness follow from reverse legality. The ten resulting rows at H=6 are:
+| c | reverse exponents | modulus | residue | numerator a*n+b |
+|---|---|---:|---:|---|
+|1|2,1,1,1|81|60|64n-33|
+|1|2,1,1,2,1,1|729|330|512n-561|
+|1|2,1,2,1,1,1|729|159|512n-489|
+|1|2,2,1,1,1,1|729|45|512n-441|
+|5|1,1|9|6|8n+15|
+|5|1,2,1,1|81|48|64n+87|
+|5|1,2,1,2,1,1|729|237|512n+399|
+|5|1,2,2,1,1,1|729|66|512n+471|
+|5|1,3,1,1,1,1|729|681|512n+519|
+|5|3,1,1,1,1,1|729|453|512n+615|
+
+All rows have b/(3^h-a)<=15, so n>15 ensures strict numerical descent as well as slope descent. At depth H=2,3,4,5,6 the union sizes among the 3^(H-1) triple classes are 1/3, 3/9, 10/27, 30/81, 93/243. At H=6 z_1 covers 12, z_5 covers 92, union 93, i.e. 81 new classes over z_1. These are exact finite congruence coverage counts within this supplied binary prefix, not evidence of pointwise universal coverage or a bound for all ancestors. The enumeration concerns first slope crossings, not all numerical descent words with noncontracting slope. The finite table can be generated with the stated cost cap, without a cap on n.
+
+### All-horizon obstruction to completing the cover with these two siblings at a fixed depth
+For ANY H>=1 and n=0 mod3^H, every legal inverse word of length h<=H from z_c=2n+c is also legal from c=1 or5. The affine input difference 2n is divisible by 3^H; after i inverse steps the difference is (2^s_i/3^i)*2n, an even integer. Hence the reference path remains integral, positive and odd (I_e(c)>0 whenever integral). If its endpoint is b_0, its slope lambda=2^s/3^h equals b_0*product(1+1/(3x_i))/c. From c=1 necessarily b_0>=1, so lambda>=1. From c=5 necessarily b_0>=3, since 1 stays at 1, so lambda>=3/5. Therefore the actual endpoint is b(n)=2lambda*n+b_0>n in both cases. This is a genuine all-word exclusion up to H (not just slope crossings). CRT with the binary prefix gives infinitely many such positive n for each H. There is no bounded number of extra reverse steps that makes the two-sibling scheme complete even within these triple-source cylinders. This does not exclude other matched-depth sources, other forward endpoints, or unbounded-depth descent. In particular, n divisible by 3^H for every H would force n=0, not a positive counterexample.
+
+### Evidence
+PYTHON/sibling_descent_audit.py SHA256 0796b06c7d5c7dfc209e83b83c69da767f54a063ffcc97ff2ebaf19d07e66aa8 executed locally: all ten certificate rows, coverage counts, 450 exact positive pair replays (m in 1,2,13,20,40; t in 5,6,9; three lifts per row), fully expanding example, and finite n=0 sanity checks for h<=8 passed. The all-depth obstruction follows by the proof, not by those finite tests. No Lean check of this sibling theorem or independent audit yet. No universal proof; both obligations OPEN. Formative L=.9 P=.4 G=.6 V=.6; P reflects an actual infinite-family exclusion from minimal counterexample status, not a resolution probability. Stop finite coverage expansion; seek genuinely different sibling forms or a mechanism to force one of the covered ternary classes along every actual surviving path.
