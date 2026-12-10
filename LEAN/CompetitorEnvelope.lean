@@ -1,7 +1,9 @@
 import VariableClock
 
 /-! E95: arithmetic for the finite competitor envelope and common-prefix
-separation. The global optimal-chain decomposition is a paper proof. -/
+separation; E97 collision arithmetic; H-clock arithmetic; and the Hexagon
+canonical shortcut endpoint interval. The global chain, packing/counting,
+and reciprocal-sum proofs remain paper proofs. -/
 namespace CollatzX.CompetitorEnvelope
 open CollatzX.VariableClock
 
@@ -171,5 +173,105 @@ theorem hClockCountStep (u v t : ℚ) (ht : 0 ≤ t)
 #print axioms hClockOvershoot
 #print axioms hClockShellUnique
 #print axioms hClockCountStep
+
+
+/-- Exact affine shortcut chains. Integrality is enforced by integer states.
+No assertion of parity legality is needed for the interval lemma. -/
+def ShortChain : List Bool → ℤ → ℤ → Prop
+  | [], x, y => y = x
+  | b :: bs, x, y =>
+      ∃ z, (if b then 2*z = 3*x+1 else 2*z = x) ∧ ShortChain bs z y
+
+def shortWeight : List Bool → ℕ
+  | [] => 0
+  | false :: bs => shortWeight bs
+  | true :: bs => shortWeight bs + 1
+
+/-- A positive integer strictly below r*2^length lands strictly
+below r*3^weight. This is the missing interval step in the Hexagon audit. -/
+theorem shortcutBox (w : List Bool) (r x y : ℤ)
+    (hx : 0 < x) (hb : x < r*(2 : ℤ)^w.length)
+    (hc : ShortChain w x y) : 0 < y ∧ y < r*(3 : ℤ)^shortWeight w := by
+  induction w generalizing r x y with
+  | nil =>
+    change y=x at hc
+    subst y
+    simp only [List.length_nil, pow_zero, mul_one] at hb
+    simpa [shortWeight] using And.intro hx hb
+  | cons b bs ih =>
+    change ∃ z, (if b then 2*z=3*x+1 else 2*z=x) ∧ ShortChain bs z y at hc
+    obtain ⟨z,hz,ht⟩ := hc
+    have hh : x < (r*(2 : ℤ)^bs.length)*2 := by
+      simpa only [List.length_cons,pow_succ,← mul_assoc] using hb
+    cases b with
+    | false =>
+      simp at hz
+      have hp : 0 < z := by omega
+      have hl : z < r*(2 : ℤ)^bs.length := by omega
+      exact ih r z y hp hl ht
+    | true =>
+      simp at hz
+      have hp : 0 < z := by omega
+      have hl : z < (3*r)*(2 : ℤ)^bs.length := by
+        have hlt : z < 3*(r*(2 : ℤ)^bs.length) := by omega
+        calc
+          z < 3*(r*(2 : ℤ)^bs.length) := hlt
+          _ = (3*r)*(2 : ℤ)^bs.length := by ring
+      obtain ⟨hy,hyb⟩ := ih (3*r) z y hp hl ht
+      refine ⟨hy,?_⟩
+      calc
+        y < (3*r)*(3 : ℤ)^shortWeight bs := hyb
+        _ = r*(3 : ℤ)^shortWeight (true :: bs) := by
+          change (3*r)*(3 : ℤ)^shortWeight bs = r*3^(shortWeight bs+1)
+          rw [pow_succ]
+          ring
+
+/-- The affine shift preserves integrality along the whole shortcut word. -/
+theorem shortcutShift (w : List Bool) (x y d : ℤ) (hc : ShortChain w x y) :
+    ShortChain w (x+(2 : ℤ)^w.length*d) (y+(3 : ℤ)^shortWeight w*d) := by
+  induction w generalizing x y d with
+  | nil =>
+    change y=x at hc
+    simp [ShortChain,shortWeight,hc]
+  | cons b bs ih =>
+    change ∃ z, (if b then 2*z=3*x+1 else 2*z=x) ∧ ShortChain bs z y at hc
+    obtain ⟨z,hz,ht⟩ := hc
+    cases b with
+    | false =>
+      simp at hz
+      refine ⟨z+(2 : ℤ)^bs.length*d,?_,?_⟩
+      · simp only [Bool.false_eq_true,if_false,List.length_cons,pow_succ]
+        nlinarith only [hz]
+      · exact ih z y d ht
+    | true =>
+      simp at hz
+      refine ⟨z+(2 : ℤ)^bs.length*(3*d),?_,?_⟩
+      · simp only [if_true,List.length_cons,pow_succ]
+        nlinarith only [hz]
+      · have h := ih z y (3*d) ht
+        have he : y+(3 : ℤ)^shortWeight bs*(3*d) =
+            y+(3 : ℤ)^shortWeight (true :: bs)*d := by
+          change y+(3 : ℤ)^shortWeight bs*(3*d) = y+3^(shortWeight bs+1)*d
+          rw [pow_succ]
+          ring
+        rw [he] at h
+        exact h
+
+/-- Canonical endpoint interval for a positive start strictly inside
+the dyadic shell (in particular any odd start for length >= 1). -/
+theorem canonicalShortcutEndpoint (w : List Bool) (x y : ℤ)
+    (hl : (2 : ℤ)^w.length < x) (hu : x < 2*(2 : ℤ)^w.length)
+    (hc : ShortChain w x y) :
+    (3 : ℤ)^shortWeight w < y ∧ y < 2*(3 : ℤ)^shortWeight w := by
+  have ht := shortcutShift w x y (-1) hc
+  have hpos : 0 < x+(2 : ℤ)^w.length*(-1) := by linarith only [hl]
+  have hbound : x+(2 : ℤ)^w.length*(-1) < 1*(2 : ℤ)^w.length := by
+    linarith only [hu]
+  have hh := shortcutBox w 1 _ _ hpos hbound ht
+  constructor <;> linarith only [hh.1,hh.2]
+
+#print axioms shortcutBox
+#print axioms shortcutShift
+#print axioms canonicalShortcutEndpoint
 
 end CollatzX.CompetitorEnvelope
