@@ -62,3 +62,7 @@ Example a=1,t=0,e>=5, m>=2: after common D^(m-1), replace (1,2,e) by (1,5,e-4) f
 
 ## 5. Next obligation
 The effective completeness is for a supplied scale and a particular word family only. It makes clear that simply increasing t with a bounded set of scales fails for the tested scales. To go further, prove a growing-scale law, use genuinely different affine source transforms, or construct a pointwise certificate along arbitrary surviving actual trajectories. Do not equate a larger list with universal coverage. Outstanding Claude target remains FIRST_DEEPER_EXIT_COMPETITOR.md's 2026-12-11 continuation; no parallel request. L=.9 P=.3 G=.8 V=.6 (formative, not probabilities). Both universal obligations OPEN.
+
+
+## Independent audit disposition (2026-12-13)
+Claude independently checked §§1–3 and the exceptional zero guard; 21,960 carry comparisons, 22,846 parameter pairs, 35 rules on 16 scales, 41,820 actual integer controls and 261 boundary controls reproduced without reported discrepancy. Of the 15 references not reaching 1 within budget, 13 enter the negative cycles in the audited finite scan and two (a=13,79) encounter -1/3. Twelve of the sixteen successful scales have a negative-cycle reference; the other four (9,16,20,21) have only t=1 in this range. No cofinite tail in 1..90. No inference to arbitrary scale, no new Lean check. The previous independent-audit-pending statement is superseded for these sections.
