@@ -64,11 +64,40 @@
         "LOCAL_TRANSPORT",
         "MAZUR_P"
       ]
+    },
+    {
+      "id": "LEEN_S",
+      "path": "RESEARCH/GROWING_ODD_MODULUS_SYNCHRONIZATION.md",
+      "blob": "e6f6806d48a7d816d8388008cfa212b154268f2a",
+      "status": "OPEN",
+      "scope": "External reported uniform pair absorption bound (Exact Rates, Theorem 2.11); independent proof audit incomplete, not a claim of falsity.",
+      "review": "Statement and exact finite cylinder dictionary inspected; underlying proof pending."
+    },
+    {
+      "id": "LEEN_I1",
+      "path": "RESEARCH/GROWING_ODD_MODULUS_SYNCHRONIZATION.md",
+      "blob": "e6f6806d48a7d816d8388008cfa212b154268f2a",
+      "status": "OPEN",
+      "scope": "External timed passage input; density theorem D follows in Brownian Motion §§3,8.",
+      "review": "Brownian Motion §2.2 and transport proof inspected; Gaussian law precursor full text not acquired."
+    },
+    {
+      "id": "GROWING_ODD_MODULUS",
+      "path": "RESEARCH/GROWING_ODD_MODULUS_SYNCHRONIZATION.md",
+      "blob": "e6f6806d48a7d816d8388008cfa212b154268f2a",
+      "status": "CONDITIONAL",
+      "scope": "Uniform label comparison in growing odd moduli; positive local component density and convergence criterion under external premises. Does not prove universal convergence.",
+      "review": "464456 exact finite pair controls, 4096 independent entrance replays; no new Lean kernel or independent model audit.",
+      "depends": [
+        "LEEN_S",
+        "LEEN_I1",
+        "MAZUR_P"
+      ]
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Attempt a genuine upper bound on failure to reach 1 in one fixed relative interval and joint residue class, using actual positive-integer coalescences. First test whether the candidate bounds nonconvergence, rather than only first descent. Keep nontrivial-cycle track separate.",
+  "next_test": "Seek an actual reach-one certificate on a growing odd progression (not merely first descent); test its coverage against CRT all-odd prefixes and the synchronized label bound. If no constructive mechanism, retire this density-criterion branch and return to direct integer inverse competitors or cycle exclusion. Audit external premises as sources become available.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
