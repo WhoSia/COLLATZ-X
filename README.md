@@ -8,6 +8,10 @@ Two independent obligations remain open: exclude divergent positive orbits, and 
 
 For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` for odd n. The objective is to prove that every positive integer reaches 1, or to produce a rigorously verified counterexample.
 
+## Active frontier — 2026-12-13
+
+[Active state and dependency pins](RESEARCH/ACTIVE_FRONTIER.json) · [Research entry](AGENTS.md) · [Attack cards](RESEARCH/ATTACK_CARDS.md). The latest independently reviewed local transport construction places predecessors in any fixed relative interval and joint residue class. Its linear counting strengthening is conditional on Mazur's predecessor-density theorem; exact supporting source builds remain outstanding. Neither divergence nor nontrivial cycles has been excluded. The next task is an actual integer implication, not another equivalent criterion.
+
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
@@ -22,7 +26,7 @@ No release numbering or version-driven milestones. E identifiers designate indiv
 
 The repository distinguishes established results, local derivations, computational evidence, open conjectures and refuted hypotheses. Historical notes reconstructed from conversation are not peer-reviewed, and literature citations and prior computational claims require independent audit. AI assistance is disclosed; no author or reviewer credentials are implied.
 
-## Current result
+## Earlier result: E33
 
 [E33 — CRT obstruction to fixed-depth bidirectional descent](BARRIERS/E33.md): local proof and 60 exact BFS checks; independent formalization and novelty audit pending. Reproduce the finite experiments with [PYTHON/README.md](PYTHON/README.md).
 
