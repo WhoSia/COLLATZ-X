@@ -1,0 +1,74 @@
+{
+  "reviewed_head": "6439b4115726765719781e589551dcd6664aa019",
+  "goals": {
+    "divergence": "OPEN",
+    "nontrivial_cycles": "OPEN"
+  },
+  "claims": [
+    {
+      "id": "SIBLING",
+      "path": "RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md",
+      "blob": "f7106981fd4772dfdf55afc5a8d1b298fb9186ef",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Scoped sibling obstruction; not universal descent.",
+      "review": "Independent Claude review closed within stated scope."
+    },
+    {
+      "id": "DYADIC",
+      "path": "RESEARCH/CANONICAL_DYADIC_ESCAPE.md",
+      "blob": "018283ae928c7c15de19f895c96ab4f483d489d4",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Canonical escape and nine-scale classification; not all trajectories.",
+      "review": "Independent Claude audit closed; 324 positive replays, 2710 necessity controls."
+    },
+    {
+      "id": "FIXED_SCALE",
+      "path": "RESEARCH/FIXED_SCALE_DYADIC_DECISION.md",
+      "blob": "6f80a4f1be719cb8db16b29ac9c623d28866f5f4",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Fixed-scale decision and stated finite catalogue.",
+      "review": "Independent Claude audit reconciled; no kernel proof claimed."
+    },
+    {
+      "id": "MIXED_SCALE",
+      "path": "RESEARCH/MIXED_SCALE_PHASE_DESCENT.md",
+      "blob": "5aeb4bd92d5a25b468fd6e4c398a6bf6b2a01bb0",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Restricted affine mixed-scale setting; not all integer joins.",
+      "review": "Independent Claude audit reconciled."
+    },
+    {
+      "id": "LOCAL_TRANSPORT",
+      "path": "RESEARCH/INTERVAL_RESIDUE_TRANSPORT.md",
+      "blob": "8b3da06eeeb82f8d0601759067806c14b2591f31",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Constructive interval and joint-residue transport and bounded fibres.",
+      "review": "Independent audit: 5616 routes and 738 joint-residue controls; scope closed."
+    },
+    {
+      "id": "MAZUR_P",
+      "path": "RESEARCH/DYADIC_DENSITY_RIGIDITY.md",
+      "blob": "48f6a928622439b20c3d88e70ab93235a132b28e",
+      "status": "OPEN",
+      "scope": "External reported theorem: exact supporting-source builds and assumption alignment not independently completed; not a claim of falsity.",
+      "review": "Tao mechanism understood; explicit constants and thresholds pending."
+    },
+    {
+      "id": "LOCAL_LINEAR",
+      "path": "RESEARCH/INTERVAL_RESIDUE_TRANSPORT.md",
+      "blob": "8b3da06eeeb82f8d0601759067806c14b2591f31",
+      "status": "CONDITIONAL",
+      "scope": "Linear lower count in each fixed relative window and joint class under Mazur P.",
+      "review": "New local derivation; independent review pending.",
+      "depends": [
+        "LOCAL_TRANSPORT",
+        "MAZUR_P"
+      ]
+    }
+  ],
+  "external_review_queue": [
+    "MAZUR_P"
+  ],
+  "next_test": "Attempt a genuine upper bound on failure to reach 1 in one fixed relative interval and joint residue class, using actual positive-integer coalescences. First test whether the candidate bounds nonconvergence, rather than only first descent. Keep nontrivial-cycle track separate.",
+  "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
+}
