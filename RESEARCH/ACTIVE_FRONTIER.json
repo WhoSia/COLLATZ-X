@@ -93,11 +93,40 @@
         "LEEN_I1",
         "MAZUR_P"
       ]
+    },
+    {
+      "id": "SHAIK_TIMED_P",
+      "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
+      "blob": "cedbe8fccfe197da34bbe9b75ec9e964f800a8ed",
+      "status": "OPEN",
+      "scope": "External reported fixed-target logarithmic hitting density, Theorem I.2; alternative to Mazur P, not independently kernel-audited.",
+      "review": "Source statement and proof structure inspected; exact package build pending."
+    },
+    {
+      "id": "TIMED_MESH",
+      "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
+      "blob": "cedbe8fccfe197da34bbe9b75ec9e964f800a8ed",
+      "status": "CONDITIONAL",
+      "scope": "Timed local transport and synchronization; block mesh criterion, not a construction or global proof.",
+      "review": "293570 finite pair checks and 24516 block checks; analytic inputs not independently closed.",
+      "depends": [
+        "SHAIK_TIMED_P",
+        "LOCAL_TRANSPORT",
+        "LEEN_S"
+      ]
+    },
+    {
+      "id": "SHALLOW_CERTIFICATE_BARRIER",
+      "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
+      "blob": "cedbe8fccfe197da34bbe9b75ec9e964f800a8ed",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Unconditional sublinear count of first-hit starts with <=(2/5)log2 X odd steps; shallow words cannot cover a positive fraction of polylog-sized blocks.",
+      "review": "Exact rational comparison, independent forward/reverse enumeration through depth 5, 18 modular row checks; no Lean kernel or independent mathematical audit."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Seek an actual reach-one certificate on a growing odd progression (not merely first descent); test its coverage against CRT all-odd prefixes and the synchronized label bound. If no constructive mechanism, retire this density-criterion branch and return to direct integer inverse competitors or cycle exclusion. Audit external premises as sources become available.",
+  "next_test": "Retire the shallow reverse-word mesh route; return to direct actual-integer inverse competitors of variable depth and endpoint-specific cost. Require a genuine decrease of a global proof obligation or record obstruction. Preserve separate cycle exclusion and the sole MAZUR_P external audit.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
