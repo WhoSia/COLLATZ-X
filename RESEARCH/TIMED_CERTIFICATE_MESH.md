@@ -37,3 +37,13 @@ The exponent is gamma(c)=(1+8c/5)log2(3/2)+c log2(702/665). Hence the previously
 which is exactly the common-denominator form of
 (3/2)^(41360/25000) * (702/665)^(10225/25000) < 2.
 PYTHON/shallow_exponent_check.py checks this integer inequality. This is a sharper quantitative obstruction to shallow reverse certificates, not a global convergence argument; it does not change either OPEN goal or the mesh stop rule.
+
+## 2026-12-14 — sharper rational bound for log2(3)
+
+The 8/5 estimate for log2(3) was unnecessarily coarse. Since 3^200 < 2^317, use log2(3)<317/200. Then
+A <= K + (317/200)r + log2(r+1),
+and the exponent becomes
+gamma_200(c) = (1 + (317/200)c) log2(3/2) + c log2(702/665).
+Its exact threshold is approximately 0.4128566856. In particular c=103/250=0.412 is certified strictly below threshold by
+3^82651 * 702^20600 < 2^132651 * 665^20600.
+PYTHON/shallow_exponent_check_refined.py verifies both integer inequalities exactly. This supersedes the previous 409/1000 cutoff; the count of first-hit starts with r <= (103/250) log2 X is still O(X^gamma log^3 X) for an explicit gamma<1. This remains a shallow-depth counting obstruction, not a Collatz proof.
