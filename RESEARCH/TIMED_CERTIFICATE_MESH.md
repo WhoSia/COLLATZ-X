@@ -27,3 +27,13 @@ Write K=log2 X, R=floor(2K/5), alpha=log2(3/2). Since 3^5<2^8, A<=K+8r/5+log2(r+
 PYTHON/timed_mesh_check.py, SHA256 bcaebcf45ce69df21f887fd2ba6c2bd2c985d03916b87a903f74a45c4349acc3, locally executed after fixing a variable-shadowing bug (valuation v had overwritten the weight cap v; reran using val). 293570 pair controls, 46085 successful pairs, 184340 exact first-hit labels, 1414 AP discrepancy checks, 24516 block checks, 1648 fully synchronized blocks, 2783 failed adjacent edges (174 per period). For odd starts <=20000, first-hit counts at depths 0..5 = [1,6,17,33,47,77], independent reverse enumeration agrees exactly at depths 1..5; 18 modular row controls and strict rational exponent inequality passed. These are finite regression checks, not analytic-input verification or a kernel check.
 
 Next: abandon mesh construction by shallow reverse words. Reopen direct integer inverse competitors with variable depth/height and compare actual endpoint-specific costs; require a genuine reduction in a global obligation before promoting. Maintain cycle branch separately. Sole outstanding external review target remains MAZUR_P; Shaik timed input is an alternate external route, not an additional dispatch.
+
+## 2026-12-14 — sharpened shallow-depth cutoff
+
+The unconditional shallow-word estimate is valid for any fixed 0<c<c*, where
+c*=(1-log2(3/2))/((8/5)log2(3/2)+log2(702/665))=0.4092843160878585...
+The exponent is gamma(c)=(1+8c/5)log2(3/2)+c log2(702/665). Hence the previously arbitrary c=2/5 can be increased to c=409/1000. The strict inequality gamma(409/1000)<1 is certified without floating point by
+3^41360 * 702^10225 < 2^66360 * 665^10225,
+which is exactly the common-denominator form of
+(3/2)^(41360/25000) * (702/665)^(10225/25000) < 2.
+PYTHON/shallow_exponent_check.py checks this integer inequality. This is a sharper quantitative obstruction to shallow reverse certificates, not a global convergence argument; it does not change either OPEN goal or the mesh stop rule.
