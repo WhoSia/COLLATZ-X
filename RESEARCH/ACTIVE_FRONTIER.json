@@ -118,15 +118,15 @@
     {
       "id": "SHALLOW_CERTIFICATE_BARRIER",
       "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
-      "blob": "86cbdfecad38f765b645d82803bb56681df7a4b4",
+      "blob": "48ee0a6141fb20a9c0c3706eb5c6fdaf19179be5",
       "status": "PROVED (unrefereed derivation)",
-      "scope": "Unconditional sublinear count of first-hit starts with <=(409/1000)log2 X odd steps; shallow words cannot cover a positive fraction of polylog-sized blocks.",
-      "review": "Exact rational exponent comparison via PYTHON/shallow_exponent_check.py; finite forward/reverse enumeration through depth 5; independent mathematical audit and Lean kernel check pending."
+      "scope": "Unconditional sublinear count of first-hit starts with <=(103/250)log2 X odd steps, using exact rational log bound; shallow words cannot cover a positive fraction of polylog-sized blocks.",
+      "review": "Two exact integer certificates in PYTHON/shallow_exponent_check_refined.py; finite forward/reverse enumeration through depth 5; independent mathematical audit and Lean kernel check pending."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Retire the shallow reverse-word mesh route; the cutoff is now 409/1000 log2 X with an exact integer certificate. Return to direct actual-integer inverse competitors of variable depth and endpoint-specific cost. Require a genuine decrease of a global proof obligation or record obstruction. Preserve separate cycle exclusion and the sole MAZUR_P external audit.",
+  "next_test": "Retire the shallow reverse-word mesh route; the cutoff is now (103/250)log2 X with exact integer certificates. Return to direct actual-integer inverse competitors of variable depth and endpoint-specific cost. Require a genuine decrease of a global proof obligation or record obstruction. Preserve separate cycle exclusion and the sole MAZUR_P external audit.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
