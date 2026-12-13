@@ -118,15 +118,15 @@
     {
       "id": "SHALLOW_CERTIFICATE_BARRIER",
       "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
-      "blob": "cedbe8fccfe197da34bbe9b75ec9e964f800a8ed",
+      "blob": "86cbdfecad38f765b645d82803bb56681df7a4b4",
       "status": "PROVED (unrefereed derivation)",
-      "scope": "Unconditional sublinear count of first-hit starts with <=(2/5)log2 X odd steps; shallow words cannot cover a positive fraction of polylog-sized blocks.",
-      "review": "Exact rational comparison, independent forward/reverse enumeration through depth 5, 18 modular row checks; no Lean kernel or independent mathematical audit."
+      "scope": "Unconditional sublinear count of first-hit starts with <=(409/1000)log2 X odd steps; shallow words cannot cover a positive fraction of polylog-sized blocks.",
+      "review": "Exact rational exponent comparison via PYTHON/shallow_exponent_check.py; finite forward/reverse enumeration through depth 5; independent mathematical audit and Lean kernel check pending."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Retire the shallow reverse-word mesh route; return to direct actual-integer inverse competitors of variable depth and endpoint-specific cost. Require a genuine decrease of a global proof obligation or record obstruction. Preserve separate cycle exclusion and the sole MAZUR_P external audit.",
+  "next_test": "Retire the shallow reverse-word mesh route; the cutoff is now 409/1000 log2 X with an exact integer certificate. Return to direct actual-integer inverse competitors of variable depth and endpoint-specific cost. Require a genuine decrease of a global proof obligation or record obstruction. Preserve separate cycle exclusion and the sole MAZUR_P external audit.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
