@@ -134,31 +134,31 @@
     {
       "id": "DEC16_LITERATURE",
       "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
-      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "blob": "1d1a7d0d24ca98e468367f0eaf85e495ac87694b",
       "status": "OPEN",
       "scope": "Literature checkpoint, not a global proof claim.",
-      "review": "Main 343 and extracted Younso inspected; other recent statements only indexed or partly extracted. Archival originals not acquired this session."
+      "review": "All 17 primary texts held; 17 PARTIAL notes; selected exact reproductions executed. Supplements and full proof audits pending."
     },
     {
       "id": "FIVE_SEVEN_COVER",
       "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
-      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "blob": "1d1a7d0d24ca98e468367f0eaf85e495ac87694b",
       "status": "OPEN",
       "scope": "Reported equivalence of universal Collatz with R(5q)=R(7q)=1 => R(q)=1 on odd units.",
-      "review": "Main manuscript and review read; supplement cover not independently replayed."
+      "review": "Held 343 main manuscript §§1–4 read, explicit cofactor replayed on 100 CRT lifts; full cover not independently replayed."
     },
     {
       "id": "BLOCK_374",
       "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
-      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "blob": "1d1a7d0d24ca98e468367f0eaf85e495ac87694b",
       "status": "OPEN",
       "scope": "Reported uniform upper bound for complete counted synchronization of D consecutive starts.",
-      "review": "Indexed statement and opening extracted; proof not independently audited."
+      "review": "Held primary main text §§1,3,4 studied; representative-count and clock mechanism examined; full proof audit pending."
     },
     {
       "id": "WIDE_MESH",
       "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
-      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "blob": "1d1a7d0d24ca98e468367f0eaf85e495ac87694b",
       "status": "CONDITIONAL",
       "scope": "Disjoint odd-stride block synchronization for log D=o(sqrt(log X)); does not supply convergent seeds.",
       "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending.",
@@ -257,11 +257,52 @@
       "status": "PROVED (unrefereed derivation)",
       "scope": "For fixed non-3-smooth multiplier ratio and independent times i,j<=H, a direct intersection forces q<3^H and at most (H+1)^2*2^H candidate q in total; power saving on dyadic windows for H<(1-epsilon)log2 X.",
       "review": "Elementary affine argument; 247808 exact affine equation checks and independent replay of 29524 odd starts matched; no Lean or independent mathematical audit."
+    },
+    {
+      "id": "SHIFT_218_INPUT",
+      "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
+      "blob": "209a09782e499c18f16443db76fe6718cc36245c",
+      "status": "OPEN",
+      "scope": "External reported denominator theorem 218v3 Theorem 1 and I5, full audit incomplete.",
+      "review": "Held main text theorem and imported hypotheses read; supplement and imported lemmas not independently checked."
+    },
+    {
+      "id": "ALL_SHIFT_CYCLE",
+      "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
+      "blob": "209a09782e499c18f16443db76fe6718cc36245c",
+      "status": "CONDITIONAL",
+      "scope": "All shifts satisfy s(h)>=min(order(h), log_alpha n-3 log_alpha log2 n-14 log_alpha 2); repeated templates inherit half-distance. Necessary only.",
+      "review": "Elementary derivation with 47526 exact rational recentering controls. No independent proof audit.",
+      "depends": [
+        "SHIFT_218_INPUT"
+      ]
+    },
+    {
+      "id": "VALBUENA_OCC_INPUT",
+      "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
+      "blob": "aef64b319e38be79e3ccad603fe5c5f0554f2a56",
+      "status": "OPEN",
+      "scope": "External weighted first-visit occupation baseline and post-floor accounting in Theorems 29–30, dependent on upstream density/first-passage inputs.",
+      "review": "Held primary sections 13–15 read; upstream results and proof dependencies not independently audited.",
+      "depends": [
+        "MAZUR_P"
+      ]
+    },
+    {
+      "id": "OCCUPATION_RECORD",
+      "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
+      "blob": "aef64b319e38be79e3ccad603fe5c5f0554f2a56",
+      "status": "CONDITIONAL",
+      "scope": "Finite log-scale occupation upper coefficient would force exponential record growth of divergent components; no such upper bound obtained.",
+      "review": "Derived using arbitrary finite future subsets in external occupation accounting; independent mathematical review pending.",
+      "depends": [
+        "VALBUENA_OCC_INPUT"
+      ]
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Construct a non-proportional, unequal-depth actual-integer inverse competitor: start from a finite convergence certificate of 5q or 7q, and seek a smaller positive unit in the base component without assuming matched clocks or counts. Explicitly prove legality of every step and strict height inequality on the claimed domain. Reject high-floor common-return covers and fixed-clock direct-intersection catalogue expansion (new barriers). If no genuine new constructive implication is obtained, pivot to cycle denominator and height constraints. Both universal goals OPEN; MAZUR_P remains the sole outstanding external audit.",
+  "next_test": "Seek a uniform post-floor weighted first-visit occupation upper bound from the exact first-passage accounting of Valbuena §§13–15. A finite coefficient forces exponential divergent record growth; a matching coefficient 1/log(4/3) closes divergence under audited inputs. Do not claim such a bound from Haar L^p or fixed-target limits. In parallel, seek a genuine positive-integer non-proportional variable-depth competitor for the 5/7 implication, and a cycle symmetry upper bound conflicting with the all-shift necessary condition; pivot when only equivalent criteria or finite catalogues result. Both goals OPEN; MAZUR_P sole external audit.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
