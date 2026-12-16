@@ -4,7 +4,7 @@
 
 ## Inputs
 
-C is the ordinary Collatz map, U the shortcut map, S the odd accelerated map. tau_y is first ordinary hitting time, infinity on failure. Shaik, *Positive Density of Collatz Convergence at Every Rate above 3/log(4/3)*, Theorem I.2, v1.0.0 (2026), DOI https://doi.org/10.5281/zenodo.22871622, reports positive lower natural density of tau_y(n)<=c log n for each fixed 3-unit y and c>c0=3/log(4/3), with bound independent of c. Source: https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=7497758 . Treat as an OPEN external dependency pending independent proof/source build. Also use LOCAL_TRANSPORT and Leen S (Exact Rates Theorem 2.11); no use of Leen I1 or D for the following argument.
+C is the ordinary Collatz map, U the shortcut map, S the odd accelerated map. tau_y is first ordinary hitting time, infinity on failure. Shaik, *Positive Density of Collatz Convergence at Every Rate above 3/log(4/3)*, Theorem I.2, v1.0.0 (2026), DOI https://doi.org/10.5281/zenodo.22871622, reports positive lower natural density of tau_y(n)<=c log n for each fixed 3-unit y and c>c0=3/log(4/3), with bound independent of c. Source: [unverified direct URL removed; use the DOI] . Treat as an OPEN external dependency pending independent proof/source build. Also use LOCAL_TRANSPORT and Leen S (Exact Rates Theorem 2.11); no use of Leen I1 or D for the following argument.
 
 ## Timed local transport (conditional)
 
@@ -47,3 +47,7 @@ gamma_200(c) = (1 + (317/200)c) log2(3/2) + c log2(702/665).
 Its exact threshold is approximately 0.4128566856. In particular c=103/250=0.412 is certified strictly below threshold by
 3^82651 * 702^20600 < 2^132651 * 665^20600.
 PYTHON/shallow_exponent_check_refined.py verifies both integer inequalities exactly. This supersedes the previous 409/1000 cutoff; the count of first-hit starts with r <= (103/250) log2 X is still O(X^gamma log^3 X) for an explicit gamma<1. This remains a shallow-depth counting obstruction, not a Collatz proof.
+
+## 2026-12-16 replay
+
+Re-executed the exact existing timed_mesh_check.py source (repository blob 402bfb9138a27e33457e7a9edf17ab22064b5983, SHA256 bcaebcf45ce69df21f887fd2ba6c2bd2c985d03916b87a903f74a45c4349acc3). All previously recorded 293570 pair checks, 24516 block checks, first-hit enumeration and rational inequalities reproduced. Both sharpened exponent comparisons separately passed exact Python big-integer arithmetic. Neither external density input nor the entire shallow-certificate proof has thereby been independently certified.
