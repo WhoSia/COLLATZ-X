@@ -233,11 +233,35 @@
       "status": "COMPUTATIONAL",
       "scope": "Exact finite first-return cylinder census through 22 shortcut steps.",
       "review": "C++ 4194304 odd residues; independent Python word enumeration through 18; no infinite-tail inference."
+    },
+    {
+      "id": "COMMON_HIGH_FLOOR_SHORT_EXCLUSION",
+      "path": "RESEARCH/COMMON_RETURN_ENDPOINT_OBSTRUCTION.md",
+      "blob": "7004902b2c737d22f0a9847b552a3b0bcab89874",
+      "status": "COMPUTATIONAL",
+      "scope": "No three-arm common-return word through 24 shortcuts can support high-floor nonincreasing inverse q<=y at base odd floor >=1000.",
+      "review": "Executed C++ exhaustive carry enumeration 16777215 subsets including 2227952 expanding-slope candidates; independent forward 16777216 odd cylinders; exact 177 short margins; source blobs verified."
+    },
+    {
+      "id": "COMMON_HIGH_FLOOR_ENDPOINT_BARRIER",
+      "path": "RESEARCH/COMMON_RETURN_ENDPOINT_OBSTRUCTION.md",
+      "blob": "7004902b2c737d22f0a9847b552a3b0bcab89874",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Unrestricted common clock/depth high-floor nonincreasing inverse endpoint cylinders for arms 1,5,7 cover normalized unit 3-adic Haar mass <5/8. No positive-integer or natural-density noncoverage asserted for the full infinite union.",
+      "review": "Computer-assisted finite exclusion and exact rational infinite-tail certificate executed; independent proof audit and Lean pending."
+    },
+    {
+      "id": "ASYNCHRONOUS_ARM_BOUND",
+      "path": "RESEARCH/ASYNCHRONOUS_ARM_INTERSECTION.md",
+      "blob": "929d89283161291bb0ca5b81d5bd1578027b00f7",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "For fixed non-3-smooth multiplier ratio and independent times i,j<=H, a direct intersection forces q<3^H and at most (H+1)^2*2^H candidate q in total; power saving on dyadic windows for H<(1-epsilon)log2 X.",
+      "review": "Elementary affine argument; 247808 exact affine equation checks and independent replay of 29524 odd starts matched; no Lean or independent mathematical audit."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Pursue a genuinely variable-depth actual-positive-integer competitor for the fivefold–sevenfold implication, without requiring equal clocks or all four proportional arms. Seek an actual smaller unit in the same component or a valid marked implication from convergence of 5q and 7q. Retire bounded-depth common-block catalogues; reject mere density or equivalent reformulation unless it closes an implication. Keep cycle exclusion separate, both goals OPEN. Sole external audit target MAZUR_P unchanged.",
+  "next_test": "Construct a non-proportional, unequal-depth actual-integer inverse competitor: start from a finite convergence certificate of 5q or 7q, and seek a smaller positive unit in the base component without assuming matched clocks or counts. Explicitly prove legality of every step and strict height inequality on the claimed domain. Reject high-floor common-return covers and fixed-clock direct-intersection catalogue expansion (new barriers). If no genuine new constructive implication is obtained, pivot to cycle denominator and height constraints. Both universal goals OPEN; MAZUR_P remains the sole outstanding external audit.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
