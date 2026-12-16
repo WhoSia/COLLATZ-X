@@ -79,7 +79,7 @@
       "blob": "e6f6806d48a7d816d8388008cfa212b154268f2a",
       "status": "OPEN",
       "scope": "External timed passage input; density theorem D follows in Brownian Motion §§3,8.",
-      "review": "Brownian Motion §2.2 and transport proof inspected; Gaussian law precursor full text not acquired."
+      "review": "Brownian Motion §2.2 and transport inspected; Gaussian Law now located and theorem/abstract/contents read. Exact dependency proof/build still pending."
     },
     {
       "id": "GROWING_ODD_MODULUS",
@@ -97,7 +97,7 @@
     {
       "id": "SHAIK_TIMED_P",
       "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
-      "blob": "cedbe8fccfe197da34bbe9b75ec9e964f800a8ed",
+      "blob": "56e32d2b2a153641b2c2bee0306d29c6b7ac4eb8",
       "status": "OPEN",
       "scope": "External reported fixed-target logarithmic hitting density, Theorem I.2; alternative to Mazur P, not independently kernel-audited.",
       "review": "Source statement and proof structure inspected; exact package build pending."
@@ -105,10 +105,10 @@
     {
       "id": "TIMED_MESH",
       "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
-      "blob": "cedbe8fccfe197da34bbe9b75ec9e964f800a8ed",
+      "blob": "56e32d2b2a153641b2c2bee0306d29c6b7ac4eb8",
       "status": "CONDITIONAL",
       "scope": "Timed local transport and synchronization; block mesh criterion, not a construction or global proof.",
-      "review": "293570 finite pair checks and 24516 block checks; analytic inputs not independently closed.",
+      "review": "Exact 293570 pair and 24516 block controls independently re-executed on 2026-12-16; external analytic inputs still open.",
       "depends": [
         "SHAIK_TIMED_P",
         "LOCAL_TRANSPORT",
@@ -118,7 +118,7 @@
     {
       "id": "SHALLOW_CERTIFICATE_BARRIER",
       "path": "RESEARCH/TIMED_CERTIFICATE_MESH.md",
-      "blob": "48ee0a6141fb20a9c0c3706eb5c6fdaf19179be5",
+      "blob": "56e32d2b2a153641b2c2bee0306d29c6b7ac4eb8",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Unconditional sublinear count of first-hit starts with <=(103/250)log2 X odd steps, using exact rational log bound; shallow words cannot cover a positive fraction of polylog-sized blocks.",
       "review": "Two exact integer certificates in PYTHON/shallow_exponent_check_refined.py; finite forward/reverse enumeration through depth 5; independent mathematical audit and Lean kernel check pending."
@@ -130,11 +130,114 @@
       "status": "PROVED (unrefereed derivation)",
       "scope": "For any hypothetical accelerated odd cycle of length r, its minimum odd member m satisfies m <= r/(3 ln(2) delta_r), delta_r=ceil(r log2 3)-r log2 3. Necessary condition only; no global cycle exclusion.",
       "review": "Exact product identity and log(1+t)<=t; independent mathematical audit and Lean formalization pending."
+    },
+    {
+      "id": "DEC16_LITERATURE",
+      "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
+      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "status": "OPEN",
+      "scope": "Literature checkpoint, not a global proof claim.",
+      "review": "Main 343 and extracted Younso inspected; other recent statements only indexed or partly extracted. Archival originals not acquired this session."
+    },
+    {
+      "id": "FIVE_SEVEN_COVER",
+      "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
+      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "status": "OPEN",
+      "scope": "Reported equivalence of universal Collatz with R(5q)=R(7q)=1 => R(q)=1 on odd units.",
+      "review": "Main manuscript and review read; supplement cover not independently replayed."
+    },
+    {
+      "id": "BLOCK_374",
+      "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
+      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "status": "OPEN",
+      "scope": "Reported uniform upper bound for complete counted synchronization of D consecutive starts.",
+      "review": "Indexed statement and opening extracted; proof not independently audited."
+    },
+    {
+      "id": "WIDE_MESH",
+      "path": "RESEARCH/LITERATURE_UPDATE_2026-12-16.md",
+      "blob": "7ba19189ba3e36805ca625b43a5b6fb4274d0242",
+      "status": "CONDITIONAL",
+      "scope": "Disjoint odd-stride block synchronization for log D=o(sqrt(log X)); does not supply convergent seeds.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending.",
+      "depends": [
+        "BLOCK_374"
+      ]
+    },
+    {
+      "id": "FOUR_ARM_LIFT",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Exact simultaneous common lift preserving 1,5,7,35 component labels.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending."
+    },
+    {
+      "id": "FOUR_ARM_POWER",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Every realized four-label vector among positive odd units has at least c X^(1/100) unit starts up to X.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending."
+    },
+    {
+      "id": "FOUR_ARM_LOCAL",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Power lower count in fixed relative windows, prescribed ternary residue and fixed binary progression 81q=-73 mod2^k.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending."
+    },
+    {
+      "id": "FIVE_SEVEN_WITNESS_COUNT",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "CONDITIONAL",
+      "scope": "If Collatz false and 343 equivalence valid, localized lower count for R(q)=0,R(5q)=R(7q)=1.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending.",
+      "depends": [
+        "FIVE_SEVEN_COVER",
+        "FOUR_ARM_LOCAL"
+      ]
+    },
+    {
+      "id": "FOUR_ARM_SINGLE_BARRIER",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Repeated carry-73 lifts from fixed root generate O(X^(1/20)) starts.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending."
+    },
+    {
+      "id": "FOUR_ARM_BOUNDED_R_BARRIER",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Every fixed odd-depth bound on common blocks gives power-saving count of starts reaching fixed target through such blocks, with arbitrary clocks/carries.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending."
+    },
+    {
+      "id": "FOUR_ARM_TRANSFER_BARRIER",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "No nonzero nonnegative integrable unit-Haar subinvariant potential for bounded-depth prefix-free common-return inverse words.",
+      "review": "Elementary derivation and exact finite controls; independent proof audit and Lean pending."
+    },
+    {
+      "id": "FOUR_ARM_RETURN_FINITE",
+      "path": "RESEARCH/FOUR_ARM_COMMON_INVERSE.md",
+      "blob": "a09bafc7bf56eadaa4112ab80616f25c94d15c0d",
+      "status": "COMPUTATIONAL",
+      "scope": "Exact finite first-return cylinder census through 22 shortcut steps.",
+      "review": "C++ 4194304 odd residues; independent Python word enumeration through 18; no infinite-tail inference."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Cycle branch: test whether a uniform Diophantine lower bound for delta_r can combine with an independent lower bound on the minimum cycle member; otherwise retire this necessary-condition branch. Divergence branch: pursue variable-depth actual-integer inverse competitors, not shallow certificate meshes. Keep all external density premises OPEN and do not promote conditional mesh criteria.",
+  "next_test": "Pursue a genuinely variable-depth actual-positive-integer competitor for the fivefold–sevenfold implication, without requiring equal clocks or all four proportional arms. Seek an actual smaller unit in the same component or a valid marked implication from convergence of 5q and 7q. Retire bounded-depth common-block catalogues; reject mere density or equivalent reformulation unless it closes an implication. Keep cycle exclusion separate, both goals OPEN. Sole external audit target MAZUR_P unchanged.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
