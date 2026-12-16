@@ -32,6 +32,5 @@ def run():
             raise AssertionError('cap exhausted')
     print('SHA256:',sha256(Path(__file__).read_bytes()).hexdigest())
 
-
 if __name__=='__main__':
     run()
