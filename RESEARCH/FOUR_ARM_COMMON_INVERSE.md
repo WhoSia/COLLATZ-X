@@ -41,32 +41,32 @@ This closes the proposed density-one strategy using this single carry, at arbitr
 Let (T) denote the shortcut map, (M={1,5,7,35}), and (N_t(x)) the number of odd departures through the first (t) shortcut steps. A common return of an odd positive (q) at (t>0) means (T^t(q)) is odd, (N_t(mq)=N_t(q)), and (T^t(mq)=mT^t(q)) for every (m\in M). Every common-return block can be cut at its first earlier return, since its suffix is again a common return with matching increments of the counts. Repeating gives canonical first-return blocks. If the original blocks each contain at most (R) odd departures, the refined blocks also do.
 
 On odd Haar inputs, a first-return cylinder at time (t) is determined modulo (2^{t+1}): all parity words through step (t), including endpoint parity, are fixed there, and when odd counts agree the proportional endpoint difference is constant there. On such a cylinder,
-[
+$
  T^t(q_0+2^{t+1}j)=T^t(q_0)+2\cdot3^r j,\qquad r=N_t(q_0).
-]
+$
 Thus the conditional endpoint is exactly odd Haar, because (3^r) is a 2-adic unit; every other arm restarts as its corresponding multiple. This is an exact cylinder calculation, not an independence assumption on arbitrary Collatz orbits.
 
 ## Obstruction to bounded odd-depth renewal
 
 Fix (R\ge1). Let (p_R) be the odd-Haar probability of a first common return with at most (R) odd departures. On the cylinder (q\equiv-1\pmod {2^{R+1}}), the base has its first (R) accelerated valuations equal to one, and is odd at each shortcut time (0,\ldots,R). The (7q) arm is (1\pmod4), so its first shortcut endpoint is even. At time one it cannot equal seven times the odd base endpoint; at times (2\le t\le R) its odd count is strictly smaller than the base count (t). Beyond time (R) the base has already made at least (R+1) odd departures. Hence this cylinder has no eligible return, and
-[
+$
 p_R\le1-2^{-R}.
-]
+$
 The preceding conditional endpoint calculation and disjointness of first-return cylinders give probability (p_R^K) of (K) consecutive eligible first returns. No restriction on total valuations or carries is imposed.
 
 ## Power-saving theorem for every bounded odd-depth common-block strategy
 
-**Theorem (elementary).** Fix a positive odd target (y) and (R\ge1). The number of positive odd (q\le X) that can reach (y) through a concatenation of the above four-arm common blocks, each with at most (R) odd departures, is (O_{R,y}(X^{1-\eta_R})) for some (eta_R>0). Arbitrarily many blocks, arbitrary valuations and carries, and adaptive block choices are allowed.
+**Theorem (elementary).** Fix a positive odd target (y) and (R\ge1). The number of positive odd (q\le X) that can reach (y) through a concatenation of the above four-arm common blocks, each with at most (R) odd departures, is (O_{R,y}(X^{1-\eta_R})) for some (\eta_R>0). Arbitrarily many blocks, arbitrary valuations and carries, and adaptive block choices are allowed.
 
 Proof. Work on (X\le q<2X), put (h=\lfloor(\log_2X)/2\rfloor), (K=\lfloor h/(4R)\rfloor). For sufficiently large (X), (T^i(q)\ge q/2^i>y) for (0\le i\le h). Refine the purported path into canonical first returns. Either the first (K) eligible returns finish by (h), or the base has at most (RK\le h/4) odd departures by (h), because it remains within the first (K) blocks. The first event has Haar probability at most (p_R^K). For the second, the exact parity-cylinder bijection gives one initial odd departure and (h-1) fair binary digits. With (b=2^{1/4}(3/4)<1), Markov's inequality yields
-[
+$
 \Pr(N_h\le h/4)\le 2^{h/4}\mathbb E[2^{-N_h}]
 =\tfrac23 b^h\le b^h.
-]
+$
 Both truncated events are determined modulo (2^{h+1}). Counting complete periods and one remainder bounds the number on the shell by
-[
+$
 O\left(X[(1-2^{-R})^K+b^h]+2^{h+1}\right).
-]
-For example, (eta_R=\min\{1/2,-\tfrac12\log_2 b,-\tfrac1{8R}\log_2(1-2^{-R})\}>0) works. Sum dyadic shells; finitely many small (q) are absorbed in the constant. QED.
+$
+For example, (\eta_R=\min\{1/2,-\tfrac12\log_2 b,-\tfrac1{8R}\log_2(1-2^{-R})\}>0) works. Sum dyadic shells; finitely many small (q) are absorbed in the constant. QED.
 
 This rules out density amplification via *any fixed odd-depth bound* on common blocks, rather than merely repeating carry 73 or a finite catalogue of clocks. It does not bound all starts sharing the four convergence labels, and does not cover blocks of unbounded odd depth or paths with unequal odd counts. It does not prove Collatz.
