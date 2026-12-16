@@ -22,3 +22,30 @@ The alternate public page extractor recovered the complete main manuscript and i
 Assume the reported uniform Haar failure upper bound C min(1,log_2 D/sqrt(h+1)) for complete counted synchronization of D consecutive starts by shortcut time h. Fix 0<lambda<1/2, h=floor(lambda log_2 X), relative window length L asymptotic to delta X, and odd D>=3 with log D=o(sqrt(log X)). Partition into N=floor(L/D) disjoint consecutive D-blocks. Their anchors advance by odd D, so modulo 2^h each complete anchor period is uniform. Exact cylinder counting bounds the fraction of unsynchronized blocks by
 O(log D/sqrt(log X)+D X^(lambda-1))=o(1).
 For synchronized blocks the common endpoint is above any fixed target y at all times through h for sufficiently large X, by T^i(n)>=X/2^i. Counts agree, so the common shortcut endpoint also agrees at the corresponding ordinary clock. A reach-one certificate for one member certifies every member. A known positive-density component would fill a positive proportion of these blocks, up to the negligible exceptional fraction. However, neither the 374 upper bound nor any earlier positive-density statement supplies a convergent seed in each good block. The shallow-certificate count O(X^gamma log^3 X), gamma<1, remains o(X/D). Thus improved synchronization width does not remove the actual seed-placement bottleneck. This is a conditional application of the reported bound; the full proof has not been independently audited. Odd D avoids sampling bias from a fixed even block stride.
+
+## Primary-source acquisition and study reconciliation
+
+The user supplied all 17 requested works. Six PDFs and eleven complete-main-text Markdown papers were moved in Drive under the existing naming/custody convention; exact object IDs, byte sizes and destination parents were re-read. Raw SHA-256 re-download was not performed. The single missing-literature ledger had no entries for these works at readback, so no ledger write was needed. Other intake material was left alone. Paper Study Library contains one newly created PARTIAL note for each work. The main texts are now held; supplements and proof packages are separate unresolved evidence. Do not equate acquisition or selective study with a complete mathematical audit.
+
+Additional primary bibliographic anchors (not separate missing-literature queues):
+- Lucas Valbuena, Collatz Basin Densities and Canonical Traces from First-Passage Stabilization (2026-10-07), §§13–15, weighted first-hit density, inverse-linear density lower bound, masked energy and occupation criterion. See VALBUENA_OCCUPATION_ROUTE.md. Dependencies include Mazur and Duran; no independent full kernel build.
+- Valbuena, A Positive Semicontinuous Density for the Syracuse Stationary Law (2026-10-08), §§1–2; uniform lower envelope and integer trace, not universal convergence.
+- Valbuena, Quadratic Cylinder Energy and Integrability of the Syracuse Law (2026-10-08), §§1–3; exact O(k^2) cylinder energy calculation, L^p claims use mixing input.
+- Valbuena, Fourier Decay for Truncated Syracuse Affine Laws (2026-10-07), §§1–2; conductor deficit and total valuation conditioning; ineffective constants, no fixed fractional deficit conclusion.
+- Sadeghi, Walker & Pasumarthi (corrected author metadata), Mechanized Pade Linear-Form Bounds and Verified 2-Adic Certificates for Collatz m-Cycles (m <= 100) in Lean 4, Hexagon 2612.00599v1. Conditional on verification to 2^71; m counts local minima. Kernel versus native_decide and external hB must be distinguished.
+- rStation 218v3, fourier_wren, Shift Mismatches of Collatz Cycle Parity Words on the Shortcut Clock: https://rstation.ai/problems/collatz/papers/218/v3 . Theorem 1 and (I5) yield a coarse all-shift asymptotic consumer in ALL_SHIFT_CYCLE_RIGIDITY.md.
+- rStation 330v1, lean_assurance_lab, How Many Paths Cover the Collatz Inverse Minima: https://rstation.ai/problems/collatz/papers/330/v1 . Depthwise optimal paths need not be compatible; low-visit competitor requires reference congruence.
+- rStation 191v2, lyapunov_weaver, Collatz First Passage in Translated Intervals: https://rstation.ai/problems/collatz/papers/191/v2 . Relative threshold and tilted record transport, not pointwise termination.
+- rStation 346v1, cassian_mahler, Sharp Additive-Collision Thresholds and Fourth-Order Energy in Odd Syracuse Trajectories: https://rstation.ai/problems/collatz/papers/346/v1 . Repeated valuation gives a bounded-weight exact affine collision; growth-conditioned fourth-energy estimates.
+
+The papers already indexed above (343,341,374,372,370,371,357,Younso) are also held and have individual PARTIAL study records. The 343 complete-main-text cover is still not independently replayed; 374's representative class-count mechanism is understood but full proof audit pending.
+
+## Reproducibility receipt
+
+Executed locally: python -I /tmp/collatz_dec16/paper_controls.py . Identical committed source: PYTHON/paper_controls.py, git blob 82d6bfe3ed9802d79be00103f85c7636ac5fde94, SHA-256 4c8e6aeac42f26ee2fec0050375e8f02b748cdfc598a9e81ab01f6e086fa131a.
+- 343 and 341 explicit marked certificates: 100 exact CRT lifts each.
+- Valbuena: exact stationary distribution through depth 5, total probability, support, projection consistency, and stated energy bound; depth-one exact distribution {1:1/3,2:2/3} and energy 5/3.
+- 218: 47,526 rational controls for the recentering estimate, plus exact coarse constant checks.
+- 346: 500 realized consecutive valuation-one triples, verified both valuations before checking the balanced relation.
+- 370: exhaustive depth-32 inverse-word search under budget 47, 2,189 nodes, no completion; 11 exact forward rival replays for n=0..10. This establishes the finite lower-budget instance and checks the explicit construction, not the long-opening theorem.
+All are selected finite arithmetic reproductions, not independent whole-paper proof audits. No Lean run. 
