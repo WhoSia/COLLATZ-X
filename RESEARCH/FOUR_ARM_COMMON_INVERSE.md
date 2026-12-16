@@ -84,3 +84,13 @@ $$
 \int Lf\,d\mu=\left(\sum_w2^{-A_w}\right)\int f\,d\mu.
 $$
 The factor is the exact odd-Haar Kraft mass of the base valuation words. For first common returns of odd depth at most \(R\), it is at most \(p_R\le1-2^{-R}\). Thus no nonzero nonnegative integrable potential can satisfy \(Lf\ge f\) almost everywhere for such a family. This excludes one class of uniform linear-mass transfer arguments; it is not a claim about nonintegrable potentials, pointwise positive-integer exceptional sets, or unbounded odd depth. The unit-Haar calculation does not assert joint 2-adic/3-adic independence along actual trajectories.
+
+## Executed evidence (2026-12-16)
+
+* `PYTHON/four_arm_carry.py`: 286 base words at proper clock cap 13, one common solution; 162 unit residue classes mod 243, 2592 exact four-arm path replays, 85 distinct nodes through depth 3, 256 anchor/final replays. SHA256 af28c07f4fbb20d852d75e6b80548f08c747bab912a76b4a5d4b8bda05c51be3.
+* `PYTHON/four_arm_phase.py`: exact phase-gap inequalities for (H,delta,D)=(54,1,256),(162,1,1024),(162,1/2,2048). SHA256 32a288339ebaac2de8c1d270208770dff2c425a9bf42cf38426adbf9530ba3c5. These are finite net checks, not a full independent replay of the localization theorem.
+* `CPP/four_arm_returns.cpp`: compiled and ran with g++ -O3 -std=c++17 -Wall -Wextra -Werror; 4,194,304 odd residues mod 2^23, first-return cylinders for t=12..22: 1,1,1,1,2,3,3,4,5,6,10. Total conditional Haar mass through t=22 is 2266/4194304. SHA256 780a9d846985e1d7c6d1baddc7e7ef1d99d667815881fb46d41fbf1177dd3809.
+* `PYTHON/four_arm_return_words.py`: independent carry enumeration over 262143 proper clock subsets through h=18, matching the forward cylinder counts. SHA256 bd434ced7da8c83b88d77e2b94406c31e45bcb4c013a0a4723fc386c5b3c1fab.
+* `PYTHON/four_arm_renewal.py`: 12 first-return cells, 48 shifted cylinder checks, 144 composed returns, 100 all-one obstructions, 17 low-count and two exact upper inequalities. SHA256 170351616a0001755665638ac3a2661409e1884369d5b691224391a10e184af8.
+
+All five executed source blobs matched their repository counterparts. Numerical first-return mass through t=22 is not an estimate of the infinite-horizon limit without a tail theorem. No Lean run or independent proof audit was performed.
