@@ -53,3 +53,20 @@ Fix (R\ge1). Let (p_R) be the odd-Haar probability of a first common return with
 p_R\le1-2^{-R}.
 ]
 The preceding conditional endpoint calculation and disjointness of first-return cylinders give probability (p_R^K) of (K) consecutive eligible first returns. No restriction on total valuations or carries is imposed.
+
+## Power-saving theorem for every bounded odd-depth common-block strategy
+
+**Theorem (elementary).** Fix a positive odd target (y) and (R\ge1). The number of positive odd (q\le X) that can reach (y) through a concatenation of the above four-arm common blocks, each with at most (R) odd departures, is (O_{R,y}(X^{1-\eta_R})) for some (eta_R>0). Arbitrarily many blocks, arbitrary valuations and carries, and adaptive block choices are allowed.
+
+Proof. Work on (X\le q<2X), put (h=\lfloor(\log_2X)/2\rfloor), (K=\lfloor h/(4R)\rfloor). For sufficiently large (X), (T^i(q)\ge q/2^i>y) for (0\le i\le h). Refine the purported path into canonical first returns. Either the first (K) eligible returns finish by (h), or the base has at most (RK\le h/4) odd departures by (h), because it remains within the first (K) blocks. The first event has Haar probability at most (p_R^K). For the second, the exact parity-cylinder bijection gives one initial odd departure and (h-1) fair binary digits. With (b=2^{1/4}(3/4)<1), Markov's inequality yields
+[
+\Pr(N_h\le h/4)\le 2^{h/4}\mathbb E[2^{-N_h}]
+=\tfrac23 b^h\le b^h.
+]
+Both truncated events are determined modulo (2^{h+1}). Counting complete periods and one remainder bounds the number on the shell by
+[
+O\left(X[(1-2^{-R})^K+b^h]+2^{h+1}\right).
+]
+For example, (eta_R=\min\{1/2,-\tfrac12\log_2 b,-\tfrac1{8R}\log_2(1-2^{-R})\}>0) works. Sum dyadic shells; finitely many small (q) are absorbed in the constant. QED.
+
+This rules out density amplification via *any fixed odd-depth bound* on common blocks, rather than merely repeating carry 73 or a finite catalogue of clocks. It does not bound all starts sharing the four convergence labels, and does not cover blocks of unbounded odd depth or paths with unequal odd counts. It does not prove Collatz.
