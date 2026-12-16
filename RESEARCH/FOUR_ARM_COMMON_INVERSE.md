@@ -70,3 +70,17 @@ $
 For example, (\eta_R=\min\{1/2,-\tfrac12\log_2 b,-\tfrac1{8R}\log_2(1-2^{-R})\}>0) works. Sum dyadic shells; finitely many small (q) are absorbed in the constant. QED.
 
 This rules out density amplification via *any fixed odd-depth bound* on common blocks, rather than merely repeating carry 73 or a finite catalogue of clocks. It does not bound all starts sharing the four convergence labels, and does not cover blocks of unbounded odd depth or paths with unequal odd counts. It does not prove Collatz.
+
+## Unit-residue transfer operator obstruction
+
+For a prefix-free family of exact common-return base words \(w\), with odd depth \(r_w\), total valuation \(A_w\), and carry \(B_w\), write \(P_w(y)=(2^{A_w}y-B_w)/3^{r_w}\). Restrict both input and output to 3-adic units. The domain where \(P_w(y)\) is a unit consists of two residue classes modulo \(3^{r_w+1}\), of normalized unit-Haar mass \(3^{-r_w}\). On that domain the inverse map sends conditional Haar to unit Haar. For nonnegative integrable \(f\), define
+
+$$
+Lf(y)=\sum_w 3^{r_w}2^{-A_w}1_{\{P_w(y)\in\mathbb Z_3^\times\}}f(P_w(y)).
+$$
+
+By change of variables and Tonelli,
+$$
+\int Lf\,d\mu=\left(\sum_w2^{-A_w}\right)\int f\,d\mu.
+$$
+The factor is the exact odd-Haar Kraft mass of the base valuation words. For first common returns of odd depth at most \(R\), it is at most \(p_R\le1-2^{-R}\). Thus no nonzero nonnegative integrable potential can satisfy \(Lf\ge f\) almost everywhere for such a family. This excludes one class of uniform linear-mass transfer arguments; it is not a claim about nonintegrable potentials, pointwise positive-integer exceptional sets, or unbounded odd depth. The unit-Haar calculation does not assert joint 2-adic/3-adic independence along actual trajectories.
