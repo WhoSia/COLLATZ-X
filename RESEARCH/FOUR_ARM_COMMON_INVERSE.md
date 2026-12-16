@@ -35,3 +35,13 @@ Do not attempt density amplification by repeating only the carry 73. All valid c
 The two strict bounds follow from 2*841^4>1000^4 and 2^27*154^10>1000^10. With only units continued, the total weight over all depths is bounded by a geometric series times y^(-theta). Consequently the number of distinct starts <=X obtainable from a fixed unit root through this repeated common lift is O_y(X^(1/20)), including terminal nonunit leaves. This is an upper bound even if the same node is counted multiple times in the tree. The 1/100 lower and 1/20 upper are not claimed sharp.
 
 This closes the proposed density-one strategy using this single carry, at arbitrary depth and unbounded clocks. It does not bound all possible four-arm trajectories or the entire label-vector set.
+
+## Canonical first-return decomposition
+
+Let (T) denote the shortcut map, (M={1,5,7,35}), and (N_t(x)) the number of odd departures through the first (t) shortcut steps. A common return of an odd positive (q) at (t>0) means (T^t(q)) is odd, (N_t(mq)=N_t(q)), and (T^t(mq)=mT^t(q)) for every (m\in M). Every common-return block can be cut at its first earlier return, since its suffix is again a common return with matching increments of the counts. Repeating gives canonical first-return blocks. If the original blocks each contain at most (R) odd departures, the refined blocks also do.
+
+On odd Haar inputs, a first-return cylinder at time (t) is determined modulo (2^{t+1}): all parity words through step (t), including endpoint parity, are fixed there, and when odd counts agree the proportional endpoint difference is constant there. On such a cylinder,
+[
+ T^t(q_0+2^{t+1}j)=T^t(q_0)+2\cdot3^r j,\qquad r=N_t(q_0).
+]
+Thus the conditional endpoint is exactly odd Haar, because (3^r) is a 2-adic unit; every other arm restarts as its corresponding multiple. This is an exact cylinder calculation, not an independence assumption on arbitrary Collatz orbits.
