@@ -45,3 +45,11 @@ On odd Haar inputs, a first-return cylinder at time (t) is determined modulo (2^
  T^t(q_0+2^{t+1}j)=T^t(q_0)+2\cdot3^r j,\qquad r=N_t(q_0).
 ]
 Thus the conditional endpoint is exactly odd Haar, because (3^r) is a 2-adic unit; every other arm restarts as its corresponding multiple. This is an exact cylinder calculation, not an independence assumption on arbitrary Collatz orbits.
+
+## Obstruction to bounded odd-depth renewal
+
+Fix (R\ge1). Let (p_R) be the odd-Haar probability of a first common return with at most (R) odd departures. On the cylinder (q\equiv-1\pmod {2^{R+1}}), the base has its first (R) accelerated valuations equal to one, and is odd at each shortcut time (0,\ldots,R). The (7q) arm is (1\pmod4), so its first shortcut endpoint is even. At time one it cannot equal seven times the odd base endpoint; at times (2\le t\le R) its odd count is strictly smaller than the base count (t). Beyond time (R) the base has already made at least (R+1) odd departures. Hence this cylinder has no eligible return, and
+[
+p_R\le1-2^{-R}.
+]
+The preceding conditional endpoint calculation and disjointness of first-return cylinders give probability (p_R^K) of (K) consecutive eligible first returns. No restriction on total valuations or carries is imposed.
