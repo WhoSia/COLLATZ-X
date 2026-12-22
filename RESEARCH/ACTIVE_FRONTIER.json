@@ -369,7 +369,7 @@
     {
       "id": "ROT_LOCALIZATION",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "85e3b42e0cec667c72e8c696517df3137a0954c7",
+      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
       "status": "PROVED (unrefereed derivation)",
       "scope": "If D|B(w), every shift h has D <= |strip(B(rot_(m+h)w)-B(rot_m w))| <= sigma_h 3^d 2^sigma_h (sigma_h = n minus the longest agreement run). Generalizes E77; variant of the classical periodic-factor bound; necessary condition only.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -378,10 +378,10 @@
     {
       "id": "NEAR_CHRISTOFFEL_K2",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "85e3b42e0cec667c72e8c696517df3137a0954c7",
+      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
       "status": "CONDITIONAL",
-      "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n; n>=276 via cited Ellison 1971 Thm 3, n<276 via E49. k=3 not proved (crude count fails at 6/7>0.8557).",
-      "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
+      "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n: n>=276 via cited Ellison 1971 Thm 3; n<=275 by exhaustive exact Rust check (43513862 words, only the trivial n=2 hits), no E49 premise. k=3 by this route not proved.",
+      "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only. 2026-12-23: RUST/near_christoffel_exhaustive.rs (SHA-256 02bf83a6...) local rustc 1.97.0, hits=3 (trivial n=2 only); per-n counts and residue XOR folds match the Python enumeration for n<=30; pinned 1.85.1 CI replay added.",
       "depends": [
         "ROT_LOCALIZATION"
       ]
@@ -389,13 +389,34 @@
     {
       "id": "AGREEMENT_RUN_BOUND",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "85e3b42e0cec667c72e8c696517df3137a0954c7",
+      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
       "status": "CONDITIONAL",
       "scope": "Given E49: every shift has longest agreement run g_h <= log2 M + 1.585 d + 4, so s(h) >= n/(g_h+1); with log2 m=O(log n) and d=O(log n) this would give s(h) >= n/O(log n). No cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
       "depends": [
         "ROT_LOCALIZATION"
       ]
+    },
+    {
+      "id": "NEAR_CHRISTOFFEL_GROWING",
+      "path": "RESEARCH/ROTATION_LOCALIZATION.md",
+      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
+      "status": "CONDITIONAL",
+      "scope": "Under Rhin's effective bound (premise R, cited via Simons-de Weger Lemma 12): every shift of a nontrivial positive cycle word has agreement run g_h <= 14.3 log2 n + 1.585 d + 10.28, and a Christoffel conjugate with k disjoint transpositions is excluded once (2k+1)(14.3 log2 n + 17.04) < n (k up to about n/(29 log2 n)). Restricted class; no unrestricted cycle excluded.",
+      "review": "Claude derivation 2026-12-23; PYTHON/rhin_localization_threshold.py 8027 checks, 0 failures (premise consistency n<=4000, arc step and direct exclusions at n=601,1009,2003, negative control); self-review only.",
+      "depends": [
+        "ROT_LOCALIZATION"
+      ]
+    },
+    {
+      "id": "ROT_LOCALIZATION_LEAN",
+      "path": "LEAN/RotationLocalization.lean",
+      "blob": "e55c8a791c255b55acb752265c6fa1a0c79fc777",
+      "status": "PROVED (Lean-checked)",
+      "scope": "Lean statements rot1_identity, den_rotN, dvd_numer_rotN, dvd_strip, lemmaA_core, den_coprime_two for arbitrary Bool words: integrality propagates to all rotations, and a nonzero stripped rotation difference is at least |den|. The size bound and cycle exclusions are not formalized.",
+      "review": "Local kernel run 2026-12-23, see EVIDENCE/lean_rotation_localization_2026-12-23.txt; hosted CI run pending.",
+      "kernel_receipt": "local: lake env lean RotationLocalization.lean, exit 0; Lean 4.19.0 6caaee842e94; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b (imported modules built from source); source SHA-256 ec9fda5fec85c70b99bdf8c7657a98c4584710e94fe6c8de74aec04e97790b41; axioms propext, Classical.choice, Quot.sound; no sorryAx",
+      "depends": []
     }
   ],
   "external_review_queue": [
