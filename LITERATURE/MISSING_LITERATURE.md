@@ -26,22 +26,25 @@ Rules (checked by `PYTHON/research_gate.py`):
 - drive_ledger: pending
 - note: publisher metadata checked 2026-12-03; Wiley PDF inaccessible; supersedes the 2026-12-03 staging file RESEARCH/RIDOUT_MISSING_APPEND.txt
 
+[M003] Rhin (1987) — Approximants de Padé et mesures effectives d'irrationalité
+- venue: Séminaire de Théorie des Nombres, Paris 1985–86, Progress in Mathematics 71, Birkhäuser, Boston, 1987, 155–164
+- link: https://doi.org/10.1007/978-1-4757-4267-1_11
+- tag: #COLLATZ-X / effective lower bound for n ln 2 - u ln 3 (premise R of Corollary B')
+- consumer: RESEARCH/ROTATION_LOCALIZATION.md
+- drive_ledger: pending
+- note: citation and DOI verified from the reference lists of the held Simons & de Weger (2005) and Sadeghi, Walker & Pasumarthi (2026); the Proposition on p.160 is used only as quoted by Simons & de Weger, Lemma 12
+
 ## Needs identification
 
-[P001] Rhin (1987) — effective lower bound for linear forms in log 2 and log 3
-- consumer: RESEARCH/ROTATION_LOCALIZATION.md (Corollary C premise log2 m = O(log n)); rStation 300v4 uses a "Rhin-conditional" step
-- candidate: unverified, from memory: G. Rhin, "Approximants de Padé et mesures effectives d'irrationalité", Séminaire de Théorie des Nombres, Paris 1985–86, Progress in Mathematics 71, Birkhäuser, 1987
-- lead: the held Sadeghi, Walker & Pasumarthi (2026, Hexagon 2612.00599v1) mechanizes Padé linear-form bounds and may state the needed constant
-
-[P002] Behajaina & Paran (2023) — title unknown
+[P001] Behajaina & Paran (2023) — title unknown
 - consumer: RESEARCH/FIXED_SCALE_DYADIC_DECISION.md
 - note: distinct from Alon, Behajaina & Paran (2024), arXiv 2401.03210, which is held
 
-[P003] Knight (2026) — revision of "Collatz high cycles do not exist"
+[P002] Knight (2026) — revision of "Collatz high cycles do not exist"
 - consumer: RESEARCH/ATTACK_CARDS.md (card C), THEORY/CYCLES.md
 - note: only HAL hal-04261183v1 (2023) is held; confirm whether a 2026 version exists before listing it as missing
 
-[P004] rStation posts cited only by number
+[P003] rStation posts cited only by number
 - consumer: RESEARCH/ATTACK_CARDS.md and linked notes
 - numbers: 21v2, 21v3, 113v1, 137, 138, 148v1, 160, 163, 173, 178, 182, 196v1, 217, 235, 237, 248v1, 252, 253, 259, 270, 273
 - note: none found by Drive title search on 2026-12-23; title, author and version must be read from rStation before listing under Missing

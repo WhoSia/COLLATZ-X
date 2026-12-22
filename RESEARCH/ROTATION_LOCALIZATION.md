@@ -99,3 +99,68 @@ Only the last involves d, and it involves d through M itself. Once 1.585d >= 0.1
 Fernández and Ibáñez, *Christoffel words as extremal structures in Collatz dynamics*, arXiv 2607.24844v1 (July 2026), bound only the minimum element (Theorem 8.2, Corollary 8.3). They give no max/min or discrepancy bound for cycles; this is the repository's previously cited "Fernández–Ibáñez (2026), Theorem 7.3 and Section 8". Only its abstract and theorem list were read, through a fetched summary (PARTIAL). A held copy is still missing.
 
 Verdict: d=o(n) has no lever in hand. Stop this test. It reopens only with a mechanism that ties integrality to the large-scale shape of the log-walk, rather than to single-word size. Both universal goals remain OPEN.
+
+## Corollary B without E49: exhaustive Rust check for n<=275 (Claude, 2026-12-23)
+
+Step 7 of Corollary B used E49 (Barina's minimum > 2^71) to exclude all n<276. That premise is now replaced by an exhaustive exact computation, so Corollary B depends only on Ellison (1971).
+
+Reduction. A positive integer cycle has n<=2u, because 2^n = 3^u prod(1+1/(3x)) <= 4^u when every odd element x>=1. Integrality D | B(w) is the same for all rotations of a word. So it suffices, for each n<=275 and each u with ceil(n/2)<=u, 3^u<2^n, gcd(u,n)=1, to test B mod D for:
+- the Christoffel word c itself;
+- every word obtained from c by one transposition of unequal adjacent letters at a cyclic position;
+- every word obtained from c by two such transpositions at cyclic distance >=2.
+
+`RUST/near_christoffel_exhaustive.rs` (SHA-256 02bf83a6d69b1e62c277bb6950faa818a73f974b9520d247f520f5f08d689c4c; std only; 320-bit modular arithmetic with add, subtract, compare and double-and-add only) does this. Non-wrapping transpositions use the exact increments ±3^(u-1-kappa_i) 2^i; wrap-around ones are recomputed by Horner.
+
+Result. `rustc --edition=2021 -O RUST/near_christoffel_exhaustive.rs -o nce && ./nce 275 30` (local rustc 1.97.0, about 6 s):
+- It tests 43,513,862 words, 42,551,454 of them through the incremental path, and prints `hits=3`.
+- All three hits are the trivial cycle at n=2 (the word 01, and 10 reached twice by a transposition).
+
+Independence check. For every n<=30 the per-n word counts and the XOR of the low 64 bits of B mod D agree exactly with the separate Python enumeration in PYTHON/rotation_localization.py.
+
+Status: NEAR_CHRISTOFFEL_K2 is now CONDITIONAL only on Ellison (1971) for n>=276, plus this exhaustive computation for n<=275. The pinned rustc 1.85.1 CI replay was added to verify-lemmas.yml; see the frontier entry for the actual run receipt.
+
+## Corollary B': a growing number of defects, conditional on Rhin (Claude, 2026-12-23)
+
+Premise R (cited; original not held): Rhin (1987), Proposition p.160, as applied by Simons & de Weger (2005, Lemma 12, read in the held copy):
+
+    Lambda = n ln 2 - u ln 3 > exp(-13.3 (0.46057 + ln H)).
+
+Simons & de Weger take H = K + L = n and then pass to K with their Lemma 8. Here H = n is used directly, which is the weaker form.
+
+The held Sadeghi, Walker & Pasumarthi (Hexagon 2612.00599v1, §4) formalizes in Lean a related terminal bound, but only for K >= 2.4e27. They also report, unformalized, an improved exponent 4.235. Neither is used below.
+
+**Lower bound for D.** D = 3^u(e^Lambda - 1) >= 3^u Lambda, and 3^u = 2^n e^(-Lambda).
+- If Lambda <= 1, then D >= 2^n Lambda / e.
+- Otherwise D >= 2^n(1-1/e).
+
+So under R,
+
+    log2 D >= n - 13.3 log2 n - 10.28.
+
+**Agreement-run bound.** Lemma A gives D <= sigma_h 3^d 2^(sigma_h) with sigma_h = n - g_h. Hence, for every shift h of a nontrivial positive integer cycle word,
+
+    g_h <= 14.3 log2 n + 1.585 d + 10.28.
+
+No E49 premise is used here.
+
+**Corollary B'.** Let w be a Christoffel conjugate (gcd(u,n)=1) with k disjoint adjacent transpositions, so d<3. If
+
+    (2k+1)(14.3 log2 n + 17.04) < n,
+
+then w is not the parity word of a nontrivial positive integer cycle. The proof is that of Corollary B: the shift h ≡ u^(-1) (mod n) confines all mismatches to at most 2k+1 adjacent pairs, so g_h >= n/(2k+1) - 2.
+
+The allowed k grows like n/(29 log2 n):
+
+| n | 10^3 | 10^6 | 10^9 | 10^11 |
+|---|---|---|---|---|
+| largest k | 2 | 1654 | 1124676 | 92664786 |
+
+Any actual cycle has n far beyond 10^10 under the cited verification limits, so this covers near-Christoffel words with up to roughly n/(30 log2 n) defects. E77 is the case k=0.
+
+Status: CONDITIONAL on premise R. The general agreement-run bound is a necessary condition, not an exclusion of unrestricted cycles. Random-like words have g_h = O(log n) at every shift and are untouched, so both universal goals remain OPEN.
+
+**Controls.** `python3 -I PYTHON/rhin_localization_threshold.py` (SHA-256 20524c99e85538e71bfb7217c33d873fd3d56e9eb372e1744a656cb064fa97c9, stdlib, about 1 min) prints TOTAL 8027 FAIL 0. It checks:
+- R1: the derived bound on log2 D against exact D at the largest admissible u for all n<=4000. The minimum slack is 30.4 bits, so the premise is not contradicted in that range.
+- R2 and R3: the arc step and a direct single-shift exclusion on random words at n=601, 1009 and 2003, with k = k_max = 1, 2 and 5.
+- R4: the threshold table.
+- A negative control (k=200 at n=1009), where the arc step forces nothing.
