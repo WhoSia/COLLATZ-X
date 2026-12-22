@@ -20,3 +20,7 @@ sorryAx occurrences: 0. The only diagnostic is a style linter warning.
 Negative control: replacing line 88 with "cases b <;> (simp; ring)" made the file fail ("no goals to be solved") and the printed axioms then included sorryAx, so the check detects a broken proof.
 Scope: rot1_identity, den_rotN, dvd_numer_rotN, dvd_strip, lemmaA_core, den_coprime_two for arbitrary Bool lists. Not formalized: the size bound |y| <= sigma 3^d 2^sigma, the Christoffel adjacency, the Ellison and Rhin premises, or any cycle exclusion.
 Hosted CI: verify-lemmas.yml now also checks this file; record the run id and result separately once retrieved.
+
+Hosted CI receipt: GitHub Actions run 51109954849 (https://github.com/WhoSia/COLLATZ-X/actions/runs/51109954849), tested commit e39994f2d3e4512ef9ad702f62869ec5a0a68a7c, conclusion success.
+- Lean job 157827371802 (success): Lean 4.19.0 6caaee842e94, pinned Mathlib with cache; RotationLocalization.lean SHA-256 ec9fda5fec85c70b99bdf8c7657a98c4584710e94fe6c8de74aec04e97790b41 (same bytes as the local run); printed axioms identical to the local run; sorryAx guard passed.
+- Rust job 157827372621 (success): rustc 1.85.1 (4eb161250 2025-03-15); near_christoffel_exhaustive.rs SHA-256 02bf83a6d69b1e62c277bb6950faa818a73f974b9520d247f520f5f08d689c4c; asserted line "n<=275 words=43513862 incremental_pairs=42551454 hits=3" and exactly three trivial n=2 hits.

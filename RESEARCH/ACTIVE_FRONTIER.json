@@ -381,7 +381,7 @@
       "blob": "40d616c0db3092602831036d30c9d17acfac35c6",
       "status": "CONDITIONAL",
       "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n: n>=276 via cited Ellison 1971 Thm 3; n<=275 by exhaustive exact Rust check (43513862 words, only the trivial n=2 hits), no E49 premise. k=3 by this route not proved.",
-      "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only. 2026-12-23: RUST/near_christoffel_exhaustive.rs (SHA-256 02bf83a6...) local rustc 1.97.0, hits=3 (trivial n=2 only); per-n counts and residue XOR folds match the Python enumeration for n<=30; pinned 1.85.1 CI replay added.",
+      "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only. 2026-12-23: RUST/near_christoffel_exhaustive.rs (SHA-256 02bf83a6...) local rustc 1.97.0, hits=3 (trivial n=2 only); per-n counts and residue XOR folds match the Python enumeration for n<=30; pinned 1.85.1 CI replay added. Pinned rustc 1.85.1 replay passed in Actions run 51109954849, Rust job 157827372621.",
       "depends": [
         "ROT_LOCALIZATION"
       ]
@@ -414,8 +414,8 @@
       "blob": "e55c8a791c255b55acb752265c6fa1a0c79fc777",
       "status": "PROVED (Lean-checked)",
       "scope": "Lean statements rot1_identity, den_rotN, dvd_numer_rotN, dvd_strip, lemmaA_core, den_coprime_two for arbitrary Bool words: integrality propagates to all rotations, and a nonzero stripped rotation difference is at least |den|. The size bound and cycle exclusions are not formalized.",
-      "review": "Local kernel run 2026-12-23, see EVIDENCE/lean_rotation_localization_2026-12-23.txt; hosted CI run pending.",
-      "kernel_receipt": "local: lake env lean RotationLocalization.lean, exit 0; Lean 4.19.0 6caaee842e94; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b (imported modules built from source); source SHA-256 ec9fda5fec85c70b99bdf8c7657a98c4584710e94fe6c8de74aec04e97790b41; axioms propext, Classical.choice, Quot.sound; no sorryAx",
+      "review": "Local kernel run and hosted CI run 51109954849 (Lean job 157827371802) both passed; see EVIDENCE/lean_rotation_localization_2026-12-23.txt.",
+      "kernel_receipt": "local: lake env lean RotationLocalization.lean, exit 0; Lean 4.19.0 6caaee842e94; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b (imported modules built from source); source SHA-256 ec9fda5fec85c70b99bdf8c7657a98c4584710e94fe6c8de74aec04e97790b41; axioms propext, Classical.choice, Quot.sound; no sorryAx; hosted: Actions run 51109954849, Lean job 157827371802 success, same source SHA-256 and axioms",
       "depends": []
     }
   ],
