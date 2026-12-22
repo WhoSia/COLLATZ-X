@@ -32,7 +32,7 @@ jobs:
           lake update
           lake exe cache get
           git -C .lake/packages/mathlib rev-parse HEAD
-          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean InverseWords.lean RecordFrontier.lean OptimalPrefix.lean CompetitorEnvelope.lean Return27.lean MixedLadder.lean lean-toolchain lake-manifest.json
+          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean InverseWords.lean RecordFrontier.lean OptimalPrefix.lean CompetitorEnvelope.lean Return27.lean MixedLadder.lean RotationLocalization.lean lean-toolchain lake-manifest.json
           lake env lean E45.lean 2>&1 | tee /tmp/e45-lean.log
           lake env lean BlockLattice.lean 2>&1 | tee /tmp/block-lattice-lean.log
           lake build BlockLattice
@@ -45,7 +45,8 @@ jobs:
           lake env lean CompetitorEnvelope.lean 2>&1 | tee /tmp/competitor-envelope-lean.log
           lake env lean Return27.lean 2>&1 | tee /tmp/return27-lean.log
           lake env lean MixedLadder.lean 2>&1 | tee /tmp/mixed-ladder-lean.log
-          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log /tmp/inverse-words-lean.log /tmp/record-frontier-lean.log /tmp/optimal-prefix-lean.log /tmp/competitor-envelope-lean.log /tmp/return27-lean.log /tmp/mixed-ladder-lean.log; then exit 1; fi
+          lake env lean RotationLocalization.lean 2>&1 | tee /tmp/rotation-localization-lean.log
+          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log /tmp/inverse-words-lean.log /tmp/record-frontier-lean.log /tmp/optimal-prefix-lean.log /tmp/competitor-envelope-lean.log /tmp/return27-lean.log /tmp/mixed-ladder-lean.log /tmp/rotation-localization-lean.log; then exit 1; fi
   rust:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -62,3 +63,8 @@ jobs:
           sha256sum e45_independent.rs
           rustc --edition=2021 -O e45_independent.rs -o /tmp/e45
           /tmp/e45
+          sha256sum near_christoffel_exhaustive.rs
+          rustc --edition=2021 -O near_christoffel_exhaustive.rs -o /tmp/nce
+          /tmp/nce 275 30 | tee /tmp/nce.log
+          grep -q '^n<=275 words=43513862 incremental_pairs=42551454 hits=3$' /tmp/nce.log
+          test "$(grep -c '^HIT n=2 u=1' /tmp/nce.log)" = 3
