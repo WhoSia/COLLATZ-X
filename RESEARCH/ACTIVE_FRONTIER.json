@@ -280,7 +280,7 @@
     {
       "id": "VALBUENA_OCC_INPUT",
       "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
-      "blob": "a93d508911bd9824a02f464f7dfabdab1889792d",
+      "blob": "32767ccca2473dfba6e15ef021ccfa62e5f91959",
       "status": "OPEN",
       "scope": "External weighted first-visit occupation baseline and post-floor accounting in Theorems 29–30, dependent on upstream density/first-passage inputs.",
       "review": "Held primary sections 13–15 read; upstream results and proof dependencies not independently audited.",
@@ -291,7 +291,7 @@
     {
       "id": "OCCUPATION_RECORD",
       "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
-      "blob": "a93d508911bd9824a02f464f7dfabdab1889792d",
+      "blob": "32767ccca2473dfba6e15ef021ccfa62e5f91959",
       "status": "CONDITIONAL",
       "scope": "Finite log-scale occupation upper coefficient would force exponential record growth of divergent components; no such upper bound obtained.",
       "review": "Derived using arbitrary finite future subsets in external occupation accounting; independent mathematical review pending.",
@@ -302,7 +302,7 @@
     {
       "id": "FIRST_FLOOR_ACCOUNTING",
       "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
-      "blob": "a93d508911bd9824a02f464f7dfabdab1889792d",
+      "blob": "32767ccca2473dfba6e15ef021ccfa62e5f91959",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Exact finite target first-visit split, affine-clock weight, overlap correction only for periodic landing, bounded periodic correction at fixed floor; no universal convergence conclusion.",
       "review": "2048 actual odd starts, 56298 edges, 49152 exact floor/cutoff identities vs independent shortcut traversal; two negative controls; no kernel or independent mathematical review."
@@ -310,7 +310,7 @@
     {
       "id": "PRE_FLOOR_CLOCK",
       "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
-      "blob": "a93d508911bd9824a02f464f7dfabdab1889792d",
+      "blob": "32767ccca2473dfba6e15ef021ccfa62e5f91959",
       "status": "CONDITIONAL",
       "scope": "Iterated probability concentration of pre-floor occupation under Valbuena ladder inputs; rare-event mean and post-floor contribution not bounded.",
       "review": "Main text pp.29–32 re-read; external source builds not audited.",
@@ -322,10 +322,30 @@
     {
       "id": "CLOCK_UI_BARRIER",
       "path": "RESEARCH/VALBUENA_OCCUPATION_ROUTE.md",
-      "blob": "a93d508911bd9824a02f464f7dfabdab1889792d",
+      "blob": "32767ccca2473dfba6e15ef021ccfa62e5f91959",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Abstract odd-integer path mixture with a.s. clock, uniform packing and reciprocal tail but unbounded normalized expected occupation along cutoffs; not actual Collatz inverse edges.",
       "review": "Explicit distribution and analytic counterexample; no inference about actual Markov law."
+    },
+    {
+      "id": "OCC_POST_UPPER",
+      "path": "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
+      "blob": "0672e281888ce3e97f1a616fd00c77b4aaddb2ac",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Post_M(R)<=H_X(1) max_{y<=M} J_y(R); valuation-word data alone cannot give J_u(R)=O(log R) (2-adic superlinear-occupation words).",
+      "review": "Claude derivation 2026-12-22; PYTHON/occupation_per_orbit.py 116722 exact checks, 0 failures; self-review only."
+    },
+    {
+      "id": "OCC_PER_ORBIT_EQUIV",
+      "path": "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
+      "blob": "0672e281888ce3e97f1a616fd00c77b4aaddb2ac",
+      "status": "CONDITIONAL",
+      "scope": "Post-floor O(log R) for every floor is equivalent to every odd orbit having O(log R) states below R; an equivalence, stops the decomposition branch.",
+      "review": "Claude derivation 2026-12-22 reusing the Theorem 30 mechanism; independent review pending.",
+      "depends": [
+        "OCC_POST_UPPER",
+        "VALBUENA_OCC_INPUT"
+      ]
     }
   ],
   "external_review_queue": [
