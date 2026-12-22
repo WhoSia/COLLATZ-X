@@ -261,18 +261,18 @@
     {
       "id": "SHIFT_218_INPUT",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "209a09782e499c18f16443db76fe6718cc36245c",
+      "blob": "e9f89e0887542f2f240103a23035ca2f9c554f64",
       "status": "OPEN",
       "scope": "External reported denominator theorem 218v3 Theorem 1 and I5, full audit incomplete.",
-      "review": "Held main text theorem and imported hypotheses read; supplement and imported lemmas not independently checked."
+      "review": "Held main text theorem and imported hypotheses read; supplement and imported lemmas not independently checked. (I1)-(I5), Lemmas 3.1-3.3, Prop 4.1 and Theorem 1 independently re-derived and checked on all primitive necklaces n<=14 and all shifts (Claude 2026-12-21); T88 supplement, t88.json and rStation 216, 206, Armstrong, Hercher, Simons-de Weger remain unread."
     },
     {
       "id": "ALL_SHIFT_CYCLE",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "209a09782e499c18f16443db76fe6718cc36245c",
+      "blob": "e9f89e0887542f2f240103a23035ca2f9c554f64",
       "status": "CONDITIONAL",
-      "scope": "All shifts satisfy s(h)>=min(order(h), log_alpha n-3 log_alpha log2 n-14 log_alpha 2); repeated templates inherit half-distance. Necessary only.",
-      "review": "Elementary derivation with 47526 exact rational recentering controls. No independent proof audit.",
+      "scope": "All shifts satisfy s(h)>=min(order(h), log_alpha n-3 log_alpha log2 n-14 log_alpha 2); repeated templates inherit half-distance. Necessary only. Weaker than the source's Corollary 3(b)-(c) for every n<2^169; contributes only a closed form unbounded in s.",
+      "review": "Claude audit 2026-12-21: derivation checked by hand, no error. Repository controls test one step; PYTHON/all_shift_check.py replays the source inequalities exhaustively for n<=14 (1407299 checks, 0 failures).",
       "depends": [
         "SHIFT_218_INPUT"
       ]

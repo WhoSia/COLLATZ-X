@@ -9,7 +9,9 @@ Let a hypothetical positive integer cycle have least shortcut period n and primi
     s(h) >= min(M(h), L(n)),
     L(n)=log_alpha(n)-3 log_alpha(log_2(n))-14 log_alpha(2).
 
-This bound is deliberately coarse. It extends the asymptotic growth inference in the paper's unit-shift remark to arbitrary shifts, with the necessary order cutoff. For small n the bound may be vacuous.
+This bound is deliberately coarse. Its only contribution is a closed form with no upper limit on s for nonunit shifts, which the source says it did not write. It does not strengthen the source's results in any range below n=2^169.
+
+Comparison with the source (Claude audit 2026-12-21, added 2026-12-22). The source's own Corollary 3(c) already gives s(h)>=min(24,M(h)) for every nontrivial positive integer cycle, and min(110,M(h)) when n>2^100, using (I5) and (I6); Corollary 3(b) gives interval-certified thresholds for every shift and even s<=200 (n up to about 1.7e49). At those two floors L(n) gives only s>=12 and s>=100. L(n)>0 only for n>2^28.5, and L(n)>200 only from log_2 n near 169.1. A floating-point reimplementation of the Corollary 3(b) envelope suggests L(n) stays below it by an even 8 for large n; this is an estimate without the T88 supplement, not a certified value. At unit shifts Proposition 7.1 with rStation 206 (m>=167) gives s(+-1)=2m>=334, which L(n) reaches only for log_2 n>290. The stop rule below is therefore close to firing.
 
 ## Derivation
 
@@ -39,6 +41,6 @@ No assumption that v has the same number of ones is needed. This restricts high-
 
 ## Verification and next proof task
 
-PYTHON/paper_controls.py replays 47526 exact rational recentering checks and constant inequalities. They check arithmetic, not the external theorem or universal cycle exclusion. Full proof: the displayed inequalities for arbitrary n,g,s and the Hamming triangle inequality.
+PYTHON/paper_controls.py replays 47526 exact rational recentering checks and constant inequalities. They check arithmetic, not the external theorem or universal cycle exclusion. Those controls test only the step ell-alpha e(g)>n/(4s) and four constants. PYTHON/all_shift_check.py (SHA-256 7358f8eef81ac29237de4bbeada71ffce9a96dc3450b44c0c45bd619743a2514, stdlib, about 3 s) independently re-derives (I1)-(I5), Lemmas 3.1-3.3, (3), (4) and Theorem 1 (1) from the source statements and checks them on all 2046 primitive necklaces with n<=14 and 2^n>3^u, at every shift. It prints TOTAL 1407299 FAIL 0; minimum slack of (1) is 215.9 bits and of Lemma 3.3 is 1.5. Small n carries large slack, so this does not test the content at large n. Full proof: the displayed inequalities for arbitrary n,g,s and the Hamming triangle inequality.
 
 Seek an independently established structural upper bound on mismatch for at least one shift of sufficiently large order, or use carry divisibility to force such approximate symmetry. Generic binary words need not have small mismatch; neither a generic coding argument nor a finite search closes this obligation. Stop this route if only the constants of L(n) improve. Both global goals remain OPEN.
