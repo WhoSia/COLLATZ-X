@@ -261,7 +261,7 @@
     {
       "id": "SHIFT_218_INPUT",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "92e413fbbe2127465fa38ee4725c9b81b8a610a0",
+      "blob": "3d08c5e1d1e58179f7833c8cd0daf70ffc8ae969",
       "status": "OPEN",
       "scope": "External reported denominator theorem 218v3 Theorem 1 and I5, full audit incomplete.",
       "review": "Held main text theorem and imported hypotheses read; supplement and imported lemmas not independently checked. (I1)-(I5), Lemmas 3.1-3.3, Prop 4.1 and Theorem 1 independently re-derived and checked on all primitive necklaces n<=14 and all shifts (Claude 2026-12-21); T88 supplement, t88.json and rStation 216, 206, Armstrong, Hercher, Simons-de Weger remain unread."
@@ -269,7 +269,7 @@
     {
       "id": "ALL_SHIFT_CYCLE",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "92e413fbbe2127465fa38ee4725c9b81b8a610a0",
+      "blob": "3d08c5e1d1e58179f7833c8cd0daf70ffc8ae969",
       "status": "CONDITIONAL",
       "scope": "All shifts satisfy s(h)>=min(order(h), log_alpha n-3 log_alpha log2 n-14 log_alpha 2); repeated templates inherit half-distance. Necessary only. Weaker than the source's Corollary 3(b)-(c) for every n<2^169; contributes only a closed form unbounded in s. Route stopped 2026-12-23: unit shift reduces to an upper bound m=O(log n) on local minima, coprime shifts have no balance bound.",
       "review": "Claude audit 2026-12-21: derivation checked by hand, no error. Repository controls test one step; PYTHON/all_shift_check.py replays the source inequalities exhaustively for n<=14 (1407299 checks, 0 failures).",
@@ -350,15 +350,26 @@
     {
       "id": "COPRIME_BALANCE_BARRIER",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "92e413fbbe2127465fa38ee4725c9b81b8a610a0",
+      "blob": "3d08c5e1d1e58179f7833c8cd0daf70ffc8ae969",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Words of slope p/q (convergents below log_3 2 allowed) with cyclic discrepancy <2 and s(h)>=2n/q-4 at every coprime shift; balance alone gives no coprime-shift upper bound. Not about actual cycles.",
       "review": "Claude derivation 2026-12-22; PYTHON/coprime_shift_discrepancy.py 1525 exact checks, 0 failures, with Christoffel and slope negative controls; self-review only."
+    },
+    {
+      "id": "LOWDISC_ALLSHIFT_BARRIER",
+      "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
+      "blob": "3d08c5e1d1e58179f7833c8cd0daf70ffc8ae969",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "For every n with gcd(p,n)=1, p=max{p:3^p<2^n}: primitive words of slope p/n, discrepancy <2, with s(h)>=4k-8 (k about (0.36n)^(1/3)) at every shift; slope, discrepancy <2 and 218v3 Theorem 1 cannot exclude cycles; template route vacuous at prime n. Corrects the non-coprime-shift inference of COPRIME_BALANCE_BARRIER. Not about actual cycles.",
+      "review": "Claude derivation 2026-12-23; PYTHON/low_discrepancy_all_shift.py 17425 exact checks, 0 failures, three negative controls; self-review only.",
+      "depends": [
+        "COPRIME_BALANCE_BARRIER"
+      ]
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review.",
+  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): with ALL_SHIFT stopped (LOWDISC_ALLSHIFT_BARRIER), the next cycle test is E77-style rotation-numerator differences for Christoffel words with k disjoint 10->01 defects: decide whether D | B(w) forces D | 2^d-1 type constraints excluding them for bounded k; first test against exact rational controls (E78 (1,1,3,2)).",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
