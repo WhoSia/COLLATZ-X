@@ -71,3 +71,31 @@ The remaining obligation is therefore quantitative control of log2(M/m), i.e. of
 - E4: diagnostics on 906 of 906 one-defect words with n<=60, 40 of 40 random three-defect words at n=301, and the n=1009 barrier word.
 - E5: positive controls. Every stripped rotation difference of 794 (cycle, shift) pairs of actual integer cycles of 3x+q (q in 1,5,7,...,31, including negative 3x+1 cycles) is divisible by D/gcd(D,q).
 - E78: the rational control above.
+
+## Discrepancy test: stopped (Claude, 2026-12-23)
+
+The test set above was to prove or refute d=o(n) for positive integer cycle words.
+
+Model control (COMPUTATIONAL, finite). `python3 -I PYTHON/qcycle_discrepancy.py` (SHA-256 6efecaa81cfa0564739a262ad56905f349cbec1a818a674d7f3867394796b7a4, stdlib, about 12 s) prints TOTAL 100 FAIL 0. Setup:
+- It finds every primitive positive cycle of 3x+q with q<=400 that meets [1,100000] and has minimum at least 5q. That is the regime where the rational 3x+1 cycle m/q has large elements, as an actual cycle would.
+- It drops scaled copies.
+- It checks q B(w)=(2^n-3^u)m and the walk bound of Corollary C exactly.
+
+Results:
+- There are 50 such cycles, with n<=118 and u/n between 0.62 and 0.63.
+- d/sqrt(n) lies between 0.42 and 0.77, and the largest d/n for n>=40 is 0.106.
+- A wider exploratory search (not in the script) gave n=149 with d/sqrt(n)=0.51.
+
+This is consistent with random-walk-bridge scaling. Because n is small and the model is 3x+q, it is no evidence about 3x+1 cycles.
+
+Obstruction. Every constraint this repository has on cycle words is a per-word size or divisibility condition:
+- the 218v3 mismatch lower bound;
+- the exclusions E77, E78 and Corollary B;
+- the Ellison and Barina bounds on D and m;
+- Lemma A's agreement-run bound g_h <= log2 M + 1.585 d + 4.
+
+Only the last involves d, and it involves d through M itself. Once 1.585d >= 0.144n it is no stronger than the Ellison-only bound. So none of them can bound d.
+
+Fernández and Ibáñez, *Christoffel words as extremal structures in Collatz dynamics*, arXiv 2607.24844v1 (July 2026), bound only the minimum element (Theorem 8.2, Corollary 8.3). They give no max/min or discrepancy bound for cycles; this is the repository's previously cited "Fernández–Ibáñez (2026), Theorem 7.3 and Section 8". Only its abstract and theorem list were read, through a fetched summary (PARTIAL). A held copy is still missing.
+
+Verdict: d=o(n) has no lever in hand. Stop this test. It reopens only with a mechanism that ties integrality to the large-scale shape of the log-walk, rather than to single-word size. Both universal goals remain OPEN.

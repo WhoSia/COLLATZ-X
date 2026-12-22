@@ -369,7 +369,7 @@
     {
       "id": "ROT_LOCALIZATION",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "65527094f390b923f33e0fc4d659cb0a04cea516",
+      "blob": "85e3b42e0cec667c72e8c696517df3137a0954c7",
       "status": "PROVED (unrefereed derivation)",
       "scope": "If D|B(w), every shift h has D <= |strip(B(rot_(m+h)w)-B(rot_m w))| <= sigma_h 3^d 2^sigma_h (sigma_h = n minus the longest agreement run). Generalizes E77; variant of the classical periodic-factor bound; necessary condition only.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -378,7 +378,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_K2",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "65527094f390b923f33e0fc4d659cb0a04cea516",
+      "blob": "85e3b42e0cec667c72e8c696517df3137a0954c7",
       "status": "CONDITIONAL",
       "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n; n>=276 via cited Ellison 1971 Thm 3, n<276 via E49. k=3 not proved (crude count fails at 6/7>0.8557).",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -389,7 +389,7 @@
     {
       "id": "AGREEMENT_RUN_BOUND",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "65527094f390b923f33e0fc4d659cb0a04cea516",
+      "blob": "85e3b42e0cec667c72e8c696517df3137a0954c7",
       "status": "CONDITIONAL",
       "scope": "Given E49: every shift has longest agreement run g_h <= log2 M + 1.585 d + 4, so s(h) >= n/(g_h+1); with log2 m=O(log n) and d=O(log n) this would give s(h) >= n/O(log n). No cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -401,6 +401,6 @@
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): E77 now extends to Christoffel words with k<=2 transpositions (NEAR_CHRISTOFFEL_K2) and to any word with a long agreement run at some shift (ROT_LOCALIZATION). Next decisive cycle test: prove or refute that the cyclic discrepancy d of a positive integer cycle word is o(n), equivalently log2(M/m)=o(n); first measure d/n on long integer 3x+q cycles as a model control. Stop if only constants or a k=3 case improve.",
+  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): ROT_LOCALIZATION and NEAR_CHRISTOFFEL_K2 stand; the d=o(n) test is stopped (no constraint in hand bounds discrepancy; 3x+q model shows d/sqrt(n) 0.4-0.8 for n<=118). Cycle work reopens only with a mechanism tying integrality to the global shape of the log-walk.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
