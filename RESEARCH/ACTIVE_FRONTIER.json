@@ -369,7 +369,7 @@
     {
       "id": "ROT_LOCALIZATION",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
+      "blob": "40d616c0db3092602831036d30c9d17acfac35c6",
       "status": "PROVED (unrefereed derivation)",
       "scope": "If D|B(w), every shift h has D <= |strip(B(rot_(m+h)w)-B(rot_m w))| <= sigma_h 3^d 2^sigma_h (sigma_h = n minus the longest agreement run). Generalizes E77; variant of the classical periodic-factor bound; necessary condition only.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -378,7 +378,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_K2",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
+      "blob": "40d616c0db3092602831036d30c9d17acfac35c6",
       "status": "CONDITIONAL",
       "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n: n>=276 via cited Ellison 1971 Thm 3; n<=275 by exhaustive exact Rust check (43513862 words, only the trivial n=2 hits), no E49 premise. k=3 by this route not proved.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only. 2026-12-23: RUST/near_christoffel_exhaustive.rs (SHA-256 02bf83a6...) local rustc 1.97.0, hits=3 (trivial n=2 only); per-n counts and residue XOR folds match the Python enumeration for n<=30; pinned 1.85.1 CI replay added.",
@@ -389,7 +389,7 @@
     {
       "id": "AGREEMENT_RUN_BOUND",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
+      "blob": "40d616c0db3092602831036d30c9d17acfac35c6",
       "status": "CONDITIONAL",
       "scope": "Given E49: every shift has longest agreement run g_h <= log2 M + 1.585 d + 4, so s(h) >= n/(g_h+1); with log2 m=O(log n) and d=O(log n) this would give s(h) >= n/O(log n). No cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -400,7 +400,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_GROWING",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "981b976c994f0059034d2a999302149b537ba9b9",
+      "blob": "40d616c0db3092602831036d30c9d17acfac35c6",
       "status": "CONDITIONAL",
       "scope": "Under Rhin's effective bound (premise R, cited via Simons-de Weger Lemma 12): every shift of a nontrivial positive cycle word has agreement run g_h <= 14.3 log2 n + 1.585 d + 10.28, and a Christoffel conjugate with k disjoint transpositions is excluded once (2k+1)(14.3 log2 n + 17.04) < n (k up to about n/(29 log2 n)). Restricted class; no unrestricted cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rhin_localization_threshold.py 8027 checks, 0 failures (premise consistency n<=4000, arc step and direct exclusions at n=601,1009,2003, negative control); self-review only.",
@@ -422,6 +422,6 @@
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): ROT_LOCALIZATION and NEAR_CHRISTOFFEL_K2 stand; the d=o(n) test is stopped (no constraint in hand bounds discrepancy; 3x+q model shows d/sqrt(n) 0.4-0.8 for n<=118). Cycle work reopens only with a mechanism tying integrality to the global shape of the log-walk.",
+  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): NEAR_CHRISTOFFEL_K2 (Ellison + exhaustive Rust) and NEAR_CHRISTOFFEL_GROWING (Rhin; k up to about n/(29 log2 n)) stand; under Rhin every shift has s(h) >= n/(14.3 log2 n + 1.585 d + 11.28). Mechanism is classical and shared with Armstrong and rStation 216v1. Open case: cycle words with discrepancy d a positive fraction of n. Next decisive cycle test: an integrality mechanism that bounds d or log2(M/m) for actual cycles; reject further restricted-family exclusions unless they change that.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }

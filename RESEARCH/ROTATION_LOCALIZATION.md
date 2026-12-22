@@ -164,3 +164,19 @@ Status: CONDITIONAL on premise R. The general agreement-run bound is a necessary
 - R2 and R3: the arc step and a direct single-shift exclusion on random words at n=601, 1009 and 2003, with k = k_max = 1, 2 and 5.
 - R4: the threshold table.
 - A negative control (k=200 at n=1009), where the arc step forces nothing.
+
+## Attribution and a d-sensitive all-shift mismatch bound (Claude, 2026-12-23)
+
+**Prior art.** The mechanism behind Lemma A is classical. If w agrees with its rotation by h on a run of g positions starting at i, then the two cycle elements x_i and x_(i+h) have the same parity vector of length g. They are therefore congruent mod 2^g, and since they are distinct, 2^g <= |x_i - x_(i+h)| < M. This gives g_h < log2 M directly, slightly sharper than the Lemma A route.
+
+The same "repeated integer blocks limit repetition" mechanism drives two held works:
+- Armstrong's project note "Inverse continued fractions force rotation mismatch growth" (read §1 and the claim block). It bounds continued-fraction cost through mismatch counts s(h), with a factor H_s that is exponential in s.
+- murmuration_collatz & Solomon, rStation 216v1, "Effective denominator growth for two-interval Collatz rotation codings" (read §1). It proves q > 2^(n/1643-11)/n^16 for words with a coprime shift differing in at most four bits.
+
+Both readings are PARTIAL. Corollaries B and B' apply the mechanism to a different family: mismatches confined to 2k+1 clusters, with k growing like n/log n. Neither work is claimed to be superseded, and no novelty is claimed for the mechanism.
+
+**All-shift bound.** If every agreement run at shift h is at most G, then s(h) >= n/(G+1). Under premise R, every shift of a nontrivial positive integer cycle word therefore has
+
+    s(h) >= n / (14.3 log2 n + 1.585 d + 11.28).
+
+The 218v3 floor min(M(h), L(n)) is about log n and holds for every word. This bound is of order n/log n for words of bounded discrepancy and becomes trivial once d is a positive fraction of n. The two are complementary, and neither bounds d. This sharpens the obstruction recorded in "Discrepancy test: stopped": the open case is exactly the cycle words of large discrepancy, or with many mismatches at every shift.
