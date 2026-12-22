@@ -1,0 +1,22 @@
+Local kernel receipt, LEAN/RotationLocalization.lean (Claude, 2026-12-23)
+
+Toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release), extracted from the GitHub release lean-4.19.0-linux.tar.zst.
+Mathlib: git clone --depth 1 --branch v4.19.0, HEAD c44e0c8ee63ca166450922a373c7409c5d26b00b (the revision pinned in LEAN/lakefile.toml and used by CI). The Mathlib cache host was unreachable, so the imported modules were built from source with
+  lake build Mathlib.Tactic.Ring Mathlib.RingTheory.Coprime.Basic Mathlib.Algebra.Order.Ring.Abs Mathlib.Algebra.Order.Group.Unbundled.Int Mathlib.Algebra.Ring.Parity
+(Build completed successfully).
+Command (in the Mathlib checkout): lake env lean /home/claude/collatz-x/LEAN/RotationLocalization.lean
+Exit status: 0
+Source SHA-256: ec9fda5fec85c70b99bdf8c7657a98c4584710e94fe6c8de74aec04e97790b41
+Output:
+/home/claude/collatz-x/LEAN/RotationLocalization.lean:88:19: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CollatzX.RotLoc.rot1_identity' depends on axioms: [propext, Quot.sound]
+'CollatzX.RotLoc.dvd_numer_rotN' depends on axioms: [propext, Quot.sound]
+'CollatzX.RotLoc.dvd_strip' depends on axioms: [propext]
+'CollatzX.RotLoc.lemmaA_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzX.RotLoc.den_coprime_two' depends on axioms: [propext, Quot.sound]
+
+sorryAx occurrences: 0. The only diagnostic is a style linter warning.
+Negative control: replacing line 88 with "cases b <;> (simp; ring)" made the file fail ("no goals to be solved") and the printed axioms then included sorryAx, so the check detects a broken proof.
+Scope: rot1_identity, den_rotN, dvd_numer_rotN, dvd_strip, lemmaA_core, den_coprime_two for arbitrary Bool lists. Not formalized: the size bound |y| <= sigma 3^d 2^sigma, the Christoffel adjacency, the Ellison and Rhin premises, or any cycle exclusion.
+Hosted CI: verify-lemmas.yml now also checks this file; record the run id and result separately once retrieved.
