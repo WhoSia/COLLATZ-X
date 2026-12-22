@@ -261,7 +261,7 @@
     {
       "id": "SHIFT_218_INPUT",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "e9f89e0887542f2f240103a23035ca2f9c554f64",
+      "blob": "3c0f657efa212542d4a9d8827cf7108a8f6c97b8",
       "status": "OPEN",
       "scope": "External reported denominator theorem 218v3 Theorem 1 and I5, full audit incomplete.",
       "review": "Held main text theorem and imported hypotheses read; supplement and imported lemmas not independently checked. (I1)-(I5), Lemmas 3.1-3.3, Prop 4.1 and Theorem 1 independently re-derived and checked on all primitive necklaces n<=14 and all shifts (Claude 2026-12-21); T88 supplement, t88.json and rStation 216, 206, Armstrong, Hercher, Simons-de Weger remain unread."
@@ -269,7 +269,7 @@
     {
       "id": "ALL_SHIFT_CYCLE",
       "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
-      "blob": "e9f89e0887542f2f240103a23035ca2f9c554f64",
+      "blob": "3c0f657efa212542d4a9d8827cf7108a8f6c97b8",
       "status": "CONDITIONAL",
       "scope": "All shifts satisfy s(h)>=min(order(h), log_alpha n-3 log_alpha log2 n-14 log_alpha 2); repeated templates inherit half-distance. Necessary only. Weaker than the source's Corollary 3(b)-(c) for every n<2^169; contributes only a closed form unbounded in s.",
       "review": "Claude audit 2026-12-21: derivation checked by hand, no error. Repository controls test one step; PYTHON/all_shift_check.py replays the source inequalities exhaustively for n<=14 (1407299 checks, 0 failures).",
@@ -346,11 +346,19 @@
         "OCC_POST_UPPER",
         "VALBUENA_OCC_INPUT"
       ]
+    },
+    {
+      "id": "COPRIME_BALANCE_BARRIER",
+      "path": "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
+      "blob": "3c0f657efa212542d4a9d8827cf7108a8f6c97b8",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Words of slope p/q (convergents below log_3 2 allowed) with cyclic discrepancy <2 and s(h)>=2n/q-4 at every coprime shift; balance alone gives no coprime-shift upper bound. Not about actual cycles.",
+      "review": "Claude derivation 2026-12-22; PYTHON/coprime_shift_discrepancy.py 1525 exact checks, 0 failures, with Christoffel and slope negative controls; self-review only."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Occupation route: exact first-floor split separates rare pre-floor visits and divergent post-floor contribution. Obtain a summable bound for bad-event weighted visits using the actual first-passage/transition law, not a.s. clock or packing alone. If no new mechanism, pivot to genuine positive-integer nonproportional variable-depth 5/7 competitor or cycle symmetry upper bound. No global upper bound. Both goals OPEN; MAZUR_P sole external review.",
+  "next_test": "Occupation decomposition stopped (OCC_PER_ORBIT_EQUIV: post-floor O(log R) is a per-orbit statement; 2-adic words alone cannot prove it). Cycle branch: coprime shifts admit no balance-derived upper bound (COPRIME_BALANCE_BARRIER). Next decisive test: for a hypothetical integer cycle, derive from the cycle equation n0(2^n-3^u)=sum 3^(u-1-k)2^(A_k) an upper bound on the distance from the word to some d-periodic template with d a proper divisor of n (non-coprime shift), or show by a rational-cycle (q>1) family with the same divisibility pattern that integrality is needed. Stop if only constants of L(n) improve or if the bound is a reformulation. Both goals OPEN; MAZUR_P sole external review.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
