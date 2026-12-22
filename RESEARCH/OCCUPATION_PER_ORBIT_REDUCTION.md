@@ -53,3 +53,13 @@ Literature check: one web search for counts of terms below x on a divergent traj
 - Negative controls: a linear-drift word is not flagged as superlinear, and flipping one valuation makes the realised integer leave the word.
 
 These checks test identities and finite constructions. They do not test the asymptotic inputs P and P_0, and no Lean kernel was run.
+
+## What integrality gives for Q, and the gap (2026-12-23)
+
+The proposed next test was whether the least positive representative r_K of the realised prefix class must tend to infinity. That is a restatement: r_K stays bounded iff the 2-adic limit of the word is a positive integer, which is the divergence question. It is recorded and not pursued.
+
+What the positive-integer hypothesis actually gives here: for divergent u the states x_k are distinct odd integers, and the sandwich places x_k in [u e^(Z_k), P_inf(u) u e^(Z_k)]. Hence
+
+    #{k: Z_k<=t} <= (P_inf(u) u e^t)/2 + 1.
+
+This packing is exponential in t, while Q asks for O(t). The words of part (d) have occupation of order t^2, so this bound cannot exclude them. Writing V_j for the number of visits of the orbit to [2^j,2^(j+1)), Q is equivalent to (1/j) sum_{i<=j} V_i = O(1): a divergent orbit returns to a dyadic interval a bounded number of times on average. That is an equivalent form (P 0.1), not progress. No known mechanism bounds V_j for a divergent positive orbit. The occupation line of attack on divergence is closed here; it reopens only with a recurrence bound for dyadic intervals that uses more than packing.

@@ -330,7 +330,7 @@
     {
       "id": "OCC_POST_UPPER",
       "path": "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
-      "blob": "0672e281888ce3e97f1a616fd00c77b4aaddb2ac",
+      "blob": "f01ec6038b152e1ca18d7d8627fd3f54a35caec2",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Post_M(R)<=H_X(1) max_{y<=M} J_y(R); valuation-word data alone cannot give J_u(R)=O(log R) (2-adic superlinear-occupation words).",
       "review": "Claude derivation 2026-12-22; PYTHON/occupation_per_orbit.py 116722 exact checks, 0 failures; self-review only."
@@ -338,7 +338,7 @@
     {
       "id": "OCC_PER_ORBIT_EQUIV",
       "path": "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
-      "blob": "0672e281888ce3e97f1a616fd00c77b4aaddb2ac",
+      "blob": "f01ec6038b152e1ca18d7d8627fd3f54a35caec2",
       "status": "CONDITIONAL",
       "scope": "Post-floor O(log R) for every floor is equivalent to every odd orbit having O(log R) states below R; an equivalence, stops the decomposition branch.",
       "review": "Claude derivation 2026-12-22 reusing the Theorem 30 mechanism; independent review pending.",
@@ -359,6 +359,6 @@
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Both occupation decomposition and ALL_SHIFT symmetry routes are stopped. Divergence, next decisive test: attack Q (every odd u has O_u(log R) orbit states below R) through integrality, not valuation statistics. Test whether a superlinear-occupation valuation word can be followed for all time by a positive integer: the realised class of the length-K prefix has least positive representative r_K; decide whether r_K must tend to infinity (so no fixed positive integer follows) and whether that follows from an archimedean-2-adic coupling that also holds for the known integer cycles. If it only restates divergence, record the barrier and pivot. Both goals OPEN; MAZUR_P sole external review.",
+  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
