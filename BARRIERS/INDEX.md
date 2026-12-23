@@ -132,3 +132,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E95 — Canonical optimal chains and the finite competitor envelope](E95.md)
 
 - [E96 — Mod-27 return forcing, occupation certificate and logarithmic deadline](E96.md)
+
+- [E97 — Equal-clock collision endpoint constraints](E97.md)
