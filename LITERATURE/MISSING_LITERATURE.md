@@ -15,7 +15,7 @@ Rules (checked by `PYTHON/research_gate.py`):
 - link: https://doi.org/10.1112/S0025579300001182
 - tag: #COLLATZ-X / E86–E87 restricted numerator and denominator approximation
 - consumer: BARRIERS/E86.md, BARRIERS/E87.md
-- drive_ledger: pending
+- drive_ledger: [006] synced 2026-12-23
 - note: publisher metadata checked 2026-12-03; Cambridge route gives an extract only; distinct from the 1958 paper
 
 [M002] Ridout (1958) — The p-adic generalization of the Thue–Siegel–Roth theorem
@@ -23,7 +23,7 @@ Rules (checked by `PYTHON/research_gate.py`):
 - link: https://doi.org/10.1112/S0025579300001339
 - tag: #COLLATZ-X / E87 p-adic simultaneous approximation
 - consumer: BARRIERS/E87.md
-- drive_ledger: pending
+- drive_ledger: [007] synced 2026-12-23
 - note: publisher metadata checked 2026-12-03; Wiley PDF inaccessible; supersedes the 2026-12-03 staging file RESEARCH/RIDOUT_MISSING_APPEND.txt
 
 [M003] Rhin (1987) — Approximants de Padé et mesures effectives d'irrationalité
@@ -31,7 +31,7 @@ Rules (checked by `PYTHON/research_gate.py`):
 - link: https://doi.org/10.1007/978-1-4757-4267-1_11
 - tag: #COLLATZ-X / effective lower bound for n ln 2 - u ln 3 (premise R of Corollary B')
 - consumer: RESEARCH/ROTATION_LOCALIZATION.md
-- drive_ledger: pending
+- drive_ledger: [008] synced 2026-12-23
 - note: citation and DOI verified from the reference lists of the held Simons & de Weger (2005) and Sadeghi, Walker & Pasumarthi (2026); the Proposition on p.160 is used only as quoted by Simons & de Weger, Lemma 12
 
 ## Needs identification
@@ -51,7 +51,4 @@ Rules (checked by `PYTHON/research_gate.py`):
 
 ## Ledger corrections
 
-Changes the next assistant with write access should make in the Drive ledger:
-- Remove [007] Ellison (1971), "On a Theorem of S. Sivasankaranarayana Pillai": the Numdam PDF is now held in Drive.
-- Do not add Waldschmidt (2009), "Perfect Powers: Pillai's works and their developments" (arXiv 0908.4031v1), or Fernández & Ibáñez (2026), arXiv 2607.24844v1: both are held.
-- Add M001 and M002 above, then set their `drive_ledger` fields here.
+None pending. Read-back of the Drive ledger on 2026-12-23 (dated 2026-12-23, entries [001]-[012]): M001-M003 are listed as [006]-[008], and Ellison (1971), Waldschmidt (2009) and Fernández & Ibáñez (2026) are not listed.
