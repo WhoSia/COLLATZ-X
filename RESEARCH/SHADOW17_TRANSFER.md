@@ -34,3 +34,17 @@ For excess d=b-r>0, the would-be signed start is z-2^(j+k-i)u/3^d. Its denominat
 ## Verification
 
 LEAN/Shadow17.lean contains draft arithmetic lemmas only. RUST/shadow17.rs checks constants only. Neither toolchain was present locally. PYTHON/shadow17_reference.py uses stdlib Fraction and signed T for independent arithmetic checks. Run python -I PYTHON/shadow17_reference.py with assertions enabled. It passed 1332 unit cases k=25..89 and u=1..31 after filtering, and the excess-seven control. No finite test verifies the general meeting claim.
+
+## Cutting at the excess odd count
+
+A sharper result avoids rational shadows entirely. For Q=1 or 7 mod 9, **every** smaller join at any i<=k needs at least three extra odd inputs. For unrestricted positive z this is the exact set of unit classes surviving excess at most two.
+
+Suppose b=r+d with d=1 or 2. Cut the z path immediately after its d-th odd input, at time L, and write w=T^L(z). Then w=2 mod 3 and w+1 <= (3/2)^d Q since z+1<=Q. The suffix has exactly r odd inputs. Apply the preceding equal-depth comparison to w. For h=j-L-i one gets
+    w+v=2^h(Q+17),   2^h=(v/17)P/C,   v>=17,   P/C>=207/250.
+In particular h>=0 since 2^h>1/2. Also v<21*2^h, so w>2^h(Q-4). Hence h=0 for d=1 and h<=1 for d=2. At h=0, w>=Q forces v<=17, giving w=Q. For d=1 the forward slope is 3/2^L and L>=2 would give w< Q (one additive term 1/2 at the last step), so z=(2Q-1)/3. Conversely this works for Q=2 mod 3 at i=0.
+
+It remains to consider Q=1 mod 3 and d=2. Then h=0 is impossible by w=2 mod 3. For h=1, v is in [17,41]. Compare M^(i+1)(v) with M^i(17) and their odd counts. At the first entry p of v into the cycle compare at i=max(0,p-1). A different phase persists by injectivity on the cycle, and an odd-count difference at equal phase persists too. A repeat before entry excludes a match. The exact 25-input first-entry check in PYTHON/shadow17_reference.py gives only (v,first i)=(33,6),(34,0). Thus w=2Q+1 or 2Q, respectively. The first is divisible by three and impossible here. For w=2Q, L>=3 would give w <= 9z/8+5/4 < 2Q (the last odd step contributes 1/2 and the previous one at most 3/4). Hence L=2 and z=(8Q-5)/9, requiring Q=4 mod 9. Conversely for this class z is odd, T(z)=(4Q-1)/3 is odd, and T^2(z)=2Q maps to Q in one more step. No unit condition on z is needed for exclusion.
+
+Choose u=9 instead, any k>=25. Then Q=1 mod 9. Both marked arms still descend on the fixed clocks while the entire interval i<=k needs excess at least three.
+
+The general cut gives 2^h < (3/2)^d Q/(Q-4). The next question is whether the admissible entry phases at unbounded h force a contradiction for an actual integer, rather than a longer finite catalogue. The finite first-entry check is unrefereed and awaits Rust replay.
