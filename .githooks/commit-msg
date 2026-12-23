@@ -1,0 +1,4 @@
+#!/bin/sh
+# Strip automatic Claude attribution trailers (owner rule; see PYTHON/commit_attribution.py).
+# Enable once per clone:  git config core.hooksPath .githooks
+exec python3 -I "$(git rev-parse --show-toplevel)/PYTHON/commit_attribution.py" --strip "$1"

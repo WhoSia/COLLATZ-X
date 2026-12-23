@@ -1,0 +1,33 @@
+name: Repository policy checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Attribution, private links and checker self-tests
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euxo pipefail
+          python3 --version
+          sha256sum PYTHON/commit_attribution.py PYTHON/research_gate.py PYTHON/five_seven_si_check.py
+          python3 -I PYTHON/commit_attribution.py --self-test
+          if [ -n "${BEFORE:-}" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ] && git cat-file -e "$BEFORE^{commit}"; then
+            python3 -I PYTHON/commit_attribution.py --check "$BEFORE..$AFTER"
+          else
+            python3 -I PYTHON/commit_attribution.py --check "$AFTER~1..$AFTER"
+          fi
+          python3 -I PYTHON/research_gate.py --self-test
+          python3 -I PYTHON/research_gate.py --links
+          python3 -I PYTHON/five_seven_si_check.py --self-test

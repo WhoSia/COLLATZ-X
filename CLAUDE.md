@@ -18,7 +18,7 @@ Use the owner's connected workspace. Keep private links, identifiers, archives a
 
 ## Commit as WhoSia
 
-Use the owner's authorized WhoSia account and verified Git identity. Check the remote, branch, working tree and author identity before writing. Never invent an email or change global Git settings. If identity or push permission is unavailable, keep a local patch and report the blocker.
+Use the owner's authorized WhoSia account and verified Git identity. Check the remote, branch, working tree and author identity before writing. Run `git config core.hooksPath .githooks` before the first commit; the hook strips Claude attribution trailers and the repository policy workflow rejects any that remain. Never invent an email or change global Git settings. If identity or push permission is unavailable, keep a local patch and report the blocker.
 
 Fetch main before integrating. Preserve concurrent edits and stage only your changes. Check the staged diff and run relevant tests. Commit small coherent changes promptly with English Title Case subjects. Push normally to main, never force-push. On rejection fetch again, reconcile and retest. Verify the remote SHA and WhoSia attribution after pushing. No bot commits, releases or artificial commit quotas.
 
