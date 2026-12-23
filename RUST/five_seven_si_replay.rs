@@ -29,6 +29,8 @@ fn fwd(f: Fam, steps: u32) -> Result<Fam, String> {
 }
 
 fn inv(f: Fam, e: u32) -> Result<Fam, String> {
+    // I_e is a predecessor only for e >= 1 (then every member is odd and maps to 2^(e-1) a).
+    if e == 0 { return Err("inverse exponent 0".into()); }
     let (a, s) = f;
     let na = ck(a.checked_mul(1u128 << e))?.checked_sub(1).ok_or("neg")?;
     let ns = ck(s.checked_mul(1u128 << e))?;
@@ -138,6 +140,10 @@ fn certificate(r: Fam, steps: &[Vec<&str>]) -> Result<String, String> {
 fn main() {
     let dir = std::env::args().nth(1).expect("ARTIFACT_DIR");
     let p = |n: &str| format!("{}/{}", dir, n);
+    // synthetic rejections (GPT audit 2026-12-23): I_0 is not a predecessor
+    let r0: Fam = (1003, 256 * TM);
+    assert!(inv(r0, 0).is_err() && route(r0, "0/0", '/').is_err() && route(r0, "0/10", '/').is_err());
+    assert!(route(r0, "-1/-", '/').is_err() && route(r0, "0/-", '/') == Ok(r0));
     // small starts
     for n in 1u128..FIRST { let mut x = n; let mut c = 0; while x != 1 { x = if x % 2 == 0 { x / 2 } else { (3 * x + 1) / 2 }; c += 1; assert!(c < 10000); } }
     let mut fail = 0u64;

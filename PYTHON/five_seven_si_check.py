@@ -7,7 +7,7 @@ the supplement's own checkers; the family arithmetic, the admissibility
 algebra for the coarse baseline, the partition accounting and the logic of
 each certificate are implemented here separately (stdlib only, exact ints).
 
-Usage: python3 -I PYTHON/five_seven_si_check.py ARTIFACT_DIR
+Usage: python3 -I PYTHON/five_seven_si_check.py ARTIFACT_DIR   (or --self-test, no data)
 ARTIFACT_DIR holds the six files produced by the supplement's unpacker
 (the supplement itself is kept in project custody, not in this repository).
 Exit code 0 only if every check passes.
@@ -42,6 +42,7 @@ def need(cond, msg):
 
 
 def fwd(fam, steps):
+    need(steps >= 0, "negative forward length")
     a, s = fam
     for _ in range(steps):
         need(s % 2 == 0, "parity precision exhausted")
@@ -53,6 +54,9 @@ def fwd(fam, steps):
 
 
 def inv(fam, e):
+    # I_e is a predecessor only for e >= 1: then 3y = 2^e a - 1 is odd and the
+    # new stride 2^e s / 3 is even, so every member y is odd and T(y) = 2^(e-1) a.
+    need(e >= 1, "inverse exponent must be >= 1")
     a, s = fam
     na, ns = (a << e) - 1, s << e
     need(na % 3 == 0 and ns % 3 == 0, "inverse not integral on family")
@@ -136,6 +140,7 @@ def admissible_cells(b, f, word):
         st = sym_fwd(st)
     for d in word:
         e = int(d, 16)
+        need(e >= 1, "inverse exponent must be >= 1")
         A, B, D = st
         st = ((A << e) - D, B << e, 3 * D)
     A, B, D = st
@@ -177,6 +182,30 @@ def admissible_cells(b, f, word):
     # make sure inv256 consistent (k <-> t bijection mod 3^11)
     assert (n0 + BM * ((0 - n0) * inv256 % TM)) % TM == 0
     return cells, st
+
+
+HEIGHT = 3448209
+
+
+def height_ok(A, B, D, n, h, C=HEIGHT):
+    """q = (A + B k)/D, N = n + h k, D, h > 0: q < C N for every k >= 0
+    iff A < C D n and B <= C D h (constant term positive, slope nonnegative)."""
+    need(D > 0 and h > 0 and n > 0, "height data")
+    return A < C * D * n and B <= C * D * h
+
+
+def record_height(stats, branch, A, B, D, n, h, src, witness):
+    """Exact sup over k >= 0 of q/N, kept per branch with its source."""
+    r = max(Fraction(A, D * n), Fraction(B, D * h))
+    ok = height_ok(A, B, D, n, h)
+    key = ("height", branch)
+    if key not in stats or r > stats[key][0]:
+        stats[key] = (r, src)
+    stats[("height_n", branch)] = stats.get(("height_n", branch), 0) + 1
+    if witness:
+        need(ok, "height bound fails at %s %s" % (branch, src))
+        if r > stats.get("height_witness_max", (0, None))[0]:
+            stats["height_witness_max"] = (r, branch, src)
 
 
 def native(b):
@@ -239,6 +268,9 @@ def baseline(art, stats):
             f, word = tok.split(":")
             cells, st = admissible_cells(b, int(f), word)
             need(all(sym_arm_descends(st, p, bmin(b)) for p in (5, 7)), "c1286 arm")
+            if cells:
+                record_height(stats, "c1286", st[0], st[1], st[2], bmin(b), BM,
+                              "%d %s" % (b, tok), True)
             covered[b] |= cells
             tokens_used += 1
     for l in lines(art / "c1287_power_routes.txt"):
@@ -250,6 +282,9 @@ def baseline(art, stats):
                 continue
             cells, st = admissible_cells(b, int(f), word)
             need(all(sym_arm_descends(st, p, bmin(b)) for p in (5, 7)), "power arm")
+            if cells:
+                record_height(stats, "c1287_power", st[0], st[1], st[2], bmin(b), BM,
+                              "%d %s" % (b, tok), True)
             covered[b] |= cells
             tokens_used += 1
     stats["coarse_tokens"] = tokens_used
@@ -267,6 +302,8 @@ def baseline(art, stats):
                 q = route(rank, rel, ":")
                 descends(mul(q, 5), c5, rank)
                 descends(mul(q, 7), c7, rank)
+                record_height(stats, "chained_direct", q[0], q[1], 1, rank[0], rank[1],
+                              "%d %d" % (b, t), True)
                 covered[b].add(t)
                 chain_cells += 1
         elif kind == "chain":
@@ -280,6 +317,10 @@ def baseline(art, stats):
                 q2 = route(mul(q, int(forced)), rel2, ":")  # hence forced arm fails
                 descends(mul(q2, 5), c5, rank)
                 descends(mul(q2, 7), c7, rank)
+                record_height(stats, "chained_chain_q", q[0], q[1], 1, rank[0], rank[1],
+                              "%d %d" % (b, t), False)
+                record_height(stats, "chained_chain_q2", q2[0], q2[1], 1, rank[0], rank[1],
+                              "%d %d" % (b, t), True)
                 covered[b].add(t)
                 chain_cells += 1
     stats["chain_cells"] = chain_cells
@@ -315,6 +356,7 @@ def certificate(rank, steps, stats):
         q = route(bad, rel, "/")
         descends(mul(q, int(good)), clock, rank)
         tri.append(q)
+        record_height(stats, "leaf_rise_q", q[0], q[1], 1, rank[0], rank[1], str(rank), False)
         bad = mul(q, int(forced))
     kind, rel, *args = steps[-1]
     q = route(bad, rel, "/")
@@ -324,6 +366,7 @@ def certificate(rank, steps, stats):
         descends(mul(q, 5), c5, rank)
         descends(mul(q, 7), c7, rank)
         tri.append(q)
+        record_height(stats, "leaf_lower", q[0], q[1], 1, rank[0], rank[1], str(rank), True)
     elif kind == "ordinary":
         descends(q, args[0], rank)
     elif kind == "grid":
@@ -336,10 +379,14 @@ def certificate(rank, steps, stats):
         cl = close_grid(vs)
         need((0, 0) in cl, "grid does not close")
         tri.extend(mul(q, 5 ** a * 7 ** b) for a, b in cl - vs)
+        for a, b in cl - vs:
+            g = mul(q, 5 ** a * 7 ** b)
+            record_height(stats, "leaf_grid_closed", g[0], g[1], 1, rank[0], rank[1], str(rank), True)
     elif kind in ("ordinary_tail", "joint_tail"):
         def tail(fam, w):
             c, ones = w.split("/")
             need(ones == "-" or set(ones) == {"1"}, "tail exponents")
+            need(int(c) >= 0, "negative tail clock")
             fam = fwd(fam, int(c))
             if ones != "-":
                 for _ in ones:
@@ -351,6 +398,7 @@ def certificate(rank, steps, stats):
             tail(mul(q, 5), args[0])
             tail(mul(q, 7), args[1])
             tri.append(q)
+            record_height(stats, "leaf_joint_tail", q[0], q[1], 1, rank[0], rank[1], str(rank), True)
     else:
         raise Bad("unknown kind " + kind)
     for a, s in tri:
@@ -386,7 +434,42 @@ def partition(path, missing, parent_bm, shell, stats):
     return children, count
 
 
+def self_test():
+    """Synthetic rejections (no supplement data needed)."""
+    def rejects(f, *a):
+        try:
+            f(*a)
+        except Bad:
+            return True
+        return False
+    r = (1003, 256 * 3 ** 11)
+    # GPT audit 2026-12-23: I_0(1003) = 334 is not a predecessor of 1003.
+    need(rejects(route, r, "0/0", "/"), "I_0 accepted by route")
+    need(rejects(certificate, r, [["ordinary", "0/0", "0"]], {}), "I_0 accepted by certificate")
+    need(rejects(admissible_cells, 255, 0, "0"), "I_0 accepted symbolically")
+    need(rejects(route, r, "0/10", "/"), "0 inside a word accepted")
+    need(rejects(route, r, "-1/-", "/"), "negative forward length accepted")
+    need(rejects(fwd, r, -3), "negative fwd accepted")
+    need(not rejects(route, r, "0/-", "/") and route(r, "0/-", "/") == r, "empty route")
+    need(inv((5, 9 * 256), 3) == (13, 6144), "I_3(5) = 13")  # 13 -> 20 -> 10 -> 5
+    x = 13
+    for _ in range(3):
+        x = x // 2 if x % 2 == 0 else (3 * x + 1) // 2
+    need(x == 5, "I_3 forward replay")
+    # height boundary, N = n + h k, q = (A + B k)/D
+    C, n, h = HEIGHT, 1001, 768
+    need(height_ok(C * n - 1, C * h, 1, n, h), "q = CN - 1 must pass")
+    need(not height_ok(C * n, C * h, 1, n, h), "q = CN must fail")
+    need(not height_ok(C * n - 1, C * h + 1, 1, n, h), "q = CN - 1 + k must fail")
+    need(height_ok(3 * (C * n - 1), 3 * C * h, 3, n, h), "denominator scaling")
+    return "self-test PASS: I_0, zero digit and negative lengths rejected; height boundary exact"
+
+
 def main():
+    if len(sys.argv) == 1 or sys.argv[1] == "--self-test":
+        print(self_test())
+        return
+    print(self_test())
     art = Path(sys.argv[1])
     stats = {}
     for n in range(1, FIRST):  # small starts reach 1
@@ -421,6 +504,13 @@ def main():
     print("leaves", sum(total.values()), dict(sorted(total.items())))
     print("triangle ratio range", stats["tri_min"], float(stats["tri_min"]),
           float(stats["tri_max"]), "max triangles per leaf", stats["max_tri"])
+    for key in sorted(k for k in stats if isinstance(k, tuple) and k[0] == "height"):
+        r, src = stats[key]
+        print("height sup", key[1], "routes", stats[("height_n", key[1])],
+              "max q/N", r, float(r), "at", src)
+    r, br, src = stats["height_witness_max"]
+    need(r < HEIGHT, "witness height")
+    print("witness height sup", r, float(r), "branch", br, "at", src, "< 3448209")
     print("ALL PASS")
 
 
