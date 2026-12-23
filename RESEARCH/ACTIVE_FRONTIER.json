@@ -486,15 +486,16 @@
       "blob": "be810e6250e1621139a59d0d80a52f34414254f8",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Theorem E: for Q=2^k u-17 (k>=25, Q>Q_0(d)) an excess-d smaller join at i<=k exists iff Q lies in explicit classes mod 3^d (shadow magnitude v at clock gap h, word with 2^(L+h)<3^d). Lemma V reduces a 3-adic point q (q+17>=21) to a finite orbit check. Theorem U: for each never-covered q (186 in [4,1000], first 7,16,19,25) and every D, all large Q=q mod 3^D in the family have no smaller join of excess <=D inside the window, while both arms descend on clocks 19, 25. Barrier for bounded-excess window transfer only; no statement on joins after step k, convergence, density, or the 5/7 implication.",
-      "review": "Claude derivation 2026-12-24, self-review only. RUST/shadow17_excess.rs cover (d<=13) equals a separate combinatorial enumerator for d<=9 and the direct integer oracle PYTHON/shadow17_excess_oracle.py on 240 starts (negative control 209/240 differ); Python and Rust Lemma V agree below 200 and with the cover on 131 units. EVIDENCE/shadow17_excess_2026-12-24.txt. No Lean statement."
+      "review": "Claude derivation 2026-12-24, self-review only. RUST/shadow17_excess.rs cover (d<=13) equals a separate combinatorial enumerator for d<=9 and the direct integer oracle PYTHON/shadow17_excess_oracle.py on 240 starts (negative control 209/240 differ); Python and Rust Lemma V agree below 200 and with the cover on 131 units. EVIDENCE/shadow17_excess_2026-12-24.txt. No Lean statement. CI Rust job 158861023995 (rustc 1.85.1) reproduces the self-test and the count 186."
     },
     {
       "id": "SHADOW17_LEAN",
       "path": "LEAN/Shadow17.lean",
       "blob": "1a921b54d6a4793da1d3d8c472f6e7e06ecef01d",
-      "status": "OPEN",
-      "scope": "Draft arithmetic lemmas block_bound, cheaper_impossible, cancel_block for the equal-depth comparison. The orbit-to-product representation is not formalized.",
-      "review": "GPT draft; added to the verify-lemmas CI job 2026-12-24. Not Lean-checked until a successful kernel run and axiom output are recorded."
+      "status": "PROVED (Lean-checked)",
+      "scope": "Scalar lemmas block_bound, cheaper_impossible, cancel_block only (21-block constant, z>Q from the product comparison, block pairing). The orbit-to-product representation, the cut lemma and SHADOW17_UNIFORM_EXCESS are not formalized.",
+      "review": "GPT draft; CI run 51412780518 Lean job 158861024564 passed; see EVIDENCE/lean_shadow17_2026-12-24.txt. block_bound axioms not printed.",
+      "kernel_receipt": "hosted: lake env lean Shadow17.lean, exit 0; Lean 4.19.0 6caaee842e94, Mathlib c44e0c8e; cheaper_impossible and cancel_block: [propext, Classical.choice, Quot.sound]"
     },
     {
       "id": "FIVE_SEVEN_WITNESS_TIERS",

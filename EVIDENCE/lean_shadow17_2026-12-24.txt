@@ -1,0 +1,13 @@
+Shadow17 Lean and Rust CI receipt, 2026-12-24 (recorded by Claude).
+GitHub Actions run 51412780518 (Verify mathematical lemmas), tested commit 6faccb64e196d670db31885b08735d49d0fc04e2.
+Lean job 158861024564: success. Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release); Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b; full import Mathlib.
+  sha256 Shadow17.lean 3358978cf579d60b297947344b99b782148cc5475f2c52f845b0e2916af453c2 (git blob 1a921b54d6a4793da1d3d8c472f6e7e06ecef01d)
+  lake env lean Shadow17.lean: exit 0 under set -o pipefail; sorry guard passed.
+  'CollatzX.Shadow17.cheaper_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'CollatzX.Shadow17.cancel_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+  block_bound elaborated in the same file; its axioms were not printed.
+Scope: scalar arithmetic only (the 21-block constant, z > Q from the product comparison, block pairing). The orbit-to-product representation, the cut lemma and Theorems E, U are not formalized.
+Rust job 158861023995: success, pinned rustc 1.85.1.
+  sha256 shadow17.rs cd4f43554aa34bf048ea569e9dce9149c24ef29242df432cfb2cff1f9d19dc7a -> "shadow constants passed"
+  sha256 shadow17_excess.rs cac4c55e582df6d40532785b683c2ee21e4175f818956692aa83e7623798d380 -> "shadow17_excess self-test passed"; --virtual 1000 -> never_covered count=186 (pinned by grep).
+Repository policy run 51412780531 (same commit): success, including the integer oracle self-test.
