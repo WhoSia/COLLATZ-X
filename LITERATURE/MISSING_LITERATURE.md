@@ -1,5 +1,7 @@
 # COLLATZ-X missing literature (public staging for the Drive ledger)
 
+> **Drive-ledger sync (2026-12-23):** the single canonical lab-wide missing-literature ledger is the Google Drive file `00_INTAKE/00_MISSING_LITERATURE.txt` (file name and ledger title only here: `PYTHON/research_gate.py` rejects Drive/Notion URLs in `LITERATURE/MISSING_LITERATURE.md`). Check that ledger before adding an entry here; entries transferred to the Drive ledger leave this queue.
+
 This file is the COLLATZ-X queue of documents that are cited or needed here but not held in the Research OS Drive. The canonical lab-wide ledger is still `00_INTAKE/00_MISSING_LITERATURE.txt` in Drive. An assistant that cannot write that ledger (for example Claude, whose Drive connector cannot edit it) records items here. An assistant with ledger write access (for example GPT) transfers them, then sets `drive_ledger` to the ledger number and date.
 
 Rules (checked by `PYTHON/research_gate.py`):
@@ -30,4 +32,4 @@ None pending. M001–M003 (Ridout 1957, Ridout 1958, Rhin 1987) were acquired in
 
 ## Ledger corrections
 
-None pending. Drive ledger read-back on 2026-12-23 (entries [001]–[019], number [009] absent): it lists no COLLATZ-X item, consistent with the acquisitions above. Not added: Mazur "Positive Lower Density of Collatz Predecessors" v1.1 is a source-code supplement (ZIP), not a manuscript, and Mazur "Explicit Positive-Density Collatz Convergence in Logarithmic Time" v2.0 is superseded by the held v2.1, which preserves its mathematical body (ProofAtlas release pages, checked 2026-12-23).
+None pending. Drive ledger read-back on 2026-12-23 after the lab-wide numbering-closed sync (48 entries [001]–[048], 20,425 B; the three entries the user acquired were removed before renumbering): it lists no COLLATZ-X item, consistent with the acquisitions above. Not added: Mazur "Positive Lower Density of Collatz Predecessors" v1.1 is a source-code supplement (ZIP), not a manuscript, and Mazur "Explicit Positive-Density Collatz Convergence in Logarithmic Time" v2.0 is superseded by the held v2.1, which preserves its mathematical body (ProofAtlas release pages, checked 2026-12-23).
