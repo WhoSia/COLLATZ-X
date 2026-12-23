@@ -1,0 +1,41 @@
+# A fresh search for the fivefold–sevenfold cover
+
+Source of the method: [The fivefold–sevenfold criterion for Collatz convergence, rStation 343v1](https://rstation.ai/problems/collatz/papers/343/v1), §§1–2, held main text. This search uses its rules and generates its own partition. No supplement tables were loaded. The original leaf counts are separate claims.
+
+## Soundness
+
+Use the shortcut T and reach-one label R. If a positive integer fails, some positive unit (3 does not divide it) fails: remove powers of two and take one odd shortcut. The least failing unit n is odd and 3 mod 4 since otherwise halving or two shortcuts descend (1 already succeeds). The program tests all starts below 1000, with a step cap that fails closed.
+
+At an eligible rank progression N(k)=n+kh for k>=0, a state A=(x,s) means x+ks. Throughout, x,s are positive, x is a unit and 3 divides s. Each step with even increment uses a fixed parity and preserves the invariant. Each inverse I_e tests 9|s and 2^e x=1 mod 3, divides the affine numerator by three and requires a unit result. Its odd positive output returns in e shortcuts. Thus these edges preserve the label in either direction. The predicate below tests x<n and s<=h, so every lift descends. Multiplication by 5 or 7 preserves the unit invariant but carries no label inference on its own.
+
+For each rank, down proves a smaller ordinary relative by a forward prefix and an optional I_1 tail. The mutually recursive extend and pairtest search for an ordinary relative q, then certify both arms by down or certify one by down and the other recursively. Only when both succeed is the elementary implication used. It applies also to even q by common halving. Induction on the remaining links proves soundness, since the remaining inverse budget decreases within each search and the forward prefix consumes binary precision. A successful path requires at most four implications. Failure of a search budget proves nothing about a trajectory.
+
+The roots enumerate [1000,1000+64*243) at 3 mod 4 excluding multiples of three. Each split replaces (n,h) with (n+ih,rh) for every i=0,...,r-1, r=2 or 3. Euclidean division of k proves disjoint exhaustiveness. The finest modulus is 2^14*3^12=8707129344, so the successful leaf mass in finest classes must equal 1451188224, with zero failures. Inspect the exit code as well as stdout.
+
+### Arithmetic safety
+
+On each path the total cofactor inverse clock is at most max(20+8,13+3*8,12+2*8)=37. Multipliers are odd, each forward step consumes one bit of increment and each inverse restores e bits. Thus at most 51 forward steps can occur before a terminal inverse-only tail. For both x+1 and s, a forward step costs a factor at most 3/2, inverse e at most 2^e, each multiplier at most 7. Terminal I_1 tails contract both quantities. Initially both are below 2^34. Hence the bound 2^34 * (3/2)^51 * 2^37 * 7^4 < 2^114 leaves room even for intermediate numerators in unsigned 128-bit arithmetic. The base-case loop separately guards its input before multiplication. Use 64-bit long, assertions enabled.
+
+## Hand-checkable progression
+
+For n=576671 mod 746496, n>0, apply inverse exponents (5,1,3,3,3) to n. The resulting q=(32768n-3433)/243 has
+T^19(5q)=(15n-1)/16 and T^25(7q)=(567n-41)/1024.
+Both are smaller units. PYTHON/five_seven_progression.py checks the two successive representatives of every affine state with unbounded integers and replays inverse edges forwards. It recovers this same word on four narrower progressions. Run python -I PYTHON/five_seven_progression.py (SHA256 d3fc2a0891dded2c928adc0e407c1af0a855a21daba85009b3a0d4d4e9e6488d). All four searches, the widened identity and three rejection controls passed. This second implementation covers this example only.
+
+## A restricted witness extracted from the search grammar
+
+If the search covers all candidate ranks, the following restricted implication suffices. Test positive odd units Q only when, for at least one a in {5,7}, there is a positive unit z<Q and
+    T^i(aQ)=T^j(z), 0<=i<=51, 0<=j<=95.
+On this domain still require R(5Q)=R(7Q)=1 => R(Q)=1.
+
+Indeed take a least failing rank and follow a certificate from its failing root. Ordinary descent is impossible. At each pair node q at least one arm has a direct down route to a unit z<n. If the other arm fails, follow its subcertificate. After at most four pair nodes one reaches a failing q with both arms convergent and at least one direct down route. Only one direct route is guaranteed, since the other arm could converge via a subcertificate.
+
+Write q=2^t Q with Q odd. Then Q fails, Q>=n and both odd-normalized arms converge. The direct route has T^f(aq)=T^d(z), f<=51. Every forward odd shortcut adds one ternary digit to the increment, inverses consume one and multiplication by 5 or 7 adds none. Thus d<=12+51-1=62. For t<=f take (i,j)=(f-t,d). Otherwise put r=t-f. Then
+    5*2^r*n <= 2^r*aQ = T^d(z) < (3/2)^62 n,
+using T(x)+1 <= (3/2)(x+1) and z+1<=n. Since 3^62 < 5*2^96, r<=33. Take (i,j)=(0,d+r). This proves the stated bounds. The converse follows immediately from universal convergence.
+
+This localized target still requires a genuine implication. A relative of a marked arm below Q does not by itself imply that Q converges. The bound supplies a finite set of clock pairs for one arm, with no bound on the convergence time of the other. No claim of reduced practical difficulty or novelty.
+
+## Execution
+
+Full search pending. No completeness claim until successful termination and mass check. Both global goals remain OPEN.
