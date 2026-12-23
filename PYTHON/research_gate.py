@@ -11,6 +11,20 @@ FRONTIER = 'RESEARCH/ACTIVE_FRONTIER.json'
 SCOPES = ('RESEARCH', 'BARRIERS', 'THEORY', 'LEAN')
 ROUTING = {FRONTIER, 'RESEARCH/ATTACK_CARDS.md', 'LEAN/README.md', 'BARRIERS/INDEX.md'}
 PRIVATE = re.compile(r'drive\.google\.com|docs\.google\.com|notion\.so|app\.notion\.com', re.I)
+PRIVATE_URL = (r'https?://(?:drive\.google\.com|docs\.google\.com|(?:www\.)?notion\.so|app\.notion\.com)'
+               r'[^\s)\]>,;]*')
+
+
+def redact(text):
+    """Canonical private-link redaction. A change equal to redact(base) is a
+    custody edit, not a scientific change."""
+    kind = lambda u: 'private Notion study note' if 'notion' in u else 'private Drive copy'
+    text = re.sub(r'\[([^\]]+)\]\((' + PRIVATE_URL + r')\)',
+                  lambda m: m.group(1) + ' (' + kind(m.group(2)) + ')', text)
+    return re.sub(PRIVATE_URL, lambda m: '[' + kind(m.group(0)) + ']', text)
+
+
+AUDIT_STATUS = {'OPEN', 'PARTIAL', 'ANSWERED', 'DECLINED'}
 STATUS = {'OPEN', 'CONDITIONAL', 'BARRIER', 'COMPUTATIONAL',
           'PROVED (unrefereed derivation)', 'PROVED (Lean-checked)'}
 
@@ -60,6 +74,14 @@ def validate(doc, read, changed=()):
         errors.append('External review queue must contain at most one known claim.')
     if not doc.get('next_test') or not doc.get('stop_rule'):
         errors.append('Missing direct test or stop rule.')
+    for i, a in enumerate(doc.get('incoming_audits', [])):
+        st = a.get('status')
+        if not a.get('file') or not a.get('received'):
+            errors.append(f'incoming_audits[{i}]: needs file and received')
+        if st not in AUDIT_STATUS:
+            errors.append(f'incoming_audits[{i}]: invalid status')
+        elif st in ('ANSWERED', 'PARTIAL') and not re.fullmatch(r'[0-9a-f]{40}', a.get('answered_in', '')):
+            errors.append(f'incoming_audits[{i}]: {st} needs answered_in')
     return sorted(errors)
 
 
@@ -75,6 +97,16 @@ def private_link_files(root):
     return out
 
 
+def redaction_only(root, base, path):
+    try:
+        old = subprocess.check_output(['git', '-C', str(root), 'show', f'{base}:{path}'],
+                                      text=True, stderr=subprocess.DEVNULL)
+        new = (root / path).read_text(encoding='utf-8')
+    except (OSError, subprocess.CalledProcessError, UnicodeDecodeError):
+        return False
+    return old != new and redact(old) == new
+
+
 def git(root, *args):
     return subprocess.check_output(['git', '-C', str(root), *args], text=True)
 
@@ -86,6 +118,7 @@ def check(root):
         raise ValueError('reviewed_head must be a full commit SHA')
     subprocess.run(['git', '-C', str(root), 'merge-base', '--is-ancestor', base, 'HEAD'], check=True)
     changed = git(root, 'diff', '--name-only', base, '--', *SCOPES).splitlines()
+    changed = [p for p in changed if not redaction_only(root, base, p)]
     changed += git(root, 'ls-files', '--others', '--exclude-standard', '--', *SCOPES).splitlines()
     errors = validate(doc, lambda p: (root / p).read_bytes(), changed)
     return sorted(errors)
@@ -114,25 +147,40 @@ def self_test():
     assert validate(q, read)
     q = copy.deepcopy(doc); q['claims'].append({'id': 'b', 'path': path, 'blob': blob(data), 'status': 'PROVED (unrefereed derivation)', 'scope': 'fixture', 'review': 'pending', 'depends': ['a']})
     assert 'b: unclosed dependency a' in validate(q, read)
-    print('PASS: 9 structural controls; no mathematical proof evaluated.')
+    assert PRIVATE.search('note https://app.notion.com/p/abc') and PRIVATE.search('https://drive.google.com/file/d/x/view')
+    assert not PRIVATE.search('https://rstation.ai/problems/collatz/papers/343/v1 and arXiv:2611.39424')
+    assert redact('[Report 07](https://drive.google.com/open?id=X) checked') == 'Report 07 (private Drive copy) checked'
+    assert redact('note https://app.notion.com/p/42ab .') == 'note [private Notion study note] .'
+    q = copy.deepcopy(doc); q['incoming_audits'] = [{'file': 'x_gpt.md', 'received': '2026-12-23', 'status': 'ANSWERED'}]
+    assert 'incoming_audits[0]: ANSWERED needs answered_in' in validate(q, read)
+    q['incoming_audits'][0]['answered_in'] = 'a' * 40
+    assert not validate(q, read)
+    q['incoming_audits'][0]['status'] = 'LOST'
+    assert 'incoming_audits[0]: invalid status' in validate(q, read)
+    print('PASS: 16 structural controls; no mathematical proof evaluated.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--self-test', action='store_true')
+    parser.add_argument('--links', action='store_true', help='private-link check only (used by CI)')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     if args.self_test:
         self_test()
+    elif args.links:
+        leaks = private_link_files(args.root)
+        print(f'{"HOLD" if leaks else "PASS"}: {len(leaks)} tracked files with private Drive/Notion links' + (': ' + ', '.join(leaks) if leaks else ''))
+        raise SystemExit(1 if leaks else 0)
     else:
         try:
             errors = check(args.root)
         except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
             errors = [str(exc)]
+        leaks = private_link_files(args.root)
+        if leaks:
+            errors.append(f'{len(leaks)} tracked files contain private Drive/Notion links (keep them out of the public repo): ' + ', '.join(leaks))
         if errors:
             print('HOLD: ' + '\n'.join(errors))
             raise SystemExit(1)
-        leaks = private_link_files(args.root)
-        if leaks:
-            print(f'WARN: {len(leaks)} tracked files contain private Drive/Notion links (policy: keep them out of the public repo): ' + ', '.join(leaks[:8]) + (' ...' if len(leaks) > 8 else ''))
         print('PASS: structural freshness only; universal obligations remain OPEN.')
