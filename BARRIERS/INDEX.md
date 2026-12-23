@@ -134,3 +134,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E96 — Mod-27 return forcing, occupation certificate and logarithmic deadline](E96.md)
 
 - [E97 — Equal-clock collision endpoint constraints](E97.md)
+
+- [E98 — The 5/7 implication has no local coupling in the 3x+q models](E98.md)
