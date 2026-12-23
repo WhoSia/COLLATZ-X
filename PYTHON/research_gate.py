@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 FRONTIER = 'RESEARCH/ACTIVE_FRONTIER.json'
 SCOPES = ('RESEARCH', 'BARRIERS', 'THEORY', 'LEAN')
-ROUTING = {FRONTIER, 'RESEARCH/ATTACK_CARDS.md', 'LEAN/README.md'}
+ROUTING = {FRONTIER, 'RESEARCH/ATTACK_CARDS.md', 'LEAN/README.md', 'BARRIERS/INDEX.md'}
 MISSING_LIT = 'LITERATURE/MISSING_LITERATURE.md'
 PRIVATE = re.compile(r'drive\.google\.com|docs\.google\.com|notion\.so|app\.notion\.com', re.I)
 STATUS = {'OPEN', 'CONDITIONAL', 'BARRIER', 'COMPUTATIONAL',
