@@ -1,0 +1,75 @@
+# python3 -I PYTHON/five_seven_qmodel_labels.py 1000000 ; source SHA-256 2d36bb34c5a9df417f98405f527c5d9af1e79e05d7f4cbebf4af2f6f5e460bdf ; exit 0 ; 92.7 s ; Claude 2026-12-23
+X 1000000
+q=1 index=1 coset_split=False starts=333333 cycles=1
+   cycle_min 1 share 1.000  P(L(Q)=C | L(5Q)=L(7Q)=C) 1.000  lift 1.00  support 333333  signed-square violations 0.0000
+q=53 index=1 coset_split=False starts=327044 cycles=1
+   cycle_min 103 share 1.000  P(L(Q)=C | L(5Q)=L(7Q)=C) 1.000  lift 1.00  support 327044  signed-square violations 0.0000
+q=67 index=1 coset_split=False starts=328358 cycles=1
+   cycle_min 17 share 1.000  P(L(Q)=C | L(5Q)=L(7Q)=C) 1.000  lift 1.00  support 328358  signed-square violations 0.0000
+q=107 index=1 coset_split=False starts=330218 cycles=1
+   cycle_min 1 share 1.000  P(L(Q)=C | L(5Q)=L(7Q)=C) 1.000  lift 1.00  support 330218  signed-square violations 0.0000
+q=11 index=1 coset_split=False starts=303030 cycles=2
+   cycle_min 13 share 0.783  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.777  lift 0.99  support 184613  signed-square violations 0.2563
+   cycle_min 1 share 0.217  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.217  lift 1.00  support 12886  signed-square violations 0.2582
+q=13 index=1 coset_split=False starts=307692 cycles=9
+   cycle_min 1 share 0.517  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.444  lift 0.86  support 72536  signed-square violations 0.3125
+   cycle_min 131 share 0.273  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.089  lift 0.33  support 13727  signed-square violations 0.3042
+   cycle_min 283 share 0.028  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 232  signed-square violations 0.0525
+q=17 index=1 coset_split=False starts=313725 cycles=2
+   cycle_min 23 share 0.651  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.664  lift 1.02  support 137824  signed-square violations 0.2990
+   cycle_min 1 share 0.349  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.376  lift 1.08  support 42870  signed-square violations 0.2946
+q=23 index=2 coset_split=True starts=318840 cycles=3
+   cycle_min 41 share 0.500  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 159419  signed-square violations 0.5000
+   cycle_min 7 share 0.432  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 119391  signed-square violations 0.4903
+   cycle_min 5 share 0.068  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 3095  signed-square violations 0.1255
+q=29 index=1 coset_split=False starts=321839 cycles=4
+   cycle_min 11 share 0.911  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.907  lift 1.00  support 266472  signed-square violations 0.1491
+   cycle_min 1 share 0.082  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.045  lift 0.55  support 1290  signed-square violations 0.1400
+q=37 index=1 coset_split=False starts=324324 cycles=3
+   cycle_min 19 share 0.486  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.532  lift 1.09  support 78204  signed-square violations 0.3014
+   cycle_min 29 share 0.265  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.337  lift 1.27  support 23038  signed-square violations 0.2615
+   cycle_min 23 share 0.248  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.315  lift 1.27  support 19546  signed-square violations 0.2565
+q=47 index=2 coset_split=False starts=326241 cycles=7
+q=59 index=1 coset_split=False starts=327683 cycles=7
+   cycle_min 133 share 0.556  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.425  lift 0.77  support 106199  signed-square violations 0.3610
+   cycle_min 1 share 0.232  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.109  lift 0.47  support 20617  signed-square violations 0.2921
+   cycle_min 181 share 0.106  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.007  lift 0.06  support 4712  signed-square violations 0.1859
+   cycle_min 185 share 0.036  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 623  signed-square violations 0.0675
+   cycle_min 221 share 0.024  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 247  signed-square violations 0.0456
+   cycle_min 217 share 0.024  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 437  signed-square violations 0.0463
+   cycle_min 149 share 0.024  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 298  signed-square violations 0.0463
+q=61 index=1 coset_split=False starts=327868 cycles=2
+   cycle_min 1 share 0.949  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.949  lift 1.00  support 296021  signed-square violations 0.0899
+   cycle_min 235 share 0.051  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.060  lift 1.18  support 1205  signed-square violations 0.0884
+q=71 index=2 coset_split=False starts=328638 cycles=7
+q=73 index=2 coset_split=True starts=328767 cycles=3
+   cycle_min 19 share 0.500  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 164384  signed-square violations 0.5000
+   cycle_min 47 share 0.401  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 107445  signed-square violations 0.4761
+   cycle_min 5 share 0.099  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 7867  signed-square violations 0.1732
+q=79 index=1 coset_split=False starts=329114 cycles=4
+   cycle_min 1 share 0.482  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.493  lift 1.02  support 74539  signed-square violations 0.3086
+   cycle_min 7 share 0.457  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.472  lift 1.03  support 67056  signed-square violations 0.3092
+   cycle_min 233 share 0.032  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.024  lift 0.77  support 287  signed-square violations 0.0575
+q=83 index=1 coset_split=False starts=329317 cycles=3
+   cycle_min 109 share 0.646  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.618  lift 0.96  support 131304  signed-square violations 0.3032
+   cycle_min 157 share 0.214  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.182  lift 0.85  support 11854  signed-square violations 0.2574
+   cycle_min 65 share 0.140  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.072  lift 0.51  support 4656  signed-square violations 0.2041
+q=97 index=2 coset_split=True starts=329896 cycles=2
+   cycle_min 1 share 0.500  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 164944  signed-square violations 0.5000
+   cycle_min 13 share 0.500  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.000  lift 0.00  support 164952  signed-square violations 0.5000
+q=101 index=1 coset_split=False starts=330033 cycles=7
+   cycle_min 11 share 0.387  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.407  lift 1.05  support 49231  signed-square violations 0.3040
+   cycle_min 37 share 0.268  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.294  lift 1.10  support 23942  signed-square violations 0.2688
+   cycle_min 23 share 0.139  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.121  lift 0.87  support 5947  signed-square violations 0.2026
+   cycle_min 29 share 0.104  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.150  lift 1.44  support 4103  signed-square violations 0.1561
+   cycle_min 7 share 0.071  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.044  lift 0.61  support 1332  signed-square violations 0.1213
+q=103 index=1 coset_split=False starts=330097 cycles=2
+   cycle_min 23 share 0.538  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.547  lift 1.02  support 95547  signed-square violations 0.3087
+   cycle_min 5 share 0.462  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.472  lift 1.02  support 70654  signed-square violations 0.3074
+q=121 index=1 coset_split=False starts=303030 cycles=2
+   cycle_min 19 share 0.560  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.568  lift 1.01  support 95750  signed-square violations 0.3097
+   cycle_min 5 share 0.440  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.457  lift 1.04  support 58793  signed-square violations 0.3075
+q=127 index=1 coset_split=False starts=330708 cycles=2
+   cycle_min 41 share 0.824  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.836  lift 1.02  support 224445  signed-square violations 0.2168
+   cycle_min 1 share 0.176  P(L(Q)=C | L(5Q)=L(7Q)=C) 0.200  lift 1.14  support 10424  signed-square violations 0.2151
+ALL PASS
