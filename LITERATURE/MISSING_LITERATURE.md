@@ -10,35 +10,14 @@ Rules (checked by `PYTHON/research_gate.py`):
 
 ## Missing
 
-[M001] Ridout (1957) — Rational approximations to algebraic numbers
-- venue: Mathematika 4(2), 125–131
-- link: https://doi.org/10.1112/S0025579300001182
-- tag: #COLLATZ-X / E86–E87 restricted numerator and denominator approximation
-- consumer: BARRIERS/E86.md, BARRIERS/E87.md
-- drive_ledger: [006] synced 2026-12-23
-- note: publisher metadata checked 2026-12-03; Cambridge route gives an extract only; distinct from the 1958 paper
-
-[M002] Ridout (1958) — The p-adic generalization of the Thue–Siegel–Roth theorem
-- venue: Mathematika 5(1), 40–48
-- link: https://doi.org/10.1112/S0025579300001339
-- tag: #COLLATZ-X / E87 p-adic simultaneous approximation
-- consumer: BARRIERS/E87.md
-- drive_ledger: [007] synced 2026-12-23
-- note: publisher metadata checked 2026-12-03; Wiley PDF inaccessible; supersedes the 2026-12-03 staging file RESEARCH/RIDOUT_MISSING_APPEND.txt
-
-[M003] Rhin (1987) — Approximants de Padé et mesures effectives d'irrationalité
-- venue: Séminaire de Théorie des Nombres, Paris 1985–86, Progress in Mathematics 71, Birkhäuser, Boston, 1987, 155–164
-- link: https://doi.org/10.1007/978-1-4757-4267-1_11
-- tag: #COLLATZ-X / effective lower bound for n ln 2 - u ln 3 (premise R of Corollary B')
-- consumer: RESEARCH/ROTATION_LOCALIZATION.md
-- drive_ledger: [008] synced 2026-12-23
-- note: citation and DOI verified from the reference lists of the held Simons & de Weger (2005) and Sadeghi, Walker & Pasumarthi (2026); the Proposition on p.160 is used only as quoted by Simons & de Weger, Lemma 12
+None pending. M001–M003 (Ridout 1957, Ridout 1958, Rhin 1987) were acquired into Drive on 2026-12-23 and removed here; the Drive ledger read on 2026-12-23 no longer lists them.
 
 ## Needs identification
 
 [P001] Behajaina & Paran (2023) — title unknown
 - consumer: RESEARCH/FIXED_SCALE_DYADIC_DECISION.md
 - note: distinct from Alon, Behajaina & Paran (2024), arXiv 2401.03210, which is held
+- candidate: unconfirmed as of 2026-12-23, Behajaina & Paran, "The Collatz map analogue in polynomial rings and in completions", arXiv 2312.00390, not held in Drive; confirm that this is the work cited in FIXED_SCALE_DYADIC_DECISION.md before moving it to Missing
 
 [P002] Knight (2026) — revision of "Collatz high cycles do not exist"
 - consumer: RESEARCH/ATTACK_CARDS.md (card C), THEORY/CYCLES.md
@@ -51,4 +30,4 @@ Rules (checked by `PYTHON/research_gate.py`):
 
 ## Ledger corrections
 
-None pending. Read-back of the Drive ledger on 2026-12-23 (dated 2026-12-23, entries [001]-[012]): M001-M003 are listed as [006]-[008], and Ellison (1971), Waldschmidt (2009) and Fernández & Ibáñez (2026) are not listed.
+None pending. Drive ledger read-back on 2026-12-23 (entries [001]–[019], number [009] absent): it lists no COLLATZ-X item, consistent with the acquisitions above. Not added: Mazur "Positive Lower Density of Collatz Predecessors" v1.1 is a source-code supplement (ZIP), not a manuscript, and Mazur "Explicit Positive-Density Collatz Convergence in Logarithmic Time" v2.0 is superseded by the held v2.1, which preserves its mathematical body (ProofAtlas release pages, checked 2026-12-23).
