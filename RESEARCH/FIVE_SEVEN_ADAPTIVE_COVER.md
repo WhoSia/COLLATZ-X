@@ -59,3 +59,36 @@ Scope: the hand-checkable progression and the arithmetic constants of the restri
 - Constants: 3^62 < 5*2^96 holds and fails with 2^95; the largest r with 5*2^r <= (3/2)^62 is 33, so d+r <= 95; the finest-class mass 2592*15552^(-1)*2^14*3^12 = 1451188224 and the coverage 0.90272 match.
 
 Verdict: the progression descent is correct as stated. Under the 343v1 implication it removes that whole class from minimal counterexample candidates. The 51/95 constants are correct given d<=62. Not audited: the ternary digit count behind d<=62, the soundness of the C++ search, and the completeness of the cover. The restricted implication stays conditional on completeness. This audit is independent of GPT's code but is one assistant's check, not a referee report. Both universal goals remain OPEN.
+
+## Second implementation: direct two-arm certificates with an independent checker (Claude, 2026-12-23)
+
+Written from 343v1 §§1–2 and the Soundness section above, without reading CPP/five_seven_cover.cpp. It uses a simpler grammar than the chained search: no implication is nested inside an arm.
+
+**Classes and certificates.** Roots and splits are as above: roots in [1000, 1000+15552), 3 mod 4, not divisible by 3, and each split (a,b) -> (a+ib, rb) with r=2 or 3. A class N=a+bk is closed by one of two certificates. Every forward step requires b even, so the parity holds for every k>=0.
+- ORD: a forward prefix reaches a'+b'k with a'<a and b'<=b.
+- PAIR: an inverse word (e_1..e_r) with r<=RMAX, e_i<=EMAX gives q, an odd unit for every k. Each inverse needs 9|b, and the forward replay of q returns exactly to N. Then T^t5(5q) and T^t7(7q) are units below N for every k.
+
+Every reached value is a unit, because odd shortcut outputs are 2 mod 3 and 3 | b is preserved. So "below N" means "converges" for a least failing unit N. A PAIR leaf then uses the 343v1 implication R(5q)=R(7q)=1 => R(q)=1 once, and R(q)=R(N) because q reaches N.
+
+**Checker.** `PYTHON/five_seven_cert_check.py` reads the preorder certificate tree emitted by `CPP/five_seven_direct_cover.cpp` (R root, S2/S3, O t, P e1,..,er t5 t7, F). It rebuilds every class itself from the root and the splits, so the leaves of each root partition its progression by construction. It then replays every O and P certificate with unbounded integers. Negative controls: changing one PAIR clock (21 to 20) or one ORD length (5 to 4) gives INVALID 1 and exit 1.
+
+**Runs** (`g++ -O2 -std=c++17 CPP/five_seven_direct_cover.cpp -o dc`, GCC 13.3, Linux x86-64; arguments lo hi P2 P3 EMAX RMAX certfile):
+
+| P2 P3 EMAX RMAX | roots complete | finest classes covered | fraction |
+|---|---|---|---|
+| 14 12 8 3 | 1662/2592 | 1390991049 / 1451188224 | 0.958519 |
+| 20 10 8 6 | 2052/2592 | 10307701413 / 10319560704 | 0.998851 |
+| pass 2: incomplete roots rerun at 28 10 8 7, 6 s per root | 104 of 324 finished roots complete; 216 timed out | finished roots: 330225676839 / 330225942528 | per-root maximum of both passes: 2156/2592 complete, 0.998964 overall |
+
+Control on the first 50 roots at 14 12 8: RMAX=0 (ordinary descent only) covers 0.825625, so PAIR certificates add about 14 points at RMAX=3.
+
+The 20 10 8 6 run took about 23 minutes on two processes. Its certificate trees have SHA-256 ddd4239a2c27d6f2… (indices 0–1295) and 2e83e39079c9edd0… (1296–2591). The checker reproduced both halves exactly: COVERED 5153969250 and 5153732163, PAIR leaves 408979 and 393255, ORD 28319 and 27973, INVALID 0. The gzip archive of both trees (SHA-256 d2c5e111f542f52f2c77c31944bc8f633b349b9810a0a06daecd81b4b70d41b1, 2034477 bytes) is kept with the project's supporting bytes, not in this repository.
+
+Pass 2 certificate trees: SHA-256 e28506bc928e0681681eeaf4d38f7abbbd626c6949cbf960291cd377d600a71d (concatenated in root order). The checker at P2=28, P3=10 reproduced COVERED 330225676839, ORD 128838, PAIR 1650060, INVALID 0. Gzip archive SHA-256 03040ea72840d19de22359cdba74c9bc4149e1f06b8bb0f5619144054639647d (3144489 bytes) is in project custody. The overall figure takes, per root, the better of the two independently checked partitions. The remaining 436 roots carry uncovered mass 0.0010357 of the total, almost all of it in the 216 timed-out roots.
+
+**Observations.**
+- Ternary precision beyond 3^10 changed nothing in these runs; the binding resources are binary precision and inverse word length.
+- The residue of a slow root is concentrated in one 2-adic class at a time. For root 1055 at 20 10 8 6, all 351 unresolved finest classes share their low 16 bits and their residue mod 729. That root closes completely at 28 10 8 7.
+- Not yet compared with the chained search's leaves. The covered sets of the two searches may be united, since each covered class is excluded on its own.
+
+Status: COMPUTATIONAL, PARTIAL. The cover is not complete, so no reduction of Collatz to the 343v1 implication is reproduced yet. Every covered class still depends on that implication, which is the external OPEN premise FIVE_SEVEN_COVER. Both universal goals remain OPEN.
