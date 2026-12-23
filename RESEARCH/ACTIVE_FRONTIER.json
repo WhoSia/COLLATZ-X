@@ -467,10 +467,10 @@
     {
       "id": "FIVE_SEVEN_QMODEL_BARRIER",
       "path": "BARRIERS/E98.md",
-      "blob": "9db7a9c510f0231365e4774f688b582f0fb3d450",
+      "blob": "5ae4d97423fd112cd98478e1b81c58b984eb9531",
       "status": "BARRIER",
-      "scope": "In 3x+q models the analog of the 5/7 implication and of the signed-square law fails at positive frequency: forced by the <2,3>-coset invariant for q=23,73,97 (proof), and with near-independent labels of Q,5Q,7Q in 13 multi-cycle models with <2,3> full (finite statistics below 10^6). A proof of the implication must use a property that fails in these models. No statement about actual 3x+1 labels. The summable basin defect needed by DYADIC_DENSITY_RIGIDITY is likewise non-decaying (0.30-0.59) in 3x+q models (PYTHON/qmodel_basin_defect.py).",
-      "review": "Claude 2026-12-23: PYTHON/five_seven_qmodel_labels.py ALL PASS, EVIDENCE/five_seven_qmodel_labels_2026-12-23.txt; Python only, no Rust replay; self-review only."
+      "scope": "In 3x+q models the analog of the 5/7 implication and of the signed-square law fails at positive frequency: forced by the <2,3>-coset invariant for q=23,73,97 (proof), and with near-independent labels of Q,5Q,7Q in 13 multi-cycle models with <2,3> full (finite statistics below 10^6). A proof of the implication must use a property that fails in these models. No statement about actual 3x+1 labels. Strongest form: in 3x-1 (|q|=1, consecutive integers can merge, three cycles) the 5/7 labels are near independent (lift 1.03-1.08), and the basin defect decays slowly (0.67 to 0.45, k=6..20) with stable basin shares, so summability must use a property 3x-1 lacks. Correction: q>1 models cannot merge consecutive integers, so their flat defect says nothing about 3x+1.",
+      "review": "Claude 2026-12-23: PYTHON/five_seven_qmodel_labels.py ALL PASS, EVIDENCE/five_seven_qmodel_labels_2026-12-23.txt; Python only, no Rust replay; self-review only. 2026-12-23: PYTHON/minus_one_model.py ALL PASS, EVIDENCE/minus_one_model_2026-12-23.txt."
     }
   ],
   "external_review_queue": [
