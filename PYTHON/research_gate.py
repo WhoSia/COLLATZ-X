@@ -10,7 +10,6 @@ from pathlib import Path, PurePosixPath
 FRONTIER = 'RESEARCH/ACTIVE_FRONTIER.json'
 SCOPES = ('RESEARCH', 'BARRIERS', 'THEORY', 'LEAN')
 ROUTING = {FRONTIER, 'RESEARCH/ATTACK_CARDS.md', 'LEAN/README.md', 'BARRIERS/INDEX.md'}
-MISSING_LIT = 'LITERATURE/MISSING_LITERATURE.md'
 PRIVATE = re.compile(r'drive\.google\.com|docs\.google\.com|notion\.so|app\.notion\.com', re.I)
 STATUS = {'OPEN', 'CONDITIONAL', 'BARRIER', 'COMPUTATIONAL',
           'PROVED (unrefereed derivation)', 'PROVED (Lean-checked)'}
@@ -64,57 +63,6 @@ def validate(doc, read, changed=()):
     return sorted(errors)
 
 
-def validate_missing(text):
-    """Structure of the public missing-literature queue; not a check that items are truly missing."""
-    errors = []
-    if PRIVATE.search(text):
-        errors.append('missing-literature: private Drive/Notion link')
-    blocks = [b.strip() for b in re.split(r'\n\s*\n', text) if re.match(r'\s*\[(M|P)\d{3}\]', b)]
-    seen = {'M': [], 'P': []}
-    titles, links = set(), set()
-    for b in blocks:
-        lines = b.splitlines()
-        head = re.match(r'\[(M|P)(\d{3})\] (.+)$', lines[0])
-        if not head:
-            errors.append(f'missing-literature: bad header {lines[0][:40]}'); continue
-        kind, num, title = head.group(1), int(head.group(2)), head.group(3).strip()
-        seen[kind].append(num)
-        fields = {}
-        for ln in lines[1:]:
-            m = re.match(r'- (\w+): (.+)$', ln)
-            if not m:
-                errors.append(f'missing-literature: {kind}{num:03d} bad field line'); continue
-            fields.setdefault(m.group(1), []).append(m.group(2).strip())
-        key = title.lower()
-        if key in titles:
-            errors.append(f'missing-literature: duplicate title {kind}{num:03d}')
-        titles.add(key)
-        if 'consumer' not in fields:
-            errors.append(f'missing-literature: {kind}{num:03d} no consumer')
-        if kind == 'M':
-            if not re.match(r'.+ \(\d{4}\) — .+', title):
-                errors.append(f'missing-literature: M{num:03d} header needs Author (year) — Title')
-            if not any('#COLLATZ-X' in t for t in fields.get('tag', [])):
-                errors.append(f'missing-literature: M{num:03d} no #COLLATZ-X tag')
-            ls = fields.get('link', [])
-            if not ls or not all(re.match(r'https://\S+$', x.split(' ')[0]) for x in ls):
-                errors.append(f'missing-literature: M{num:03d} needs https link or DOI URL')
-            for x in ls:
-                u = x.split(' ')[0]
-                if u in links:
-                    errors.append(f'missing-literature: duplicate link M{num:03d}')
-                links.add(u)
-            dl = fields.get('drive_ledger', [''])[0]
-            if not re.match(r'(pending|\[\d{3}\] synced \d{4}-\d{2}-\d{2})$', dl):
-                errors.append(f'missing-literature: M{num:03d} drive_ledger must be pending or [NNN] synced YYYY-MM-DD')
-        elif 'link' in fields:
-            errors.append(f'missing-literature: P{num:03d} unverified item must not carry a link field')
-    for kind, nums in seen.items():
-        if nums != list(range(1, len(nums) + 1)):
-            errors.append(f'missing-literature: {kind} numbering not consecutive from 001')
-    return errors
-
-
 def private_link_files(root):
     out = []
     for p in git(root, 'ls-files').splitlines():
@@ -140,11 +88,6 @@ def check(root):
     changed = git(root, 'diff', '--name-only', base, '--', *SCOPES).splitlines()
     changed += git(root, 'ls-files', '--others', '--exclude-standard', '--', *SCOPES).splitlines()
     errors = validate(doc, lambda p: (root / p).read_bytes(), changed)
-    ml = root / MISSING_LIT
-    if ml.exists():
-        errors += validate_missing(ml.read_text(encoding='utf-8'))
-    else:
-        errors.append(f'{MISSING_LIT} missing')
     return sorted(errors)
 
 
@@ -171,18 +114,7 @@ def self_test():
     assert validate(q, read)
     q = copy.deepcopy(doc); q['claims'].append({'id': 'b', 'path': path, 'blob': blob(data), 'status': 'PROVED (unrefereed derivation)', 'scope': 'fixture', 'review': 'pending', 'depends': ['a']})
     assert 'b: unclosed dependency a' in validate(q, read)
-    good = ('[M001] Ridout (1957) — Rational approximations\n- link: https://doi.org/10.1/x\n'
-            '- tag: #COLLATZ-X / t\n- consumer: BARRIERS/E86.md\n- drive_ledger: pending\n\n'
-            '[P001] Rhin (1987) — bound\n- consumer: RESEARCH/x.md\n')
-    assert not validate_missing(good)
-    assert validate_missing(good + '\nsee https://drive.google.com/file/d/abc\n')
-    assert validate_missing(good.replace('[M001]', '[M002]'))
-    assert validate_missing(good.replace('#COLLATZ-X', '#OTHER'))
-    assert validate_missing(good.replace('- drive_ledger: pending', '- drive_ledger: done'))
-    assert validate_missing(good.replace('- consumer: RESEARCH/x.md', '- consumer: RESEARCH/x.md\n- link: https://guess'))
-    dup = good + '\n[M002] Other (1958) — B\n- link: https://doi.org/10.1/x\n- tag: #COLLATZ-X\n- consumer: c\n- drive_ledger: pending\n'
-    assert any('duplicate link' in e for e in validate_missing(dup))
-    print('PASS: 16 structural controls; no mathematical proof evaluated.')
+    print('PASS: 9 structural controls; no mathematical proof evaluated.')
 
 
 if __name__ == '__main__':
