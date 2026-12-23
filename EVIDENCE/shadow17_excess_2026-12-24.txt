@@ -1,0 +1,88 @@
+Shadow17 every-excess receipt, Claude, 2026-12-24 (KST). Local cloud container, rustc 1.97.0, Python 3.13.18.
+Sources (sha256):
+cac4c55e582df6d40532785b683c2ee21e4175f818956692aa83e7623798d380  RUST/shadow17_excess.rs
+bd378ea2ccfa99cb30ee4e2ba78132ed44120d4345954ffe9224fa78faaea6ef  PYTHON/shadow17_excess_oracle.py
+
+$ rustc --edition=2021 -O RUST/shadow17_excess.rs -o /tmp/sx && /tmp/sx --self-test
+shadow17_excess self-test passed
+$ python3 -I PYTHON/shadow17_excess_oracle.py --self-test
+oracle self-test passed
+
+$ /tmp/sx 13 1000000000   (k unbounded)
+d=1 classes_mod_3^d=1 uncovered_units=1/2 fraction=0.5000 max_threshold=34.000
+d=2 classes_mod_3^d=3 uncovered_units=2/6 fraction=0.3333 max_threshold=136.000
+d=3 classes_mod_3^d=4 uncovered_units=6/18 fraction=0.3333 max_threshold=24.727
+d=4 classes_mod_3^d=15 uncovered_units=17/54 fraction=0.3148 max_threshold=64.000
+d=5 classes_mod_3^d=21 uncovered_units=51/162 fraction=0.3148 max_threshold=18.922
+d=6 classes_mod_3^d=83 uncovered_units=150/486 fraction=0.3086 max_threshold=40.111
+d=7 classes_mod_3^d=318 uncovered_units=437/1458 fraction=0.2997 max_threshold=250.475
+d=8 classes_mod_3^d=482 uncovered_units=1311/4374 fraction=0.2997 max_threshold=28.248
+d=9 classes_mod_3^d=1895 uncovered_units=3882/13122 fraction=0.2958 max_threshold=84.428
+d=10 classes_mod_3^d=2880 uncovered_units=11646/39366 fraction=0.2958 max_threshold=21.196
+d=11 classes_mod_3^d=11527 uncovered_units=34696/118098 fraction=0.2938 max_threshold=48.361
+d=12 classes_mod_3^d=45250 uncovered_units=102850/354294 fraction=0.2903 max_threshold=1246.036
+d=13 classes_mod_3^d=71225 uncovered_units=308550/1062882 fraction=0.2903 max_threshold=32.663
+h=0 admissible=1 max_first_i=Some(0)
+h=1 admissible=2 max_first_i=Some(6)
+h=2 admissible=3 max_first_i=Some(6)
+h=3 admissible=4 max_first_i=Some(6)
+h=4 admissible=7 max_first_i=Some(17)
+h=5 admissible=15 max_first_i=Some(50)
+h=6 admissible=32 max_first_i=Some(61)
+h=7 admissible=66 max_first_i=Some(72)
+h=8 admissible=128 max_first_i=Some(72)
+h=9 admissible=252 max_first_i=Some(94)
+h=10 admissible=483 max_first_i=Some(127)
+h=11 admissible=931 max_first_i=Some(127)
+h=12 admissible=1812 max_first_i=Some(144)
+h=13 admissible=3612 max_first_i=Some(155)
+h=14 admissible=7099 max_first_i=Some(166)
+h=15 admissible=13950 max_first_i=Some(177)
+h=16 admissible=27293 max_first_i=Some(199)
+h=17 admissible=53452 max_first_i=Some(237)
+h=18 admissible=104715 max_first_i=Some(248)
+h=19 admissible=205017 max_first_i=Some(325)
+h=20 admissible=402012 max_first_i=Some(325)
+
+$ /tmp/sx 13 25
+d=1 classes_mod_3^d=1 uncovered_units=1/2 fraction=0.5000 max_threshold=34.000
+d=2 classes_mod_3^d=3 uncovered_units=2/6 fraction=0.3333 max_threshold=136.000
+d=3 classes_mod_3^d=4 uncovered_units=6/18 fraction=0.3333 max_threshold=24.727
+d=4 classes_mod_3^d=15 uncovered_units=17/54 fraction=0.3148 max_threshold=64.000
+d=5 classes_mod_3^d=21 uncovered_units=51/162 fraction=0.3148 max_threshold=18.922
+d=6 classes_mod_3^d=83 uncovered_units=150/486 fraction=0.3086 max_threshold=40.111
+d=7 classes_mod_3^d=318 uncovered_units=437/1458 fraction=0.2997 max_threshold=250.475
+d=8 classes_mod_3^d=482 uncovered_units=1311/4374 fraction=0.2997 max_threshold=28.248
+d=9 classes_mod_3^d=1894 uncovered_units=3882/13122 fraction=0.2958 max_threshold=84.428
+d=10 classes_mod_3^d=2879 uncovered_units=11646/39366 fraction=0.2958 max_threshold=21.196
+d=11 classes_mod_3^d=11512 uncovered_units=34696/118098 fraction=0.2938 max_threshold=48.361
+d=12 classes_mod_3^d=45104 uncovered_units=102861/354294 fraction=0.2903 max_threshold=1246.036
+d=13 classes_mod_3^d=71056 uncovered_units=308583/1062882 fraction=0.2903 max_threshold=32.663
+
+$ python3 -I PYTHON/shadow17_excess_oracle.py 9 25 30 60 > or.txt; awk '{print $1,$2}' or.txt | /tmp/sx --classify 9 25 > pred.txt; diff
+240 starts, 0 differences. Least excess distribution:  120 1; 42 2; 6 4; 2 6; 2 7; 68 >9;
+Negative control (u shifted by one before classifying): 209 of 240 differ.
+
+$ /tmp/sx --virtual 1000 | tail -1
+never_covered count=186 list=[7, 16, 19, 25, 28, 37, 43, 52, 64, 70, 73, 79, 82, 88, 97, 100, 109, 115, 118, 124, 127, 133, 142, 145, 151, 160, 163, 169, 178, 181, 187, 190, 196, 199, 208, 214, 217, 223, 226, 232, 235, 241, 250, 259, 262, 268, 271, 277, 280, 286, 289, 295, 298, 304, 307, 313, 316, 322, 331, 340, 343, 349, 352, 358, 361, 367, 370, 376, 379, 385, 388, 394, 397, 403, 406, 412, 421, 424, 430, 439, 442, 448, 451, 457, 460, 466, 469, 475, 478, 484, 487, 493, 502, 505, 514, 520, 523, 529, 532, 541, 547, 550, 556, 559, 565, 568, 574, 583, 586, 595, 601, 610, 613, 619, 622, 628, 631, 640, 646, 649, 655, 664, 667, 676, 682, 685, 691, 694, 700, 703, 709, 712, 718, 721, 727, 736, 745, 748, 754, 757, 763, 766, 772, 775, 781, 784, 790, 793, 799, 802, 808, 811, 817, 826, 829, 835, 838, 844, 847, 853, 856, 862, 865, 871, 874, 880, 889, 892, 898, 907, 910, 916, 925, 928, 934, 937, 943, 946, 952, 955, 961, 964, 970, 979, 988, 997]
+Witness lines (first 15 of 479):
+q=4 first_level=2 witness z'=3 L=2 h=1 v=34 i=0
+q=5 first_level=1 witness z'=3 L=1 h=0 v=17 i=0
+q=8 first_level=1 witness z'=5 L=1 h=0 v=17 i=0
+q=10 first_level=4 witness z'=7 L=5 h=1 v=34 i=0
+q=11 first_level=1 witness z'=7 L=1 h=0 v=17 i=0
+q=13 first_level=2 witness z'=11 L=2 h=1 v=34 i=0
+q=14 first_level=1 witness z'=9 L=1 h=0 v=17 i=0
+q=17 first_level=1 witness z'=11 L=1 h=0 v=17 i=0
+q=20 first_level=1 witness z'=13 L=1 h=0 v=17 i=0
+q=22 first_level=2 witness z'=19 L=2 h=1 v=34 i=0
+q=23 first_level=1 witness z'=15 L=1 h=0 v=17 i=0
+q=26 first_level=1 witness z'=17 L=1 h=0 v=17 i=0
+q=29 first_level=1 witness z'=19 L=1 h=0 v=17 i=0
+q=31 first_level=2 witness z'=27 L=2 h=1 v=34 i=0
+q=32 first_level=1 witness z'=21 L=1 h=0 v=17 i=0
+Deepest first levels: q=61 level 33, q=46 level 35 (see --virtual output).
+
+Python implementation of Lemma V (scratch, explore.match) gives the same never-covered list for q<200 and agrees with '/tmp/sx --residues 13 1000000000' on all 131 units in [4,199] at levels <=13.
+Explicit instances (oracle, cap D): 2^25*22746-17 (=7 mod 3^10): none <=10; 2^25*46038-17 (=16 mod 3^10): none <=10; 2^25*54-17: least excess 4.
+Not run: Lean (no local toolchain); CI receipt pending.
