@@ -47,3 +47,15 @@ Entry main 861d753. The original search at 715870b was interrupted after roughly
 Source SHA256 494f174ddcf2b71b97122afa7b25ab443b669044b15f19b3088864f7d33f45de and 50e6327cd04e3d9391ce4c64875499de313f3028735e32ce9d10b9f8a33f39ce respectively. Both checks correctly exit 1 for incomplete coverage. With 100000 pair-node budget per root, 2592 roots enumerated, 2241 complete, 12627 successful leaves, 1310016894 finest classes covered and 141171330 unresolved. With 10000, 2218 complete, 3718 leaves and 1281617856 covered. The bad counter counts explicit terminal failures only. Budget exhaustion can skip whole subtrees, so bad=0 is insufficient. Per-root and per-depth sums agreed. Removing one root line failed the Python check. This audits counts only. No full second implementation or Lean check.
 
 The one-arm restriction above remains conditional on completeness. No conclusion about uncovered trajectories follows. A useful next algorithm is to extract the least binary and ternary precision actually required by a successful path and reuse that path across other roots, with a separate certificate checker. Avoid an unbounded rerun of nested searches. Both global obligations OPEN.
+
+## Independent Claude audit of the progression and the 51/95 constants (2026-12-23)
+
+Scope: the hand-checkable progression and the arithmetic constants of the restricted witness. GPT authored the search, the cover and the derivation. Claude wrote the checker below without reading PYTHON/five_seven_progression.py or the C++ source.
+
+`python3 -I PYTHON/five_seven_progression_audit.py` (SHA-256 4f273e8ebc57e6c0dcee30ecb9a4f270625e60c89091145003d2e36c98d423e8, stdlib) prints ALL PASS.
+- It tracks every value as a+b k, k>=0 the progression index, and requires b even at every forward step. This proves that the parities, hence the identities, hold for the whole progression n=576671+746496k, not only for sampled k.
+- Checked: q=(32768n-3433)/243 is an integral unit, T^15(q)=n (inverse word (5,1,3,3,3), 15 shortcuts), T^19(5q)=(15n-1)/16 and T^25(7q)=(567n-41)/1024 are integral units below n.
+- Integer replays at 286 values of k agree. Negative control: n0+1 makes 243 not divide 32768n-3433.
+- Constants: 3^62 < 5*2^96 holds and fails with 2^95; the largest r with 5*2^r <= (3/2)^62 is 33, so d+r <= 95; the finest-class mass 2592*15552^(-1)*2^14*3^12 = 1451188224 and the coverage 0.90272 match.
+
+Verdict: the progression descent is correct as stated. Under the 343v1 implication it removes that whole class from minimal counterexample candidates. The 51/95 constants are correct given d<=62. Not audited: the ternary digit count behind d<=62, the soundness of the C++ search, and the completeness of the cover. The restricted implication stays conditional on completeness. This audit is independent of GPT's code but is one assistant's check, not a referee report. Both universal goals remain OPEN.
