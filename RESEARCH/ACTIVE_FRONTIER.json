@@ -145,7 +145,7 @@
       "blob": "d00062f5135d2c3ee23b741a431ad1cad2f14648",
       "status": "OPEN",
       "scope": "Reported equivalence of universal Collatz with R(5q)=R(7q)=1 => R(q)=1 on odd units.",
-      "review": "Held 343 main manuscript §§1–4 read, explicit cofactor replayed on 100 CRT lifts; full cover not independently replayed."
+      "review": "Held 343 main manuscript §§1–4 read, explicit cofactor replayed on 100 CRT lifts; full cover not independently replayed. 2026-12-23: supplement cover replayed completely, see FIVE_SEVEN_SI_REPLAY; the implication itself remains OPEN and is equivalent to Collatz."
     },
     {
       "id": "BLOCK_374",
@@ -443,23 +443,31 @@
     {
       "id": "FIVE_SEVEN_ADAPTIVE",
       "path": "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
-      "blob": "2b56240a3e4def5cda13c8b2759bb1ae36e3e293",
+      "blob": "8ed3f6bea2a1e4d7f5c67ab0e33cad7f9a9755db",
       "status": "COMPUTATIONAL",
       "scope": "Partial alternative 343v1 cover. One-arm 51/95 meeting criterion requires completeness, still OPEN.",
-      "review": "2241/2592 roots closed, 141171330 finest classes unverified. Python mass and selected affine checks only. No Lean. Independent Claude audit 2026-12-23: progression 576671 mod 746496 verified for all k by affine parity tracking (PYTHON/five_seven_progression_audit.py), 51/95 constants checked; d<=62 digit count, C++ soundness and completeness not audited."
+      "review": "2241/2592 roots closed, 141171330 finest classes unverified. Python mass and selected affine checks only. No Lean. Independent Claude audit 2026-12-23: progression 576671 mod 746496 verified for all k by affine parity tracking (PYTHON/five_seven_progression_audit.py), 51/95 constants checked; d<=62 digit count, C++ soundness and completeness not audited. Superseded 2026-12-23 by FIVE_SEVEN_SI_REPLAY (complete supplement cover); do not extend."
     },
     {
       "id": "FIVE_SEVEN_DIRECT",
       "path": "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
-      "blob": "2b56240a3e4def5cda13c8b2759bb1ae36e3e293",
+      "blob": "8ed3f6bea2a1e4d7f5c67ab0e33cad7f9a9755db",
       "status": "COMPUTATIONAL",
       "scope": "Second, independent partial 343v1 cover with direct two-arm certificates only: 2156/2592 roots complete, 99.896% of the finest classes excluded as least failing units under the 343v1 implication. Partial; no reduction reproduced; depends on FIVE_SEVEN_COVER premise for every PAIR leaf.",
-      "review": "Claude 2026-12-23: CPP/five_seven_direct_cover.cpp search, all emitted certificate trees replayed exactly by PYTHON/five_seven_cert_check.py (INVALID 0; partition rebuilt by the checker; two corruption controls fail). Not compared leaf-by-leaf with FIVE_SEVEN_ADAPTIVE. Self-review only."
+      "review": "Claude 2026-12-23: CPP/five_seven_direct_cover.cpp search, all emitted certificate trees replayed exactly by PYTHON/five_seven_cert_check.py (INVALID 0; partition rebuilt by the checker; two corruption controls fail). Not compared leaf-by-leaf with FIVE_SEVEN_ADAPTIVE. Self-review only. Superseded 2026-12-23 by FIVE_SEVEN_SI_REPLAY (complete supplement cover); do not extend."
+    },
+    {
+      "id": "FIVE_SEVEN_SI_REPLAY",
+      "path": "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
+      "blob": "8ed3f6bea2a1e4d7f5c67ab0e33cad7f9a9755db",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Finite replay of the complete 343v1 supplement cover: if R(5Q)=R(7Q)=1 => R(Q)=1 for all positive odd units Q, every positive integer reaches 1; equivalently a failing Collatz gives, for the least failing unit N, a failing odd unit Q with N<=Q<3448209N and R(5Q)=R(7Q)=1. Equivalent reformulation only; the implication is OPEN.",
+      "review": "Claude 2026-12-23: authors' checker run; independent PYTHON/five_seven_si_check.py and RUST/five_seven_si_replay.rs (different coarse algorithms) both pass with 106703 parents and 503738 leaves and reject four corrupted copies; EVIDENCE/five_seven_si_replay_2026-12-23.txt. Data in project custody, not CI-replayed. Self-review of Claude's soundness argument only."
     }
   ],
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "5/7: two independent partial covers now exist (FIVE_SEVEN_ADAPTIVE chained, 90.3%; FIVE_SEVEN_DIRECT direct two-arm with checked certificates, 99.896%, 436 roots open, residue concentrated in single 2-adic classes). Next: run the 436 open roots with adaptive binary precision (no global P2 cap) and a per-class search budget, adding chained arm certificates to the checker; then union with the chained cover. 5/7: extract minimal precision per successful affine path, independently verify reusable certificates and cover the unresolved residue sets. Do not repeat the unbounded chained search. The 51/95 restriction depends on completing this grammar. Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): NEAR_CHRISTOFFEL_K2 (Ellison + exhaustive Rust) and NEAR_CHRISTOFFEL_GROWING (Rhin; k up to about n/(29 log2 n)) stand; under Rhin every shift has s(h) >= n/(14.3 log2 n + 1.585 d + 11.28). Mechanism is classical and shared with Armstrong and rStation 216v1. Open case: not only words with d a positive fraction of n; BOUNDED_DISC_SHORT_RUN_BARRIER (2026-12-23) gives words with d<2 and g_h<6 log2 n+12 at every shift, so size localization plus premise R cannot exclude bounded discrepancy. Bound-m-above test for bounded discrepancy stopped 2026-12-23 (BOUNDED_DISC_SCALE_PINNING): upper bounds on m are integer-blind. Remaining cycle obligation: an integer-only lower bound on m superpolynomial in n, or a cancellation estimate for B(w) mod (2^n-3^u) over bounded-discrepancy rotation-coded families (size about 2^(0.65n) for d<2, far below D). No such estimate is in hand; prefer a divergence-side pivot next; reject further restricted-family exclusions unless they change that.",
+  "next_test": "5/7: the cover question is settled by FIVE_SEVEN_SI_REPLAY (complete supplement cover replayed by two independent checkers); stop all cover searches, including the 436 open roots. What remains on this line is the elementary implication itself, equivalent to Collatz; use only its localized form (failing Q in [N, 3448209N) with 5Q, 7Q convergent) and only with a mechanism that uses positive-integer convergence. Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): NEAR_CHRISTOFFEL_K2 (Ellison + exhaustive Rust) and NEAR_CHRISTOFFEL_GROWING (Rhin; k up to about n/(29 log2 n)) stand; under Rhin every shift has s(h) >= n/(14.3 log2 n + 1.585 d + 11.28). Mechanism is classical and shared with Armstrong and rStation 216v1. Open case: not only words with d a positive fraction of n; BOUNDED_DISC_SHORT_RUN_BARRIER (2026-12-23) gives words with d<2 and g_h<6 log2 n+12 at every shift, so size localization plus premise R cannot exclude bounded discrepancy. Bound-m-above test for bounded discrepancy stopped 2026-12-23 (BOUNDED_DISC_SCALE_PINNING): upper bounds on m are integer-blind. Remaining cycle obligation: an integer-only lower bound on m superpolynomial in n, or a cancellation estimate for B(w) mod (2^n-3^u) over bounded-discrepancy rotation-coded families (size about 2^(0.65n) for d<2, far below D). No such estimate is in hand; prefer a divergence-side pivot next; reject further restricted-family exclusions unless they change that.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
