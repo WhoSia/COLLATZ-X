@@ -207,3 +207,32 @@ Negative controls: the Christoffel word itself has g_h = n - 2 at h = u^(-1) mod
 `RUST/bounded_discrepancy_short_runs.rs` (SHA-256 d51206cef5e56e8939cac393f60cca2ae69e7bf4dd64c4ec48d63cf3634c0cfe, std only) rebuilds the same words, computes u by exact big-integer comparison, the exact n*d, and every g_h by a direct byte scan rather than bit masks. Local rustc 1.97.0 prints the same u, n*d, maximum g_h and argmax h for all six cases and `CASES 6 FAIL 0`.
 
 **Consequence.** Neither size localization (Lemma A, Corollary C) nor premise R separates bounded-discrepancy words from random-like ones. The open case of the cycle branch is not "d a positive fraction of n": it contains words with d < 2. Corollary C shows these would have log2(M/m) <= 1.585 d + 1 < 4.2, so the missing ingredient is an arithmetic use of D | B(w) beyond the size of rotation differences, for instance one that bounds m in terms of n for cycles with nearly constant height. This is a statement about the criterion only. Both universal goals remain OPEN. Assessment: L 0.8, P 0.1, G 0.6, V 0.6.
+
+## Scale pinning for bounded discrepancy: the upper-bound-on-m test is blocked (Claude, 2026-12-23)
+
+Test. For cycles of bounded discrepancy d, use D | B(w) arithmetically to bound m above in terms of n.
+
+**Proposition (pinning, PROVED (unrefereed derivation)).** Let Lambda = n ln 2 - u ln 3 and K = 2*3^d. Every positive cycle of the real maps x -> (3x+1)/2, x -> x/2 with parity word w satisfies
+
+    u ln(1 + 1/(3M)) <= Lambda <= u/(3m),   M/m <= K,
+
+so u/(3K Lambda) (1 - O(Lambda)) <= m <= u/(3 Lambda). Proof: the product identity 2^n/3^u = prod over odd elements of (1 + 1/(3x)) and Corollary C, neither of which uses integrality. ∎
+
+Consequences.
+1. m is pinned to the scale u/(3 Lambda) within a factor K. With E49 (m > 2^71) a bounded-discrepancy cycle needs Lambda < u/(3*2^71), the classical Eliahou-type condition, which holds for every cycle.
+2. Integer-free upper bounds on m depend only on Lambda, and the rational cycle points B(rot_j w)/D of every word satisfy them. Any upper bound on m that comes only from the size of Lambda, of rotation differences or of agreement runs therefore cannot separate integer cycles from rational ones. A contradiction needs an integer-only lower bound on m.
+3. Integer-only facts in hand are weak:
+   - x >= 1 and distinctness give m >= 2(u-1)/(K-1), hence Lambda <= (K-1)u/(6(u-1)). This is non-vacuous only for d < 1.214 (K < 1 + 6 ln 3).
+   - Window distinctness is the all-shift agreement bound, which the barrier words of the previous section pass.
+   - The mod-3 restriction removes a constant factor.
+4. Under premise R, every cycle has m <= u/(3 Lambda) = O(n^14.3). An integer-only lower bound m >= C K n^(14.3+epsilon) for bounded-d cycles would therefore exclude them for large n. No such bound is known outside computation. Barina's 2^71 is a constant, not a function of n.
+
+Heuristic only, not a proof: the words of length n=2003 with u=1263 whose scaled prefix deviation n S(i) - iu stays in (-2n, 0] number about 2^(0.648 n), and about 2^(0.802 n) for (-3n, 0]. That is 2^705 and 2^396 below D. If B(w) mod D behaved like a random residue, bounded-discrepancy cycles would be absent with an exponential margin. Turning this into a theorem needs an equidistribution or exponential-sum bound for B(w) mod (2^n - 3^u) over these rotation-coded families. The bound must be strong enough to beat the family size, roughly a saving of D^(0.65) for d<2, which is beyond any known digit-problem technique. This is the precise remaining obligation for the bounded-discrepancy cycle case.
+
+**Controls.** `python3 -I PYTHON/bounded_discrepancy_scale_pinning.py` (SHA-256 41371e73986938b7406019fc88300bbd65167e4743112204b46a6b6ec539f10a, stdlib, under 1 s) prints TOTAL 202 FAIL 0.
+- S1: the rational cycle points of the n = 601, 1009, 2003 barrier words are non-integral, positive, and satisfy the pinning with log2 m ≈ 7.6–8.6 and log2(M/m) = 2.17.
+- S2: positive control on 45 primitive positive cycles of 3x+q, with q <= 31 and starts <= 3000, using the q-analogue u ln(1+q/(3M)) <= Lambda <= qu/(3m).
+- S3: the distinctness range d < 1.214.
+- H1: the exact band counts.
+
+Verdict: the test fails at a specific point. Upper bounds on m for bounded-d cycles are integer-blind, and the missing ingredient is an integer-only lower bound on m superpolynomial in n, or equivalently a cancellation estimate for B(w) mod D over bounded-discrepancy families. Stop this test. It reopens only with such an estimate, even a finite-n one, that is not satisfied by rational points. Both universal goals remain OPEN. Assessment: L 0.8, P 0.1, G 0.5, V 0.6.

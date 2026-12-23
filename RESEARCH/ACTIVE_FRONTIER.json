@@ -369,7 +369,7 @@
     {
       "id": "ROT_LOCALIZATION",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "21edcf0afd83a42333e74c59decddaa20854b2d6",
+      "blob": "764792c1acb5f5c6a246dcdfcc065512732d8280",
       "status": "PROVED (unrefereed derivation)",
       "scope": "If D|B(w), every shift h has D <= |strip(B(rot_(m+h)w)-B(rot_m w))| <= sigma_h 3^d 2^sigma_h (sigma_h = n minus the longest agreement run). Generalizes E77; variant of the classical periodic-factor bound; necessary condition only.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -378,7 +378,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_K2",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "21edcf0afd83a42333e74c59decddaa20854b2d6",
+      "blob": "764792c1acb5f5c6a246dcdfcc065512732d8280",
       "status": "CONDITIONAL",
       "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n: n>=276 via cited Ellison 1971 Thm 3; n<=275 by exhaustive exact Rust check (43513862 words, only the trivial n=2 hits), no E49 premise. k=3 by this route not proved.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only. 2026-12-23: RUST/near_christoffel_exhaustive.rs (SHA-256 02bf83a6...) local rustc 1.97.0, hits=3 (trivial n=2 only); per-n counts and residue XOR folds match the Python enumeration for n<=30; pinned 1.85.1 CI replay added. Pinned rustc 1.85.1 replay passed in Actions run 51109954849, Rust job 157827372621.",
@@ -389,7 +389,7 @@
     {
       "id": "AGREEMENT_RUN_BOUND",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "21edcf0afd83a42333e74c59decddaa20854b2d6",
+      "blob": "764792c1acb5f5c6a246dcdfcc065512732d8280",
       "status": "CONDITIONAL",
       "scope": "Given E49: every shift has longest agreement run g_h <= log2 M + 1.585 d + 4, so s(h) >= n/(g_h+1); with log2 m=O(log n) and d=O(log n) this would give s(h) >= n/O(log n). No cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -400,7 +400,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_GROWING",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "21edcf0afd83a42333e74c59decddaa20854b2d6",
+      "blob": "764792c1acb5f5c6a246dcdfcc065512732d8280",
       "status": "CONDITIONAL",
       "scope": "Under Rhin's effective bound (premise R, cited via Simons-de Weger Lemma 12): every shift of a nontrivial positive cycle word has agreement run g_h <= 14.3 log2 n + 1.585 d + 10.28, and a Christoffel conjugate with k disjoint transpositions is excluded once (2k+1)(14.3 log2 n + 17.04) < n (k up to about n/(29 log2 n)). Restricted class; no unrestricted cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rhin_localization_threshold.py 8027 checks, 0 failures (premise consistency n<=4000, arc step and direct exclusions at n=601,1009,2003, negative control); self-review only.",
@@ -421,10 +421,21 @@
     {
       "id": "BOUNDED_DISC_SHORT_RUN_BARRIER",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "21edcf0afd83a42333e74c59decddaa20854b2d6",
+      "blob": "764792c1acb5f5c6a246dcdfcc065512732d8280",
       "status": "PROVED (unrefereed derivation)",
       "scope": "For n>=170 and n/2<=u<n log_3 2 there are primitive words of slope u/n with cyclic discrepancy d<2 and g_h<6 log2 n+12 at every shift (random swaps of the isolated 10 pairs of the Christoffel word, union bound). They pass the premise-R agreement-run test, so Lemma A, Corollary C and Rhin cannot exclude bounded-discrepancy words. About the criterion only; no cycle excluded or constructed. The comparison with premise R is informational; the construction itself is unconditional.",
       "review": "Claude derivation 2026-12-23; PYTHON/bounded_discrepancy_short_runs.py 49 exact checks, 0 failures, two negative controls; RUST/bounded_discrepancy_short_runs.rs independent byte-scan replay (local rustc 1.97.0) matches all six cases; self-review only.",
+      "depends": [
+        "ROT_LOCALIZATION"
+      ]
+    },
+    {
+      "id": "BOUNDED_DISC_SCALE_PINNING",
+      "path": "RESEARCH/ROTATION_LOCALIZATION.md",
+      "blob": "764792c1acb5f5c6a246dcdfcc065512732d8280",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "Every positive real cycle with parity word of discrepancy d has u ln(1+1/(3M)) <= Lambda <= u/(3m) and M/m <= 2*3^d, so m is pinned to u/(3 Lambda) within 2*3^d; rational cycle points satisfy the same, hence integer-free upper bounds on m cannot separate integer cycles. Integer-only lower bounds in hand (distinctness) bite only for d<1.214. Barrier for the bound-m-above test; no cycle excluded.",
+      "review": "Claude derivation 2026-12-23; PYTHON/bounded_discrepancy_scale_pinning.py 202 exact checks, 0 failures (rational points of barrier words, 45 real 3x+q cycles as positive controls); heuristic band counts labelled as such; self-review only.",
       "depends": [
         "ROT_LOCALIZATION"
       ]
@@ -433,6 +444,6 @@
   "external_review_queue": [
     "MAZUR_P"
   ],
-  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): NEAR_CHRISTOFFEL_K2 (Ellison + exhaustive Rust) and NEAR_CHRISTOFFEL_GROWING (Rhin; k up to about n/(29 log2 n)) stand; under Rhin every shift has s(h) >= n/(14.3 log2 n + 1.585 d + 11.28). Mechanism is classical and shared with Armstrong and rStation 216v1. Open case: not only words with d a positive fraction of n; BOUNDED_DISC_SHORT_RUN_BARRIER (2026-12-23) gives words with d<2 and g_h<6 log2 n+12 at every shift, so size localization plus premise R cannot exclude bounded discrepancy. Next decisive cycle test: an arithmetic use of D | B(w) beyond rotation-difference size, first for cycles of bounded discrepancy (log2(M/m)<4.2 by Corollary C), e.g. an upper bound on m in terms of n there; bounding d alone is insufficient; reject further restricted-family exclusions unless they change that.",
+  "next_test": "Occupation (divergence) and ALL_SHIFT (cycles) routes are both stopped; Q reduces to bounded average dyadic recurrence V_j of a divergent orbit, with only exponential packing known. Pivot to a substantively different mechanism: the earlier-listed genuine positive-integer nonproportional variable-depth 5/7 competitor (RESEARCH/FIRST_DEEPER_EXIT_COMPETITOR.md lineage), or a cycle-side use of the integrality condition (2^n-3^u) | sum 3^(u-1-k)2^(A_k) that bounds some s(h) above. Read the relevant attack card before choosing. Both goals OPEN; MAZUR_P sole external review. Cycle branch (separate): NEAR_CHRISTOFFEL_K2 (Ellison + exhaustive Rust) and NEAR_CHRISTOFFEL_GROWING (Rhin; k up to about n/(29 log2 n)) stand; under Rhin every shift has s(h) >= n/(14.3 log2 n + 1.585 d + 11.28). Mechanism is classical and shared with Armstrong and rStation 216v1. Open case: not only words with d a positive fraction of n; BOUNDED_DISC_SHORT_RUN_BARRIER (2026-12-23) gives words with d<2 and g_h<6 log2 n+12 at every shift, so size localization plus premise R cannot exclude bounded discrepancy. Bound-m-above test for bounded discrepancy stopped 2026-12-23 (BOUNDED_DISC_SCALE_PINNING): upper bounds on m are integer-blind. Remaining cycle obligation: an integer-only lower bound on m superpolynomial in n, or a cancellation estimate for B(w) mod (2^n-3^u) over bounded-discrepancy rotation-coded families (size about 2^(0.65n) for d<2, far below D). No such estimate is in hand; prefer a divergence-side pivot next; reject further restricted-family exclusions unless they change that.",
   "stop_rule": "Stop or switch branches when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence. Never report structural validation as mathematical proof."
 }
