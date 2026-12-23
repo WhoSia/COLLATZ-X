@@ -467,9 +467,9 @@
     {
       "id": "FIVE_SEVEN_QMODEL_BARRIER",
       "path": "BARRIERS/E98.md",
-      "blob": "f92a65403b0d0e126d5b023f3b18b84506dc9c06",
+      "blob": "9db7a9c510f0231365e4774f688b582f0fb3d450",
       "status": "BARRIER",
-      "scope": "In 3x+q models the analog of the 5/7 implication and of the signed-square law fails at positive frequency: forced by the <2,3>-coset invariant for q=23,73,97 (proof), and with near-independent labels of Q,5Q,7Q in 13 multi-cycle models with <2,3> full (finite statistics below 10^6). A proof of the implication must use a property that fails in these models. No statement about actual 3x+1 labels.",
+      "scope": "In 3x+q models the analog of the 5/7 implication and of the signed-square law fails at positive frequency: forced by the <2,3>-coset invariant for q=23,73,97 (proof), and with near-independent labels of Q,5Q,7Q in 13 multi-cycle models with <2,3> full (finite statistics below 10^6). A proof of the implication must use a property that fails in these models. No statement about actual 3x+1 labels. The summable basin defect needed by DYADIC_DENSITY_RIGIDITY is likewise non-decaying (0.30-0.59) in 3x+q models (PYTHON/qmodel_basin_defect.py).",
       "review": "Claude 2026-12-23: PYTHON/five_seven_qmodel_labels.py ALL PASS, EVIDENCE/five_seven_qmodel_labels_2026-12-23.txt; Python only, no Rust replay; self-review only."
     }
   ],
