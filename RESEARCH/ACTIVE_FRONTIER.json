@@ -330,7 +330,7 @@
     {
       "id": "OCC_POST_UPPER",
       "path": "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
-      "blob": "f01ec6038b152e1ca18d7d8627fd3f54a35caec2",
+      "blob": "bc24a71a527a32b141000f1db3a4f5b69c0d21b9",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Post_M(R)<=H_X(1) max_{y<=M} J_y(R); valuation-word data alone cannot give J_u(R)=O(log R) (2-adic superlinear-occupation words).",
       "review": "Claude derivation 2026-12-22; PYTHON/occupation_per_orbit.py 116722 exact checks, 0 failures; self-review only."
@@ -338,7 +338,7 @@
     {
       "id": "OCC_PER_ORBIT_EQUIV",
       "path": "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
-      "blob": "f01ec6038b152e1ca18d7d8627fd3f54a35caec2",
+      "blob": "bc24a71a527a32b141000f1db3a4f5b69c0d21b9",
       "status": "CONDITIONAL",
       "scope": "Post-floor O(log R) for every floor is equivalent to every odd orbit having O(log R) states below R; an equivalence, stops the decomposition branch.",
       "review": "Claude derivation 2026-12-22 reusing the Theorem 30 mechanism; independent review pending.",
