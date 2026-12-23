@@ -1,0 +1,53 @@
+343v1 supporting-information cover: execution receipt (Claude, 2026-12-23)
+
+Source: rStation 343v1, "The Fivefold-Sevenfold Criterion for Collatz Convergence",
+Supporting Information zip held in project custody (not in this repository).
+  zip SHA-256                         5240944a2f58f6fcbff54aa401cd1d6de5e13cf4099bec762bffe36197fff94e
+  certificate_data.tar.xz             8aaccffddbf2f70472d6c02f8c2d051a712f9da8095f0ae19209a3b858966f6b
+  c1286_shared_cofactor_routes.txt    79bfd98ad6e5354124bba00bdeea834d774bea2a00c6973be7aea7fff89267d2
+  c1287_power_routes.txt              08b7a2c5e5cd90c6e8806050415d0344c18572c0c12e648ace5f4d3ecaf98fbb
+  c1287_chained_routes.txt            bd68960df789616c771091a9b03c589115eace20e914c3ed8a59cf5657f951ff
+  c1287_refined_routes.txt            91ea5b5b43d356e8c8a80d8a0481706eb6f51274da38823446cab3f1178c55ae (not used)
+  c1293_fixed_pair_shell9.txt         f15d55b2e58c10c68a1fdce66b6db2d92917245527b538f02065603259aa7ca1
+  c1294_fixed_pair_cover.txt.gz       c4c592ab5b98bf1404ad4adfd6ebdf1775a65951a93c2b38cb1f574b6ca75cad (as written by the unpacker)
+  c1294_fixed_pair_cover.txt          8fdfe917553413437fea41dd4fe47fd8e078d78c77d011672338223ef6a3b12c (gunzipped)
+
+Environment: Linux x86-64, Python 3 stdlib, rustc 1.97.0 (local). Not run in CI (data not public).
+
+1. Authors' own checker (read in full before running; stdlib only)
+   python3 -E -s unpack_certificate.py
+   python3 -E -s computations/check_fixed_pair_criterion.py      exit 0, 6.7 s
+     Covered 7,441,013/7,558,272 unit candidate classes.
+     All 106,703 parent cylinders closed after the baseline.
+     Replay checked 503,738 leaves, including shell 9.
+     {'grid': 27439, 'joint_tail': 25414, 'lower': 349290, 'ordinary': 95345, 'ordinary_tail': 6250}
+
+2. Independent Python checker (format learned from the supplement, logic and arithmetic separate)
+   python3 -I PYTHON/five_seven_si_check.py ARTIFACT_DIR          exit 0, 8.9 s
+   source SHA-256 5fb7bc0c528e84b9c036872396856fe87249bc59e312477eb02d28aa61201331
+     native binary classes 45 coarse tokens 18274 chain cells 10556 admissibility cross-checks 2395
+     baseline covered 7451569 of 7558272 missing parents 106703
+     leaves 503738 {'grid': 27439, 'joint_tail': 25414, 'lower': 349290, 'ordinary': 95345, 'ordinary_tail': 6250}
+     triangle ratio range 1 1.0 3448208.5116253104 max triangles per leaf 5
+     ALL PASS
+   Coarse cells come from an exact admissibility solution mod 3^(r+1), cross-checked against direct
+   family replay on 2395 random cells. Parent mass sums are exact Fractions; leaves pairwise disjoint.
+
+3. Independent Rust replay (different coarse algorithm: direct family replay of every unit cell)
+   rustc --edition=2021 -O RUST/five_seven_si_replay.rs -o si_replay && ./si_replay ARTIFACT_DIR   exit 0, 22.9 s
+   source SHA-256 a06d2244ffe0e83999e2187a78caead7cd8d6449396ef946b3e7713f89a9faaa
+     native 45 coarse-covered cells 7441013 chain cells 10556 leaf parents closed 106703 leaves 503738
+     [("grid", 27439), ("joint_tail", 25414), ("lower", 349290), ("ordinary", 95345), ("ordinary_tail", 6250)]
+     unit cells 7558272 uncovered 0 failures 0
+     ALL PASS
+
+4. Negative controls (mutated copies of the artifacts; both checkers exit 1 on each)
+   drop one residue from the first c1294 leaf      Python: missing parents not all closed   Rust: uncovered 1
+   lower clock of one 7-residue leaf reduced by 3  Python: no descent                       Rust: failures 7
+   lower multiplier 7 -> 11 in one leaf            Python: lower multipliers                Rust: failures 7
+   drop the last token of one c1286 row            Python: missing parents not all closed   Rust: uncovered 6
+
+Scope: finite certificate replay. With check that all units below 1000 reach 1, it proves (unrefereed,
+Claude derivation of the soundness argument): if R(5Q)=R(7Q)=1 implies R(Q)=1 for every positive
+odd unit Q, every positive integer reaches 1. Equivalently, if Collatz fails, the least failing unit N
+has a failing Q with N <= Q < 3448209 N and R(5Q)=R(7Q)=1. The implication itself is OPEN.
