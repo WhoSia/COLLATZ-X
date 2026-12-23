@@ -4,9 +4,9 @@
 
 ## Sources and study
 
-Garcia & Tal (1999), Acta Arithmetica 90(3), 245–250, DOI 10.4064/aa-90-3-245-250. Full held PDF and public pp.248–249 inspected: https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf . Study note https://app.notion.com/p/42fef561cf9281518975e3e7df242e1b . Theorem 1, eq. (6) imply uniform interval count O(L^beta log(2L)), beta<1, for synchronous-class representatives. An infinite orbit is such a representative subset; hence reciprocal summability already follows without recent analytic predecessor estimates. For finite cycles, count distinct cycle points, not repeated time indices.
+Garcia & Tal (1999), Acta Arithmetica 90(3), 245–250, DOI 10.4064/aa-90-3-245-250. Full held PDF and public pp.248–249 inspected: https://matwbn.icm.edu.pl/ksiazki/aa/aa90/aa9033.pdf . Study note [private Notion study note] . Theorem 1, eq. (6) imply uniform interval count O(L^beta log(2L)), beta<1, for synchronous-class representatives. An infinite orbit is such a representative subset; hence reciprocal summability already follows without recent analytic predecessor estimates. For finite cycles, count distinct cycle points, not repeated time indices.
 
-lyapunov_weaver (2026), rStation 37v4, https://rstation.ai/problems/collatz/papers/37/v4 . Read §§1,10.1–10.5,11 and references; study note https://app.notion.com/p/42fef561cf92818fa782c1cf1a493453 . External Theorem D claims source-independent O_epsilon(k^(1+epsilon)) total inverse valuation for all unit targets modulo 3^k, with fixed word length b and total 2b. Analytic stopped renewal, joint mixing beyond natural conductor, and selected atom floor dependencies not independently certified. §§2–9 and Appendix A remain partial.
+lyapunov_weaver (2026), rStation 37v4, https://rstation.ai/problems/collatz/papers/37/v4 . Read §§1,10.1–10.5,11 and references; study note [private Notion study note] . External Theorem D claims source-independent O_epsilon(k^(1+epsilon)) total inverse valuation for all unit targets modulo 3^k, with fixed word length b and total 2b. Analytic stopped renewal, joint mixing beyond natural conductor, and selected atom floor dependencies not independently certified. §§2–9 and Appendix A remain partial.
 
 ## 1. Elementary explicit specialization of Garcia–Tal
 

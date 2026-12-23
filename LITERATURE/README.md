@@ -2,7 +2,7 @@
 
 Public paper identifiers and links appear in the E notebook. The shared missing-literature ledger and PDF custody remain separate from this public repository. Never add code-only repositories as missing literature. Check withdrawal, corrigenda, duplication and source scope before accepting a claim.
 
-Missing literature is recorded only in the [Google Doc `00_MISSING_LITERATURE`](https://docs.google.com/document/d/163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY/edit) (owner decision, 2026-12-23). Do not create a `MISSING_LITERATURE.md` or any other repository list. Edit it directly with the Google Docs connector (document ID `163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY`): re-read first, append at the end with continuous numbering, pass `writeControl.requiredRevisionId`, and read back. If the session has no Docs connector, list the entries in the session report under "Ledger pending".
+Missing literature is recorded only in the Google Doc `00_MISSING_LITERATURE` (private Drive ledger; document ID in CLAUDE.md) (owner decision, 2026-12-23). Do not create a `MISSING_LITERATURE.md` or any other repository list. Edit it directly with the Google Docs connector (document ID `163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY`): re-read first, append at the end with continuous numbering, pass `writeControl.requiredRevisionId`, and read back. If the session has no Docs connector, list the entries in the session report under "Ledger pending".
 
 ## Needs identification
 

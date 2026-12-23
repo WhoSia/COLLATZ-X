@@ -4,8 +4,8 @@ Status: conditional research deduction, not a proof of Collatz. Standard shortcu
 
 ## External inputs and reading
 
-- Petojević & Tamura, arXiv:2611.39424v1, Lemma 2.1, §11, Remark 12.14, Remark 12.31. Shared partial study note: https://app.notion.com/42eef561cf928185991eda78c8273904
-- Leen, Exact Rates in Collatz Synchronization, Theorem 2.11 and Lemmas 10.1–10.2: https://drive.google.com/file/d/1xWh5qXRXKnqlbzW13ERKGobBnEb2liqV/view . Use its uniform bound f_m(c) <= min(1,B sqrt((1+log(1+|c|))/m)) for balanced coalescence failure. Fixed c nonabsorption is of order m^(-1/2); this is not a lower bound for basin disagreement.
+- Petojević & Tamura, arXiv:2611.39424v1, Lemma 2.1, §11, Remark 12.14, Remark 12.31. Shared partial study note: [private Notion study note]
+- Leen, Exact Rates in Collatz Synchronization, Theorem 2.11 and Lemmas 10.1–10.2: [private Drive copy] . Use its uniform bound f_m(c) <= min(1,B sqrt((1+log(1+|c|))/m)) for balanced coalescence failure. Fixed c nonabsorption is of order m^(-1/2); this is not a lower bound for basin disagreement.
 - Natural-density existence for the invariant basin is a separate external input cited by Petojević–Tamura, Remark 12.31.
 - Mazur positive lower predecessor density (external, not imported as a Lean axiom): if valid for a fixed positive 3-coprime representative of every component, a counterexample forces positive lower density of the nonconvergent set. The same result for 1 forces positive lower density of its basin. Thus with density existence, a counterexample implies 0<d<1. These external results require independent validation; the conclusions below do not establish them.
 

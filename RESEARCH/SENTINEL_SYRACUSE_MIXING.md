@@ -4,10 +4,10 @@ Status: conditional corollary of a preprint theorem, not an exponential-rate the
 
 Sources:
 - Petojević–Tamura, arXiv:2611.39424v1, §9.1 Eq. (9.8), (9.9), Problem 14.1. https://arxiv.org/abs/2611.39424
-- Allikvere, Almost All Collatz Orbits Attain Almost Bounded Values in Natural Density, held 29-page July 22, 2026 preprint, Theorem 4.1 pp.6–8, https://drive.google.com/file/d/12jmOtA_NCP6Pj1LQH2Skx4EO2Ay5pjT3/view . SHA256 f4b9915d9e8d71410d6242f646ee7d3158a863d98d1daafc8e5ec74216ed8769. Read §2–4.1, visually checked theorem page.
+- Allikvere, Almost All Collatz Orbits Attain Almost Bounded Values in Natural Density, held 29-page July 22, 2026 preprint, Theorem 4.1 pp.6–8, [private Drive copy] . SHA256 f4b9915d9e8d71410d6242f646ee7d3158a863d98d1daafc8e5ec74216ed8769. Read §2–4.1, visually checked theorem page.
 - Lu/lyapunov_weaver, A joint formulation of sum-conditioned Syracuse mixing, https://rstation.ai/problems/collatz/papers/5 , related averaged joint theorem. Source-derived connection, not a claim of novelty.
 - Open Collatz #102: https://github.com/bruscaj/open-collatz/issues/102
-- Detailed partial learning note: https://app.notion.com/p/42eef561cf9281ddbc7ad4cb471bb2cd
+- Detailed partial learning note: [private Notion study note]
 
 ## Exact finite law
 

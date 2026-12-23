@@ -2,7 +2,7 @@
 2026-12-10. PROVED (unrefereed derivation), COMPUTATIONAL (finite regression), priority AUDIT-PENDING. No universal cycle/divergence exclusion.
 
 ## Source
-Read the held rStation 315v1, Fixed-Shift Twin-Orbit Coalescence Dichotomy on Positive Integers, §§1–6, 391 lines, SHA256 617853f05e727a72867488a5b4573aa2f60d04eacbc8ea7104f216c9b76423ac, https://drive.google.com/file/d/1w3DNtK_OYyCmcBJhKzW_9G99Y8WG8HdL/view. Theorem 1 gives effective same-horizon unequal-clock finiteness by gaps in individual exponents and a recursive threshold. Theorem 2 gives exact equal-clock cylinders. We replace individual exponents by cumulative clocks; no claim of priority before checking related 287v1/314v1 and other work. Supplement figures and executable package not inspected.
+Read the held rStation 315v1, Fixed-Shift Twin-Orbit Coalescence Dichotomy on Positive Integers, §§1–6, 391 lines, SHA256 617853f05e727a72867488a5b4573aa2f60d04eacbc8ea7104f216c9b76423ac, [private Drive copy] Theorem 1 gives effective same-horizon unequal-clock finiteness by gaps in individual exponents and a recursive threshold. Theorem 2 gives exact equal-clock cylinders. We replace individual exponents by cumulative clocks; no claim of priority before checking related 287v1/314v1 and other work. Supplement figures and executable package not inspected.
 
 ## 1. A simultaneous cumulative-clock obstruction, even without a final merger
 Let n,n+d be positive odd starts, d positive even. Their accelerated words of lengths k,l>=1 have cumulative clocks A_i,B_j, starting at zero. A prefix alignment is an index i<=min(k,l), i>=1, such that both prefix clocks and actual states agree.

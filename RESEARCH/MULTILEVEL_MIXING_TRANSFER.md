@@ -2,7 +2,7 @@
 
 Scope: elementary finite-histogram inequalities, conditional analytic corollary, and exact limitations of lifting to positive integer ancestors. No novelty or convergence claim.
 
-Sources: Petojević–Tamura arXiv:2611.39424v1, Definition 8.2, Proposition 8.3, §§9.1–9.3, Lemma 9.1; Allikvere Theorem 4.1 through SENTINEL_SYRACUSE_MIXING.md. Existing study note extended: https://app.notion.com/42eef561cf928185991eda78c8273904 . Related open task https://github.com/bruscaj/open-collatz/issues/102 . Compare literature before any novelty claim.
+Sources: Petojević–Tamura arXiv:2611.39424v1, Definition 8.2, Proposition 8.3, §§9.1–9.3, Lemma 9.1; Allikvere Theorem 4.1 through SENTINEL_SYRACUSE_MIXING.md. Existing study note extended: [private Notion study note] . Related open task https://github.com/bruscaj/open-collatz/issues/102 . Compare literature before any novelty claim.
 
 ## 1. Exact transfer
 

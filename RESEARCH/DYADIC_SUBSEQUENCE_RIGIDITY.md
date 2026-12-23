@@ -1,8 +1,8 @@
 # Dyadic subsequence rigidity — 2026-12-07
 
 ## Source study and dependency status
-- Shared Research OS study note: https://app.notion.com/p/42eef561cf9281caa74eeb50e7be5596
-- Mazur (2026), Positive Lower Density of Collatz Predecessors, preprint v1.0, pp. 1–8: https://drive.google.com/file/d/1XaS8II1dA2NT3N3g3O2ppexahnF3euLO/view
+- Shared Research OS study note: [private Notion study note]
+- Mazur (2026), Positive Lower Density of Collatz Predecessors, preprint v1.0, pp. 1–8: [private Drive copy]
 - SHA-256 a848cf459f814e753286a525e88af008734e1ca9dd9e3d10db46ed3ecb68883c.
 - The claimed positive lower density for every fixed target coprime to 3 and the stronger annular estimate in the proof are external results. The preprint's reported formal verification is not an independently rebuilt dependency in this repository. Do not assume uniform constants in the target or infer the Collatz conjecture from this alone.
 - The second external premise, adjacent synchronization yielding the dyadic defect tending to zero, requires checking the exact map, clock convention, and finite-level distribution in Petojevic/Tamura or Said Duran. This document proves a conditional implication, not the conjecture.
@@ -32,7 +32,7 @@ If c=0, (B) for target 1 contradicts the vanishing subsequential basin fraction.
 Summable defects imply full L1 convergence and hence (C), but are no longer required. Under (A),(B), proving the existence of any strongly convergent subsequence suffices. A practical target is a translation modulus giving relative compactness for an infinite subsequence (extend by zero off [1,2] and apply the L1 compactness criterion). Merely weak convergence does not suffice: binary oscillatory functions can converge weakly to 1/2. Such examples are not claimed to satisfy the Collatz basin identities.
 
 ## Independent arithmetic and source safety
-Emerick source package, Zenodo 19371947, original bytes checked against four public MD5 values: https://drive.google.com/drive/folders/1kx697z4qpIxk9xZpCKNgu2wai9mOVZdF
+Emerick source package, Zenodo 19371947, original bytes checked against four public MD5 values: [private Drive copy]
 Collatz.lean line 148 declares collatz_conjecture as an axiom. Do not import it as a proof dependency. CollatzNu2.lean is useful for reading arithmetic lemmas, but has not been rebuilt here.
 Lean commit 1093ab734a6e0295a288d7e840392c667fbf2577 proves independent reachesStepIff, reachesEvenIff, reachesOddIff, oddRunPrefix and oddPrefixModFour in the existing module, plus stepOne and stepTwo. CI run 47696832714 completed successfully for Lean and Rust. The analytic conditional theorem above is a paper proof, not yet mechanized.
 

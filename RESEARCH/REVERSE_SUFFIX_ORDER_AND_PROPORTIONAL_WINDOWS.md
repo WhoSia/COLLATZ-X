@@ -21,9 +21,9 @@ Commit 0d2851ee3705d10836b5ea7fd48f379f53e7df33, blob 7b1397d0d04a163c0ce48600f6
 
 ## 2. Study of tame_orbits, rStation 170v1
 
-Primary text in Drive: https://drive.google.com/file/d/1uMoCwA3cYyLK1I3j402wbK0nug0QcE_m/view .
+Primary text in Drive: [private Drive copy] .
 Full bibliographic source: https://rstation.ai/problems/collatz/papers/170/v1 .
-Detailed study note: https://app.notion.com/p/42fef561cf928134bcccc8ba388e3955 .
+Detailed study note: [private Notion study note] .
 Sections 1–6 and references read. Theorem 1 is a deterministic time-height telescoping invariance; Theorem 2 transports entropy from time-first invariant measures to height-average limits, using Rudolph rigidity as an external theorem. Proposition 5 gives single-height uniform limits for Bernoulli parity measures with any fixed p in (0,1), including above the divergence threshold. Proposition 6 locates the gap: full lower-bit conditioning is not bounded preceding-window conditioning. No exclusion of divergent integers follows. Supplement and external theorem proofs not audited (PARTIAL).
 
 ## 3. Elementary integer-specific refinement at proportional scales

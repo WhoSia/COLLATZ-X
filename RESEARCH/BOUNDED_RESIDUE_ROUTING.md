@@ -1,6 +1,6 @@
 # Bounded-clock residue routing (2026-12-07)
 
-Source: Kenneth M. Monks, The Sufficiency of Arithmetic Progressions for the 3x+1 Conjecture, Proc. AMS 134 (2006), 2861–2872, author manuscript pp.1–11, https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf . Shared study note: https://app.notion.com/p/42eef561cf9281e7b252e7cd18872c78 . No novelty claim. This is a written quantitative version of the modular routing argument; formalized elementary sublemmas only.
+Source: Kenneth M. Monks, The Sufficiency of Arithmetic Progressions for the 3x+1 Conjecture, Proc. AMS 134 (2006), 2861–2872, author manuscript pp.1–11, https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf . Shared study note: [private Notion study note] . No novelty claim. This is a written quantitative version of the modular routing argument; formalized elementary sublemmas only.
 
 ## Boundary in Lemma 3.7
 

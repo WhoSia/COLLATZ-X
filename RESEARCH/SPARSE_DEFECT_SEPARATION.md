@@ -20,7 +20,7 @@ The important difference from using ESS with a fixed raw time horizon is that su
 
 ## 3. Literature and formal verification
 
-ESS, Linear equations in variables which lie in a multiplicative group, Annals of Mathematics 155 (2002), 807–836, https://annals.math.princeton.edu/2002/155-3/p04 and https://arxiv.org/abs/math/0409604 . Existing Drive holding verified by arXiv identifier: https://drive.google.com/file/d/1HsY2GyQv0jaljcBRrAXb6S3U6mOyvusD/view . No new missing item. Existing canonical ledger not modified; prior pending ledger issue remains.
+ESS, Linear equations in variables which lie in a multiplicative group, Annals of Mathematics 155 (2002), 807–836, https://annals.math.princeton.edu/2002/155-3/p04 and https://arxiv.org/abs/math/0409604 . Existing Drive holding verified by arXiv identifier: [private Drive copy] . No new missing item. Existing canonical ledger not modified; prior pending ledger issue remains.
 
 Prior MixedLadder 13 declarations: run 47670228906 both jobs passed; Lean job 146147410413, Lean 4.19.0, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b, source SHA256 a0a8f499dd7b7cd0f028219aa0043c75b557642a8f51e472c78cd730175179f2. All 13 printed axiom dependencies are subsets of propext, Quot.sound, Classical.choice, no sorryAx.
 
