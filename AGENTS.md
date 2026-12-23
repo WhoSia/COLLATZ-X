@@ -10,3 +10,12 @@ Goal: prove or disprove Collatz. Divergence and nontrivial cycles remain OPEN. R
 ## Short-command execution
 
 Treat "continue/ㄱㄱ/계속/solve Collatz" as authorization for the current research track under DOCTRINE, not a request for a plan. Read the fresh frontier; use original literature and earlier failures to choose a falsifiable positive-integer proof task, execute and independently check it, save small meaningful changes promptly, pivot when the stop rule fires. If asked to improve guidance, amend the existing native doctrine rather than adding another framework. Exact source and execution receipts, honest blockers and both OPEN obligations are mandatory. Aim for frequent small commits (roughly 30 on a sufficiently substantial research pass), not artificial commit counts.
+
+## Knowledge inbox
+
+Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
+
+- Before substantive research: read the open list (「미처리 목록」) at the top of the Notion page "Research Telegram — Cross-Lab Knowledge Dispatch & Inbox". For each entry addressed to COLLATZ-X, read its source, record ACK, APPLIED (with an evidence link), DEFERRED or REJECTED (with a reason) under the telegram, and remove its line from the list.
+- Before reading a paper: search "Research OS — Paper Study Library" for an existing note and extend it instead of starting a new one.
+- When finishing: if a result, counterexample, correction or method would change another project's next step, append a telegram (`RT-YYYYMMDD-NNN`, following the rules on that page) and add its line to the open list. Otherwise send nothing.
+- Without Notion access, write "Inbox unchecked" in the report.
