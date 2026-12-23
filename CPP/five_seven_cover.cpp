@@ -20,8 +20,11 @@ bool down(A a,A n){
  a=step(a);
  }
 }
+// Bound search effort per root. Exhaustion leaves unresolved mass.
+thread_local long left, covered;
 bool extend(A a,A n,int budget,int links);
 bool pairtest(A a,A n,int budget,int links){
+ if(--left<0)return false;
  if(below(a,n)||(down(mul(a,7),n)&&down(mul(a,5),n)))return true;
  if(links && ((down(mul(a,5),n)&&extend(mul(a,7),n,8,links-1)) ||
                (down(mul(a,7),n)&&extend(mul(a,5),n,8,links-1))))return true;
@@ -31,6 +34,7 @@ bool pairtest(A a,A n,int budget,int links){
  return false;
 }
 bool extend(A a,A n,int budget,int links){
+ if(left<=0)return false;
  if(down(a,n))return true;
  for(;;){
  if(pairtest(a,n,budget,links))return true;
@@ -40,17 +44,20 @@ bool extend(A a,A n,int budget,int links){
 }
 std::atomic<long> cnt[24][20],bad;
 void visit(A n,int b,int t){
+ if(left<=0)return;
  int l=8;
  if(extend(n,n,l,0) || (b>=8 && extend(n,n,7,1)) ||
     (b>=10 && extend(n,n,15,0)) ||
     (b>=11 && extend(n,n,12,1)) ||
     (b>=13 && extend(n,n,12,2)) ||
-    (b==14 && (extend(n,n,20,1)||extend(n,n,13,3)))){cnt[b][t]++;return;}
+    (b==14 && (extend(n,n,20,1)||extend(n,n,13,3)))){cnt[b][t]++;covered+=8707129344L/n.h;return;}
  if(b==14&&t==12){++bad;printf("bad %ld\n",(long)n.x);return;}
  int r=(b<=t+1 || t==12)?2:3;
  for(int i=0;i<r;i++)visit({n.x+i*n.h,n.h*r},b+(r==2),t+(r==3));
 }
-int main(){
+int main(int argc,char** argv){
+ const long limit=argc>1?std::atol(argv[1]):10000;
+ if(limit<1)return 4;
  for(long x=1;x<1000;++x){
    I y=x;
    for(int i=0;i<1000 && y!=1;i++){
@@ -63,10 +70,13 @@ int main(){
  assert(!inv({5,3},1,b) && !inv({5,9},1,b));
  assert(!below({1,12},{7,6}));
 
-#pragma omp parallel for schedule(dynamic) 
+#pragma omp parallel for schedule(dynamic)
  for(long x=1003;x<1000+64*243;x+=4)if(x%3){
-   visit({x,64*243},6,5);
-   if(x%1024==3)fprintf(stderr,"root %ld\n",x);
+   left=limit;
+   covered=0;
+   visit({I(x),64*243},6,5);
+   printf("root %ld %ld\n",x,covered);
+   fflush(stdout);
  }
  for(int i=0;i<24;i++)for(int j=0;j<20;j++)if(cnt[i][j])printf("%d %d %ld\n",i,j,cnt[i][j].load());
  long mass=0;
