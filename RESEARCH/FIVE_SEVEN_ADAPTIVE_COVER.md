@@ -36,6 +36,14 @@ using T(x)+1 <= (3/2)(x+1) and z+1<=n. Since 3^62 < 5*2^96, r<=33. Take (i,j)=(0
 
 This localized target still requires a genuine implication. A relative of a marked arm below Q does not by itself imply that Q converges. The bound supplies a finite set of clock pairs for one arm, with no bound on the convergence time of the other. No claim of reduced practical difficulty or novelty.
 
-## Execution
+## Execution — PARTIAL, 2026-12-23
 
-Full search pending. No completeness claim until successful termination and mass check. Both global goals remain OPEN.
+Entry main 861d753. The original search at 715870b was interrupted after roughly 51 minutes without a terminal mass receipt. Its sparse progress messages are excluded. The current bounded implementation writes a row per root. Run on GCC 14.2, Linux LP64:
+
+    g++ -O3 -std=c++17 -fopenmp CPP/five_seven_cover.cpp -o shard
+    OMP_NUM_THREADS=4 ./shard 100000 > partial2
+    python -I PYTHON/five_seven_mass.py partial2
+
+Source SHA256 494f174ddcf2b71b97122afa7b25ab443b669044b15f19b3088864f7d33f45de and 50e6327cd04e3d9391ce4c64875499de313f3028735e32ce9d10b9f8a33f39ce respectively. Both checks correctly exit 1 for incomplete coverage. With 100000 pair-node budget per root, 2592 roots enumerated, 2241 complete, 12627 successful leaves, 1310016894 finest classes covered and 141171330 unresolved. With 10000, 2218 complete, 3718 leaves and 1281617856 covered. The bad counter counts explicit terminal failures only. Budget exhaustion can skip whole subtrees, so bad=0 is insufficient. Per-root and per-depth sums agreed. Removing one root line failed the Python check. This audits counts only. No full second implementation or Lean check.
+
+The one-arm restriction above remains conditional on completeness. No conclusion about uncovered trajectories follows. A useful next algorithm is to extract the least binary and ternary precision actually required by a successful path and reuse that path across other roots, with a separate certificate checker. Avoid an unbounded rerun of nested searches. Both global obligations OPEN.
