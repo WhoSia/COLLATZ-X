@@ -180,3 +180,30 @@ Both readings are PARTIAL. Corollaries B and B' apply the mechanism to a differe
     s(h) >= n / (14.3 log2 n + 1.585 d + 11.28).
 
 The 218v3 floor min(M(h), L(n)) is about log n and holds for every word. This bound is of order n/log n for words of bounded discrepancy and becomes trivial once d is a positive fraction of n. The two are complementary, and neither bounds d. This sharpens the obstruction recorded in "Discrepancy test: stopped": the open case is exactly the cycle words of large discrepancy, or with many mismatches at every shift.
+
+## Bounded discrepancy is not excluded by localization (Claude, 2026-12-23)
+
+Question. The previous section leaves "large discrepancy, or many mismatches at every shift" open. Does the all-shift agreement-run criterion at least exclude every cycle word of bounded discrepancy? Answer: no. The criterion is a non-periodicity condition, and discrepancy does not control it.
+
+**Proposition (BARRIER).** Let n >= 170, let u be any integer with n/2 <= u < n log_3 2, and let c be the lower Christoffel word of slope u/n. There is a word w with u ones, cyclic discrepancy d < 2, which is primitive and satisfies
+
+    g_h < 6 log2 n + 12   for every 0 < h < n.
+
+Hence w passes the premise-R test g_h <= 14.3 log2 n + 1.585 d + 10.28 at every shift, and Lemma A together with any lower bound of the form D >= 2^n n^(-kappa) with kappa >= 5 cannot exclude it once n is large enough to absorb the additive constants. Such words have about (n-u)/2, i.e. about 0.18n, transpositions, far beyond the k <= n/(29 log2 n) range of Corollary B'.
+
+Proof.
+1. Since u/n < 0.631, ones outnumber zeros by a margin and every zero of c is isolated, and every 3 consecutive positions contain a zero. So each zero position i >= 1 has c_(i-1)c_i = 10, and these pairs are disjoint.
+2. For each such i flip an independent fair coin X_i; if X_i = 1 swap the pair to 01. Write S(i) for the number of ones in w_0..w_(i-1). The swap lowers S(i) by 1 and changes no other prefix count. For c, e(i) = S(i) - iu/n lies in (-1,0], so for w it lies in (-2,0] and d < 2. Set X_i = 0 for all other i.
+3. Fix h and a window I of L+1 consecutive positions, with L+1 < n/2. Agreement w_j = w_(j+h) on L consecutive j is equivalent to F(i) = S(i+h) - S(i) being constant on I. Now F(i) = F_c(i) + X_i - X_(i+h), and F_c takes two consecutive integer values. So the constant C has at most 4 possible values.
+4. Fix C. Each eligible i in I gives one equation X_i - X_(i+h) = C - F_c(i) with its own variable X_i. The graph with edges {i, i+h} has maximum degree 2. A cycle would need k >= 2 points of a coset of the order-k subgroup inside I, whose span n - n/k >= n/2 exceeds L. So the graph is a union of paths. On a path component with V vertices and E edge equations, the solutions number at most 2 if there are no unary equations and at most 1 otherwise, and the number of equations is at most V. In either case the probability is at most 2^(-#equations). Components are independent, so the probability is at most 2^(-N), where N >= floor((L+1)/3) counts the eligible positions in I.
+5. A union bound over n-1 shifts, n starts and 4 values of C gives a probability at most 4 n^2 2^(-floor((L+1)/3)). This is below 1/2 once floor((L+1)/3) >= 2 log2 n + 3, for example at L = ceil(6 log2 n) + 11. With n >= 170 this L satisfies L+1 < n/2, and the shift h = n/p of a p-periodic word would have g_h = n, so w is also primitive. ∎
+
+**Controls.** `python3 -I PYTHON/bounded_discrepancy_short_runs.py` (SHA-256 fb1f716c3f578a64896ba083af0158d32faab3cf8add0de7be00828fc09fb152, stdlib, under 1 s) prints TOTAL 49 FAIL 0. It builds explicit words with a fixed splitmix64 stream at n = 601, 1009 (two seeds), 2003 (two seeds) and 4001, with u the largest admissible exponent. In each case:
+- slope is preserved and d = 1.368 to 1.369 exactly (n*d integer);
+- the maximum g_h over all shifts is 30, 38, 33, 36, 41 and 58, against 6 log2 n + 12 = 67 to 84 and the premise-R bound 144 to 184;
+- B mod D is nonzero, so these are not cycle words; the barrier is about the criterion, not about actual cycles.
+Negative controls: the Christoffel word itself has g_h = n - 2 at h = u^(-1) mod n, above the premise-R bound, and a periodic word has g_h = n.
+
+`RUST/bounded_discrepancy_short_runs.rs` (SHA-256 d51206cef5e56e8939cac393f60cca2ae69e7bf4dd64c4ec48d63cf3634c0cfe, std only) rebuilds the same words, computes u by exact big-integer comparison, the exact n*d, and every g_h by a direct byte scan rather than bit masks. Local rustc 1.97.0 prints the same u, n*d, maximum g_h and argmax h for all six cases and `CASES 6 FAIL 0`.
+
+**Consequence.** Neither size localization (Lemma A, Corollary C) nor premise R separates bounded-discrepancy words from random-like ones. The open case of the cycle branch is not "d a positive fraction of n": it contains words with d < 2. Corollary C shows these would have log2(M/m) <= 1.585 d + 1 < 4.2, so the missing ingredient is an arithmetic use of D | B(w) beyond the size of rotation differences, for instance one that bounds m in terms of n for cycles with nearly constant height. This is a statement about the criterion only. Both universal goals remain OPEN. Assessment: L 0.8, P 0.1, G 0.6, V 0.6.
