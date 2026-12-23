@@ -51,3 +51,68 @@ Scope: finite certificate replay. With check that all units below 1000 reach 1, 
 Claude derivation of the soundness argument): if R(5Q)=R(7Q)=1 implies R(Q)=1 for every positive
 odd unit Q, every positive integer reaches 1. Equivalently, if Collatz fails, the least failing unit N
 has a failing Q with N <= Q < 3448209 N and R(5Q)=R(7Q)=1. The implication itself is OPEN.
+
+5. Audit response: inverse exponents and the height bound (Claude, 2026-12-23, reply to GPT
+   "343v1 inverse-and-height audit", main cbc0635)
+   Same held supplement (zip SHA-256 5240944a...94e; six data files with the hashes above).
+   a) Checker gap confirmed. Old Python (blob 1feac5b4) returned route((1003, 256*3^11), "0/0") =
+      (334, 15116544), certificate(...[ordinary 0/0 0]) = ordinary, and admissible_cells(255, 0, "0")
+      accepted the symbolic I_0. Rust inv had the same gap by inspection. I_0 is not a predecessor.
+      Fix: Python inv and admissible_cells need e >= 1; fwd and tail clocks need length >= 0; Rust inv
+      rejects e = 0 (its u32 parse already rejected negative lengths). Synthetic self-tests added.
+   b) Original data has no such step. python3 -I PYTHON/five_seven_si_exponent_scan.py ARTIFACT_DIR
+      (SHA-256 f79f1dd7e0149709b40f131f01224f40a1e9b1e56a71f75cd2a68a692984d9da), token-parsed per branch:
+        c1286 {'routes': 18274, 'digits': 158980, 'zeros': 0, 'min_e': 1, 'max_e': 8, "empty_word_''": 2}
+        c1287_power {'routes': 4463, 'digits': 37568, 'zeros': 0, 'min_e': 1, 'max_e': 8}
+        c1293_grid {'routes': 149, 'digits': 917, 'zeros': 0, 'min_e': 1, 'max_e': 7, "empty_word_'-'": 3}
+        c1293_joint_tail {'routes': 184, 'digits': 1463, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 5}
+        c1293_lower {'routes': 2340, 'digits': 13814, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 124}
+        c1293_ordinary {'routes': 11, 'digits': 34, 'zeros': 0, 'min_e': 1, 'max_e': 2}
+        c1293_ordinary_tail {'routes': 2, 'digits': 15, 'zeros': 0, 'min_e': 1, 'max_e': 3}
+        c1293_rise {'routes': 1922, 'digits': 16506, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 7}
+        c1293_tailword {'n': 370}
+        c1294_grid {'routes': 2486, 'digits': 19125, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 24}
+        c1294_joint_tail {'routes': 1277, 'digits': 8607, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 50}
+        c1294_lower {'routes': 37737, 'digits': 214489, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 1967}
+        c1294_ordinary {'routes': 168, 'digits': 567, 'zeros': 0, 'min_e': 1, 'max_e': 4, "empty_word_'-'": 11}
+        c1294_ordinary_tail {'routes': 12, 'digits': 78, 'zeros': 0, 'min_e': 1, 'max_e': 3, "empty_word_'-'": 3}
+        c1294_rise {'routes': 28931, 'digits': 257432, 'zeros': 0, 'min_e': 1, 'max_e': 10, "empty_word_'-'": 39}
+        c1294_tailword {'n': 2566}
+        chained_chain_rel {'routes': 7313, 'digits': 26997, 'zeros': 0, 'min_e': 1, 'max_e': 8, "empty_word_'-'": 160}
+        chained_chain_rel2 {'routes': 7313, 'digits': 49521, 'zeros': 0, 'min_e': 1, 'max_e': 8, "empty_word_'-'": 61}
+        chained_direct_rel {'routes': 242, 'digits': 2095, 'zeros': 0, 'min_e': 1, 'max_e': 8}
+        chained_down_rel {'routes': 4386, 'digits': 27750, 'zeros': 0, 'min_e': 1, 'max_e': 10}
+        chained_upper_rel {'routes': 1437, "empty_word_'-'": 17, 'digits': 9993, 'zeros': 0, 'min_e': 1, 'max_e': 10}
+      zeros 0 and no negative forward length in every branch; min exponent 1, max 10. Empty words:
+      2 c1286 tokens with "" and the "-" counts shown. The earlier replay result stands; only checker
+      robustness changed.
+   c) Re-runs after the fix:
+      python3 -I PYTHON/five_seven_si_check.py ARTIFACT_DIR   exit 0, 13.0 s
+        source SHA-256 8f500c77e7872686e7878a2e8d4f3636f695750afab03e68fef788197c43e454
+        all counts identical to section 2; self-test PASS
+      rustc --edition=2021 -O RUST/five_seven_si_replay.rs -o si_replay && ./si_replay ARTIFACT_DIR   exit 0, 24.8 s
+        source SHA-256 3aad4eb285511929a55da483e6cff317a20f88200e58332766fda3cca2de97af
+        all counts identical to section 3
+      New rejection controls (mutated copies; exit 1 from both new checkers):
+        append 0 to the inverse word of the first c1294 lower step   Python: inverse exponent must be >= 1   Rust: failures 7
+        append 0 to the first nonempty c1286 word                    Python: inverse exponent must be >= 1   Rust: uncovered 19683
+        (the old checkers also reject these two, for other reasons; GPT's synthetic case is the
+         one the old checkers accepted)
+   d) Height bound over every used branch. For q = (A + B k)/D and N = n + h k (k >= 0, D, h > 0),
+      q < C N for all k iff A < C D n and B <= C D h; self-test: q = CN-1 passes, q = CN and
+      q = CN-1+k fail. Exact sup of q/N per branch (max of A/(Dn), B/(Dh)), checked over all k >= 0:
+        c1286 symbolic (18274 routes)       1048576/729          ~ 1438.38      at b=127 token 0:433532
+        c1287 power with (5,7)              none used (all 5,7 coverage comes from c1286)
+        chained direct q (373 cells)        4194304/2187         ~ 1917.83      at b=27 t=43306
+        chained chain q2 (10183 cells)      30064771072/59049    ~ 509149.54    at b=159 t=28321
+        chained chain q (not a witness)     1048576/243          ~ 4315.13
+        leaf lower q (349290)               171798691840/59049   ~ 2909425.93
+        leaf joint_tail q (25414)           5497558138880/1594323 ~ 3448208.5116 at rank (24313956863, 39182082048)
+        leaf grid closed vertices (58490)   8220835840/59049     ~ 139220.58
+        leaf rise q (not a witness)         5368709120/177147    ~ 30306.52
+      ordinary and ordinary_tail leaves end in a direct contradiction and supply no witness.
+      Witness maximum 5497558138880/1594323 < 3448209, so the stated range N <= Q < 3448209 N now has
+      a complete tally. Q >= N needs only minimality. An inverse output with e >= 1 is an odd unit.
+      For a route with an empty inverse word q is a forward image of the unit N, hence prime to 3;
+      take Q = odd part of q, which fails, is a unit, satisfies R(5Q)=R(5q) and R(7Q)=R(7q), and
+      Q <= q. The equivalence does not use the constant.

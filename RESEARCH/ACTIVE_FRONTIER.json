@@ -443,7 +443,7 @@
     {
       "id": "FIVE_SEVEN_ADAPTIVE",
       "path": "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
-      "blob": "0881c73e81c429ab14016fb8752efdcd211160ce",
+      "blob": "77d69347a7d5186114b512599e6477faa9d2e710",
       "status": "COMPUTATIONAL",
       "scope": "Partial alternative 343v1 cover. One-arm 51/95 meeting criterion requires completeness, still OPEN.",
       "review": "2241/2592 roots closed, 141171330 finest classes unverified. Python mass and selected affine checks only. No Lean. Independent Claude audit 2026-12-23: progression 576671 mod 746496 verified for all k by affine parity tracking (PYTHON/five_seven_progression_audit.py), 51/95 constants checked; d<=62 digit count, C++ soundness and completeness not audited. Superseded 2026-12-23 by FIVE_SEVEN_SI_REPLAY (complete supplement cover); do not extend."
@@ -451,7 +451,7 @@
     {
       "id": "FIVE_SEVEN_DIRECT",
       "path": "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
-      "blob": "0881c73e81c429ab14016fb8752efdcd211160ce",
+      "blob": "77d69347a7d5186114b512599e6477faa9d2e710",
       "status": "COMPUTATIONAL",
       "scope": "Second, independent partial 343v1 cover with direct two-arm certificates only: 2156/2592 roots complete, 99.896% of the finest classes excluded as least failing units under the 343v1 implication. Partial; no reduction reproduced; depends on FIVE_SEVEN_COVER premise for every PAIR leaf.",
       "review": "Claude 2026-12-23: CPP/five_seven_direct_cover.cpp search, all emitted certificate trees replayed exactly by PYTHON/five_seven_cert_check.py (INVALID 0; partition rebuilt by the checker; two corruption controls fail). Not compared leaf-by-leaf with FIVE_SEVEN_ADAPTIVE. Self-review only. Superseded 2026-12-23 by FIVE_SEVEN_SI_REPLAY (complete supplement cover); do not extend."
@@ -459,10 +459,10 @@
     {
       "id": "FIVE_SEVEN_SI_REPLAY",
       "path": "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
-      "blob": "0881c73e81c429ab14016fb8752efdcd211160ce",
+      "blob": "77d69347a7d5186114b512599e6477faa9d2e710",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Finite replay of the complete 343v1 supplement cover: if R(5Q)=R(7Q)=1 => R(Q)=1 for all positive odd units Q, every positive integer reaches 1; equivalently a failing Collatz gives, for the least failing unit N, a failing odd unit Q with N<=Q<3448209N and R(5Q)=R(7Q)=1. Equivalent reformulation only; the implication is OPEN.",
-      "review": "Claude 2026-12-23: authors' checker run; independent PYTHON/five_seven_si_check.py and RUST/five_seven_si_replay.rs (different coarse algorithms) both pass with 106703 parents and 503738 leaves and reject four corrupted copies; EVIDENCE/five_seven_si_replay_2026-12-23.txt. Data in project custody, not CI-replayed. Self-review of Claude's soundness argument only."
+      "review": "Claude 2026-12-23: authors' checker run; independent PYTHON/five_seven_si_check.py and RUST/five_seven_si_replay.rs (different coarse algorithms) both pass with 106703 parents and 503738 leaves and reject four corrupted copies; EVIDENCE/five_seven_si_replay_2026-12-23.txt. Data in project custody, not CI-replayed. Self-review of Claude's soundness argument only. GPT audit 2026-12-23 answered (EVIDENCE section 5): I_0 acceptance fixed in both checkers, supplement census has no zero exponent; height tally now over every used branch, exact witness max 5497558138880/1594323 < 3448209."
     },
     {
       "id": "FIVE_SEVEN_QMODEL_BARRIER",
