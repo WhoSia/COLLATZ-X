@@ -1,0 +1,17 @@
+A. 3x-1 basin defect
+  k=6 delta_k=0.6719 delta_k*sqrt(k)=1.646 shares {1: 0.391, 5: 0.281, 17: 0.328}
+  k=8 delta_k=0.5273 delta_k*sqrt(k)=1.492 shares {1: 0.348, 5: 0.312, 17: 0.34}
+  k=10 delta_k=0.5059 delta_k*sqrt(k)=1.600 shares {1: 0.322, 5: 0.322, 17: 0.355}
+  k=12 delta_k=0.5205 delta_k*sqrt(k)=1.803 shares {1: 0.323, 5: 0.329, 17: 0.348}
+  k=14 delta_k=0.5014 delta_k*sqrt(k)=1.876 shares {1: 0.331, 5: 0.325, 17: 0.345}
+  k=16 delta_k=0.4781 delta_k*sqrt(k)=1.912 shares {1: 0.331, 5: 0.322, 17: 0.347}
+  k=18 delta_k=0.4633 delta_k*sqrt(k)=1.966 shares {1: 0.328, 5: 0.323, 17: 0.349}
+  k=20 delta_k=0.4518 delta_k*sqrt(k)=2.020 shares {1: 0.328, 5: 0.324, 17: 0.348}
+B. 3x-1, 5/7 analog, odd Q < 300000 coprime to 3
+  cycle_min 17 share 0.351 P(L(Q)=C | L(5Q)=L(7Q)=C) 0.365 lift 1.04 support 12111 signed-square violations 0.2949
+  cycle_min 1 share 0.327 P(L(Q)=C | L(5Q)=L(7Q)=C) 0.336 lift 1.03 support 10351 signed-square violations 0.2939
+  cycle_min 5 share 0.322 P(L(Q)=C | L(5Q)=L(7Q)=C) 0.348 lift 1.08 support 11031 signed-square violations 0.2922
+C. share of non-merging pairs (2n, 2n+1) within the fixed 2-adic horizon
+  q=+1: k=6 0.5156 (x sqrt k 1.26); k=8 0.5000 (x sqrt k 1.41); k=10 0.4854 (x sqrt k 1.53); k=12 0.4734 (x sqrt k 1.64); k=14 0.4642 (x sqrt k 1.74); k=16 0.4568 (x sqrt k 1.83); k=18 0.4505 (x sqrt k 1.91)
+  q=-1: k=6 0.8750 (x sqrt k 2.14); k=8 0.8359 (x sqrt k 2.36); k=10 0.8105 (x sqrt k 2.56); k=12 0.7913 (x sqrt k 2.74); k=14 0.7759 (x sqrt k 2.90); k=16 0.7634 (x sqrt k 3.05); k=18 0.7528 (x sqrt k 3.19)
+ALL PASS
