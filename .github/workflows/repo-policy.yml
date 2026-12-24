@@ -32,3 +32,4 @@ jobs:
           python3 -I PYTHON/research_gate.py --links
           python3 -I PYTHON/five_seven_si_check.py --self-test
           python3 -I PYTHON/shadow17_excess_oracle.py --self-test
+          python3 -I PYTHON/ladder_nesting_barrier.py --self-test
