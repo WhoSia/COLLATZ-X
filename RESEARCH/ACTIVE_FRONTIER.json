@@ -71,7 +71,15 @@
       "blob": "e6f6806d48a7d816d8388008cfa212b154268f2a",
       "status": "OPEN",
       "scope": "External reported uniform pair absorption bound (Exact Rates, Theorem 2.11); independent proof audit incomplete, not a claim of falsity.",
-      "review": "Statement and exact finite cylinder dictionary inspected; underlying proof pending."
+      "review": "Statement and exact finite cylinder dictionary inspected. A same-form bound (Quantitative Synchronization, Theorem 1.5) was hand-audited by one reader with no gap found in Sections 2-4; see PAIR_ABSORPTION_AUDIT. Not kernel-checked, not compared with the Exact Rates proof, no independent second review."
+    },
+    {
+      "id": "PAIR_ABSORPTION_AUDIT",
+      "path": "RESEARCH/PAIR_ABSORPTION_AUDIT_2026-12-24.md",
+      "blob": "d7799f58759589f1637d05376466e9b125294a78",
+      "status": "COMPUTATIONAL",
+      "scope": "Finite replay of the pair-offset kernel, boundary words, segment bound and exact survival to h=30, with a single-reader hand audit. No uniform bound is certified.",
+      "review": "PYTHON/pair_absorption_check.py rerun by its author only."
     },
     {
       "id": "LEEN_I1",
