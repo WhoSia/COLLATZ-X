@@ -475,7 +475,7 @@
     {
       "id": "SHADOW17_TRANSFER",
       "path": "RESEARCH/SHADOW17_TRANSFER.md",
-      "blob": "0c474a755596508ed4ea2bcd746d860e9df428f5",
+      "blob": "1aa4758e0c9b264e4162d7af92456c2c6c758f77",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Both marked arms descend yet any smaller join through k needs positive odd excess. For Q=1,7 mod 9 excess >=3; by SHADOW17_UNIFORM_EXCESS in fact >=4.",
       "review": "Python exact controls passed. Claude review 2026-12-24 of cycle-suffix cancellation and 21-block pairing (correct; uses s<=b<=r and consecutiveness of the cycle factors); h=1 first-entry list reproduced by RUST/shadow17_excess.rs. Lean arithmetic drafts: see SHADOW17_LEAN. No claim of nonconvergence."
@@ -483,10 +483,10 @@
     {
       "id": "SHADOW17_UNIFORM_EXCESS",
       "path": "RESEARCH/SHADOW17_TRANSFER.md",
-      "blob": "0c474a755596508ed4ea2bcd746d860e9df428f5",
+      "blob": "1aa4758e0c9b264e4162d7af92456c2c6c758f77",
       "status": "PROVED (unrefereed derivation)",
-      "scope": "Theorem E: for Q=2^k u-17 (k>=25, Q>Q_0(d)) an excess-d smaller join at i<=k exists iff Q lies in explicit classes mod 3^d (shadow magnitude v at clock gap h, word with 2^(L+h)<3^d). Lemma V reduces a 3-adic point q (q+17>=21) to a finite orbit check. Theorem U: for each never-covered q (186 in [4,1000], first 7,16,19,25) and every D, all large Q=q mod 3^D in the family have no smaller join of excess <=D inside the window, while both arms descend on clocks 19, 25. Barrier for bounded-excess window transfer only; no statement on joins after step k, convergence, density, or the 5/7 implication.",
-      "review": "Claude derivation 2026-12-24, self-review only. RUST/shadow17_excess.rs cover (d<=13) equals a separate combinatorial enumerator for d<=9 and the direct integer oracle PYTHON/shadow17_excess_oracle.py on 240 starts (negative control 209/240 differ); Python and Rust Lemma V agree below 200 and with the cover on 131 units. EVIDENCE/shadow17_excess_2026-12-24.txt. No Lean statement. CI Rust job 158861023995 (rustc 1.85.1) reproduces the self-test and the count 186."
+      "scope": "Theorem E: for Q=2^k u-17 (k>=25, Q>Q_0(d)) an excess-d smaller join at i<=k exists iff Q lies in explicit classes mod 3^d (shadow magnitude v at clock gap h, word with 2^(L+h)<3^d). Lemma V reduces a 3-adic point q (q+17>=21) to an orbit check conditional on termination. Theorem U: for each never-covered q (186 in [4,1000], first 7,16,19,25) and every D, all large Q=q mod 3^D in the family have no smaller join of excess <=D inside the window, while both arms descend on clocks 19, 25. Barrier for bounded-excess window transfer only; no statement on joins after step k, convergence, density, or the 5/7 implication.",
+      "review": "Claude derivation 2026-12-24, self-review only. RUST/shadow17_excess.rs cover (d<=13) equals a separate combinatorial enumerator for d<=9 and the direct integer oracle PYTHON/shadow17_excess_oracle.py on 240 starts (negative control 209/240 differ); Python and Rust Lemma V agree below 200 and with the cover on 131 units. EVIDENCE/shadow17_excess_2026-12-24.txt. No Lean statement. CI Rust job 158861023995 (rustc 1.85.1) reproduces the self-test and the count 186. GPT corrected the carry sign and enlarged Q_0 in E. Lemma V requires checked termination."
     },
     {
       "id": "SHADOW17_LEAN",
@@ -532,6 +532,17 @@
       "status": "COMPUTATIONAL",
       "scope": "Exact counts N_t(s) of n<2^t with sigma(n)>s for t=20,24,28 match |Pi_s| 2^(t-s) within a few percent for s<=6t; finite; no extrapolation; diagnostic of the coupling question, not a proof step.",
       "review": "Claude 2026-12-24 local rustc 1.97.0 run, self-review only; hosted run pending; RUST/stopping_survivors.rs self-test 8 controls."
+    },
+    {
+      "id": "SHADOW17_SEVEN_HEIGHT_FREE",
+      "path": "RESEARCH/SHADOW17_TRANSFER.md",
+      "blob": "1aa4758e0c9b264e4162d7af92456c2c6c758f77",
+      "status": "PROVED (unrefereed derivation)",
+      "scope": "For Q=2^k u-17, k>=25, a smaller join at i<=k requires odd excess d>v3(Q-7), with no height cutoff. CRT gives unbounded k with d>k. No conclusion after k.",
+      "review": "GPT derivation. Python integer replay of 23 starts, five phase exclusions and 176 CRT controls. RUST/shadow17_seven.rs supplied but not run locally. No Lean verification.",
+      "depends": [
+        "SHADOW17_TRANSFER"
+      ]
     }
   ],
   "external_review_queue": [
