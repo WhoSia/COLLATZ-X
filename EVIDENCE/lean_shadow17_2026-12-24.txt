@@ -11,3 +11,11 @@ Rust job 158861023995: success, pinned rustc 1.85.1.
   sha256 shadow17.rs cd4f43554aa34bf048ea569e9dce9149c24ef29242df432cfb2cff1f9d19dc7a -> "shadow constants passed"
   sha256 shadow17_excess.rs cac4c55e582df6d40532785b683c2ee21e4175f818956692aa83e7623798d380 -> "shadow17_excess self-test passed"; --virtual 1000 -> never_covered count=186 (pinned by grep).
 Repository policy run 51412780531 (same commit): success, including the integer oracle self-test.
+
+Shadow17Transport (Lemma V transport and size steps), recorded by Claude.
+GitHub Actions run 51472599833 (Verify mathematical lemmas), tested commit 5945518, Lean job 159065263235: success, same Lean 4.19.0 / Mathlib c44e0c8e.
+  sha256 Shadow17Transport.lean f583fd331f3eef764ac6aea7ef79d1df43dbb7f76811d83c1b191796517d1a4a
+  lake env lean Shadow17Transport.lean: exit 0; sorry guard passed.
+  chain_eval, chain_shift, virtual_of_actual, actual_of_virtual, virtual_bound: [propext, Classical.choice, Quot.sound]
+  chain_nonpos: [propext, Quot.sound]
+Scope: affine evaluation 2^L y = 3^b x + c (c >= 0), sign preservation, the shift between Q = q + 3^b t and q in both directions, and 0 < z' < N for a virtual join with 0 < w' < N 2^h on a word with 2^(L+h) < 3^b. Not formalized: the shadow identity, the product comparison v <= 20.53 * 2^h, the cut lemma, the finite search.

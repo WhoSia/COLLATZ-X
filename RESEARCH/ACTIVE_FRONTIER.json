@@ -475,7 +475,7 @@
     {
       "id": "SHADOW17_TRANSFER",
       "path": "RESEARCH/SHADOW17_TRANSFER.md",
-      "blob": "be810e6250e1621139a59d0d80a52f34414254f8",
+      "blob": "0c474a755596508ed4ea2bcd746d860e9df428f5",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Both marked arms descend yet any smaller join through k needs positive odd excess. For Q=1,7 mod 9 excess >=3; by SHADOW17_UNIFORM_EXCESS in fact >=4.",
       "review": "Python exact controls passed. Claude review 2026-12-24 of cycle-suffix cancellation and 21-block pairing (correct; uses s<=b<=r and consecutiveness of the cycle factors); h=1 first-entry list reproduced by RUST/shadow17_excess.rs. Lean arithmetic drafts: see SHADOW17_LEAN. No claim of nonconvergence."
@@ -483,7 +483,7 @@
     {
       "id": "SHADOW17_UNIFORM_EXCESS",
       "path": "RESEARCH/SHADOW17_TRANSFER.md",
-      "blob": "be810e6250e1621139a59d0d80a52f34414254f8",
+      "blob": "0c474a755596508ed4ea2bcd746d860e9df428f5",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Theorem E: for Q=2^k u-17 (k>=25, Q>Q_0(d)) an excess-d smaller join at i<=k exists iff Q lies in explicit classes mod 3^d (shadow magnitude v at clock gap h, word with 2^(L+h)<3^d). Lemma V reduces a 3-adic point q (q+17>=21) to a finite orbit check. Theorem U: for each never-covered q (186 in [4,1000], first 7,16,19,25) and every D, all large Q=q mod 3^D in the family have no smaller join of excess <=D inside the window, while both arms descend on clocks 19, 25. Barrier for bounded-excess window transfer only; no statement on joins after step k, convergence, density, or the 5/7 implication.",
       "review": "Claude derivation 2026-12-24, self-review only. RUST/shadow17_excess.rs cover (d<=13) equals a separate combinatorial enumerator for d<=9 and the direct integer oracle PYTHON/shadow17_excess_oracle.py on 240 starts (negative control 209/240 differ); Python and Rust Lemma V agree below 200 and with the cover on 131 units. EVIDENCE/shadow17_excess_2026-12-24.txt. No Lean statement. CI Rust job 158861023995 (rustc 1.85.1) reproduces the self-test and the count 186."
@@ -507,6 +507,15 @@
       ],
       "scope": "Nested witness tiers for the least failing unit from the 343v1 certificate grammar (a in {5,7,25,35,49}; a in {5,7} above 19889N; both above 139221N). Constrains the selected witness only; equivalent-reformulation level.",
       "review": "GPT deduction 2026-12-23, registered by Claude 2026-12-24 without independent review; intermediate height guards and the grandchild count are unaudited."
+    },
+    {
+      "id": "SHADOW17_TRANSPORT_LEAN",
+      "path": "LEAN/Shadow17Transport.lean",
+      "blob": "021a0f4991f58714b43a834523a237e83d3db2c7",
+      "status": "PROVED (Lean-checked)",
+      "scope": "chain_eval, chain_nonpos, chain_shift, virtual_of_actual, actual_of_virtual, virtual_bound: the transport and size steps of Lemma V for integer shortcut chains. Not the shadow identity, product comparison, cut lemma or finite search.",
+      "review": "Claude 2026-12-24; CI run 51472599833 Lean job 159065263235 passed first run. Self-authored; no independent proof review.",
+      "kernel_receipt": "hosted: lake env lean Shadow17Transport.lean, exit 0; Lean 4.19.0 6caaee842e94, Mathlib c44e0c8e; chain_nonpos [propext, Quot.sound], the other five [propext, Classical.choice, Quot.sound]; EVIDENCE/lean_shadow17_2026-12-24.txt"
     }
   ],
   "external_review_queue": [
