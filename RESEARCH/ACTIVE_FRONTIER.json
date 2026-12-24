@@ -589,6 +589,16 @@
         "SAID_DURAN_ABS",
         "OFFSET_ONE_UNION"
       ]
+    },
+    {
+      "id": "OFFSET_ONE_LEAN",
+      "path": "LEAN/OffsetOne.lean",
+      "blob": "01b01ab99ec5573f33669017362ac07802e66688",
+      "status": "PROVED (Lean-checked)",
+      "scope": "offset_one_union and chain: for all h, d, a, N, #{n in [a,a+N): run h n != run h (n+d)} <= sum_{i<d} #{m in [a+i,a+i+N): run h m != run h (m+1)}, where run h x = (T^h x, odd count). Window form of OFFSET_ONE_UNION; the residue (Terras cylinder) step to f_h(d) <= d f_h(1) is not formalized.",
+      "review": "Claude 2026-12-24, self-authored, no independent review. #eval cross-check equals PYTHON/d1_union_check.py counts; negative control fails. Hosted CI step added; no hosted run retrieved yet. See EVIDENCE/lean_offset_one_2026-12-24.txt.",
+      "kernel_receipt": "local: lean OffsetOne.lean in LEAN/, exit 0, core Lean only; Lean 4.19.0 6caaee842e94 official release; source SHA-256 4a571bc094a5cbb733db0d0276f346459272874d4859880dd0aabbdd9f73e766; offset_one_union, chain: [propext, Quot.sound]; no sorryAx",
+      "depends": []
     }
   ],
   "external_review_queue": [
