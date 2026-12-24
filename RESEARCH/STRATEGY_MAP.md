@@ -4,7 +4,7 @@
 
 | Line | Established (public) | Known limit | Where the lab touches it |
 |---|---|---|---|
-| Density / almost all | Terras (1976) finite stopping time has natural density 1, Lean-formalized in `lechmazur/terras_density_one` (Lean 4.30.0-rc2; README read). Tao, arXiv 1909.03562 (Forum Math. Pi 2022): Col_min(N) < f(N) for almost all N in log density, any f -> infinity. Mazur (ProofAtlas, v2 2026-07-21, unrefereed) claims natural density and log time with a Lean formalization. | Tao, Remark 1.4: a uniform bound C_0 for almost all N is "almost as hard" as the conjecture. A density-one statement leaves a measure-zero exceptional set, which can contain a divergent orbit or a cycle. | Card D; `MAZUR_P` is the single external review target. |
+| Density / almost all | Terras (1976) finite stopping time has natural density 1, Lean-formalized in `lechmazur/terras_density_one` (Lean 4.30.0-rc2; README read). Tao, arXiv 1909.03562 (Forum Math. Pi 2022): Col_min(N) < f(N) for almost all N in log density, any f -> infinity. Mazur (ProofAtlas, v2 2026-07-21, unrefereed) claims natural density and log time with a Lean formalization. Consecutive-pair coalescence (Gao 1993 conjecture): Said Duran, Zenodo 10.5281/zenodo.23003524 (v1 2026-09-27, unrefereed), qualitative proof in Lean 4.32.2 (paper read; build not replayed); Leen, *Gao's Dyadic Density-One Coalescence Conjecture* (Oct 2026, unrefereed), rate k^(-1/2) from the pair absorption bound. | Tao, Remark 1.4: a uniform bound C_0 for almost all N is "almost as hard" as the conjecture. A density-one statement leaves a measure-zero exceptional set, which can contain a divergent orbit or a cycle. | Card D; `MAZUR_P` is the single external review target. |
 | Predecessor density | Krasikov–Lagarias (2003): at least x^0.84 integers below x reach 1. Tavares, arXiv 2608.27617 (unrefereed): Wirsching Conjectures 1 and 3, Conjecture 2 open. | Exponent 1 still would not give all integers. | E59, INTERVAL_RESIDUE_TRANSPORT, BOUNDED_RESIDUE_ROUTING. |
 | Cycle exclusion | Simons–de Weger (2005); Hercher (2023, J. Integer Seq. 26, 23.3.5, corrigendum 2026): no m-cycles with m <= 91, using linear forms in logarithms and the verification bound. Public Lean: m <= 34 and Christoffel/balanced cycles for all m (`IgnatiusPang/collatz-lean4-verified`, README only). | Every exclusion is for a restricted family (bounded m, bounded discrepancy, Christoffel neighbours). Effective lower bounds for 2^n - 3^u lose a power of n, so families with m growing in proportion to n are out of reach. | Card C, THEORY/CYCLES.md, ROTATION_LOCALIZATION, E77–E81. The frontier stop rule already forbids extending restricted families. |
 | Computation | Barina, J. Supercomput. 81, 810 (2025): all starts below 2^71 converge. | A finite range proves nothing universal. | E49 (cited premise, not replayed); RUST exhaustive checks. |
@@ -29,6 +29,7 @@ Check by theorem statement, not by name. README claims are the authors' own.
 - `lechmazur/terras_density_one` — Terras density-one theorem (`TerrasDensity.finiteStoppingTime_natDensity_one`).
 - `IgnatiusPang/collatz-lean4-verified` — cycle exclusion (m <= 34, balanced and Christoffel cycles), irrationality measure for log2 3, and a Barrier Ledger B-01–B-55 of machine-checked no-go statements. Compare with BARRIERS/ before adding an E entry about a strategy obstruction.
 - `visvirial/collatz-conjecture-lean`, `Kino1994/collatz-terras-lean`, `marsgwar/collatz`, `moreisee/collatz-conjecture-lean` — not yet read.
+- Said Duran, Zenodo 10.5281/zenodo.23003500 (Lean 4.32.2, Mathlib 905b95818eb3) — consecutive-pair chain exactness `TejonasGao.canon_paso`, almost sure absorption `MartasGao.martas`, Gao's conjecture `GaoEnunciado.conjetura_gao`. Compare before adding pair-process Lean lemmas (see OFFSET_ONE_REDUCTION).
 - Mazur ProofAtlas archives (the `MAZUR_P` target).
 
 ## Sources
@@ -40,6 +41,7 @@ Check by theorem statement, not by name. README claims are the authors' own.
 - Tavares: https://arxiv.org/abs/2608.27617
 - Hercher: https://arxiv.org/abs/2201.00406
 - Barina: https://doi.org/10.1007/s11227-025-07337-0
+- Said Duran: https://doi.org/10.5281/zenodo.23003524 ; Lean sources https://doi.org/10.5281/zenodo.23003500
 - Yolcu–Aaronson–Heule: https://arxiv.org/abs/2105.14697
 - Kurtz–Simon: https://researchr.org/publication/KurtzS07 (summary: https://wiki.bbchallenge.org/wiki/Generalized_Collatz_Problem)
 - Lagarias, annotated bibliography II: https://arxiv.org/abs/math/0608208
