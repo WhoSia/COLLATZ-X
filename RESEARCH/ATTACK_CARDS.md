@@ -2,6 +2,8 @@
 
 Objective: prove or disprove ordinary Collatz, both divergent positive orbits and nontrivial positive cycles. Do not mistake a finite sieve or equivalent formulation for progress. E-numbers are stable references, not milestones or a goal. Claude's reports are independent reviews, not authority; reproduce claims, inspect primary literature, and preserve valid disagreement.
 
+The public landscape and the known limit of each line are in [STRATEGY_MAP.md](STRATEGY_MAP.md); a new card names its line there.
+
 | Card | Current depth | Next concrete obstacle / stop test |
 |---|---|---|
 | A — Integer windows and word complexity | Dubickas Thm 5 -> E75 CRT -> E76 mean/complexity inequality | Can actual positive orbits force sufficiently long repeats or controlled-height rational approximations? Low-complexity assumption is not universal. |
