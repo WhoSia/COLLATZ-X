@@ -596,8 +596,8 @@
       "blob": "d99cd1abb7d46fdd2677c7f068d9aa6d48e5305d",
       "status": "PROVED (Lean-checked)",
       "scope": "offset_one_period: for all h, d>=0 and integer a, #{n in [a,a+2^h): run h n != run h (n+d)} <= d * #{n in [a,a+2^h): run h n != run h (n+1)}, i.e. f_h(d) <= d f_h(1), with run h x = (T^h x, odd count). Includes the pair Terras cylinder lemma run_shift and the window union bound offset_one_union. Negative d, absorption and the TV corollaries are not formalized.",
-      "review": "Claude 2026-12-24, self-authored, no independent review. #eval cross-check equals PYTHON/d1_union_check.py counts; negative control fails. Hosted CI step added; no hosted run retrieved yet. See EVIDENCE/lean_offset_one_2026-12-24.txt.",
-      "kernel_receipt": "local: lean OffsetOne.lean in LEAN/, exit 0, core Lean only; Lean 4.19.0 6caaee842e94 official release; source SHA-256 8f10d3dea3a601b6f5ee01db7be06167e9f620d106a4c0ecd91fe3eae8d1d7ab; offset_one_period, merged_shift: [propext, Classical.choice, Quot.sound]; run_shift, offset_one_union: [propext, Quot.sound]; no sorryAx",
+      "review": "Claude 2026-12-24, self-authored, no independent review. #eval cross-check equals PYTHON/d1_union_check.py counts; negative control fails. Hosted Actions run 51573415109 (Lean job 159397398447) passed on commit 7fa1532; that job does not print axioms. See EVIDENCE/lean_offset_one_2026-12-24.txt.",
+      "kernel_receipt": "local: lean OffsetOne.lean in LEAN/, exit 0, core Lean only; Lean 4.19.0 6caaee842e94 official release; source SHA-256 8f10d3dea3a601b6f5ee01db7be06167e9f620d106a4c0ecd91fe3eae8d1d7ab; offset_one_period, merged_shift: [propext, Classical.choice, Quot.sound]; run_shift, offset_one_union: [propext, Quot.sound]; no sorryAx; hosted: run 51573415109, Lean job 159397398447 success, same source",
       "depends": []
     }
   ],

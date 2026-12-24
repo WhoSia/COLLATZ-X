@@ -14,4 +14,4 @@ Cross-check (#eval): cnt badD h=10 d=3 over [0,1024): 948; bad1 h=10 over [0,102
 Negative control: replacing d by (d - 1) in offset_one_period makes the file fail (1 error).
 Theorems: offset_one_union (window union bound), run_shift (pair Terras cylinder lemma: run h (x + 2^h m) = (T^h x + 3^s m, s)), merged_shift, bad1_periodic, cnt_period, shiftedSum_period, offset_one_period (cnt badD over any full period <= d * cnt bad1 over it, i.e. f_h(d) <= d f_h(1) for d >= 0).
 Not formalized: negative d (symmetric, see the note), absorption itself, the total variation corollaries.
-Hosted CI: OffsetOne.lean is in verify-lemmas.yml (added in ac0a472).
+Hosted CI: Actions run 51573415109, Lean job 159397398447 success on commit 7fa1532 (lake env lean OffsetOne.lean, sorry grep); no axiom print in CI.
