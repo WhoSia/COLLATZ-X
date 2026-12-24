@@ -77,3 +77,9 @@ jobs:
           /tmp/shadow17_excess --self-test
           /tmp/shadow17_excess --virtual 1000 | tail -1 | tee /tmp/sx.log
           grep -q '^never_covered count=186 ' /tmp/sx.log
+          sha256sum stopping_survivors.rs
+          rustc --edition=2021 -O stopping_survivors.rs -o /tmp/ss
+          /tmp/ss --self-test
+          /tmp/ss 24 | tee /tmp/ss.log
+          grep -q '^24 286581 286581.000 1.0000$' /tmp/ss.log
+          grep -q '^t=24 maxsigma=287$' /tmp/ss.log
