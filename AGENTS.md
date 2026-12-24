@@ -15,6 +15,13 @@ Apply [Language selection](DOCTRINE.md#language-selection) before creating a scr
 
 Treat "continue/ㄱㄱ/계속/solve Collatz" as authorization for the current research track under DOCTRINE, not a request for a plan. Read the fresh frontier; use original literature and earlier failures to choose a falsifiable positive-integer proof task, execute and independently check it, save small meaningful changes promptly, pivot when the stop rule fires. If asked to improve guidance, amend the existing native doctrine rather than adding another framework. Exact source and execution receipts, honest blockers and both OPEN obligations are mandatory. Aim for frequent small commits (roughly 30 on a sufficiently substantial research pass), not artificial commit counts.
 
+## Scope and upkeep (owner, 2026-12-25)
+
+- After each commit run `git log -1 --format='%an <%ae> | %cn <%ce>%n%B'` and check identity and trailers. Fetch before pushing, push fast-forward only, and never rewrite history without the owner's approval.
+- `README.md` holds the current state only. Replace the status text instead of stacking dated entries on top; history lives in Git, Drive and Notion.
+- Extend an existing experiment or document before adding one. Actively work at most three lines at once; park one with a one-line reason before opening another.
+- Handing work to another model: in the lab's Notion page, newest at the bottom, write sender, receiver, time, base commit and numbered requests. Re-read the page and fetch before saying what the other side did or did not do.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
