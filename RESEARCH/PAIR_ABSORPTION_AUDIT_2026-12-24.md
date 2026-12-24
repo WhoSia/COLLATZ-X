@@ -1,6 +1,6 @@
 # Pair absorption bound: hand audit and finite replay (2026-12-24, Claude)
 
-Source read: Leen, *Quantitative Synchronization of Collatz Trajectories* (October 2026), Sections 2–4 for the audit, Sections 5–8 for reading only. Its Theorem 1.5 states a uniform pair absorption bound of the same form as external input S in GROWING_ODD_MODULUS_SYNCHRONIZATION.md, which cites a different paper (Exact Rates, Theorem 2.11). The two statements and proofs were not compared line by line.
+Source read: Leen, *Quantitative Synchronization of Collatz Trajectories* (October 2026), Sections 2–4 for the audit, Sections 5–8 for reading only. Its Theorem 1.5 states a uniform pair absorption bound of the same form as external input S in GROWING_ODD_MODULUS_SYNCHRONIZATION.md. S cites Leen, *Exact Rates in Collatz Synchronization*, Theorem 2.11; that proof was read afterwards on the same day (next section).
 
 ## Statement audited
 
@@ -18,6 +18,12 @@ No gap was found in Sections 2–4 by one reader. Steps checked:
 5. Boundary words 01, 11, 001, 101 and the geometric killed-moment recursion.
 6. Exit-time and Laplace estimate O(s · sqrt(λ)), the recovery decomposition, and the final assembly with burn-in O(1 + log(1 + |D|)).
 
+## The cited proof: Exact Rates, Lemmas 2.4–2.10 and Theorem 2.11
+
+The kernel (Proposition 2.1), holding bound, weights r and a = rq, half-line Green function, boundary words and killed-moment recursion are the same as above. The last assembly differs. Instead of a Laplace estimate, Lemma 2.10 truncates each excursion at x, bounds P(some excursion exceeds x) and the mean of the truncated sum by the expected number of departures times O(x^(-1/2)) and O(x^(1/2)), and bounds the even coasts by Markov. Theorem 2.11 then burns n_d = O(1 + log(1 + |d|)) steps and uses E s_n <= sqrt(n) and a bounded normalized-offset moment. Lemma 2.5 with constant 30 was checked in both ranges t >= (s+1)^2 and t < (s+1)^2.
+
+No gap was found. The two papers share their author and core lemmas, so this is not independent confirmation of the bound. Proposition 9.2 and the constant B were not examined here.
+
 ## Finite replay
 
 `python3 PYTHON/pair_absorption_check.py` (Python 3, standard library, about 20 s):
@@ -34,10 +40,10 @@ sqrt(h) · S_h(1) is 1.92, 2.46, 2.87, 3.12 at h = 8, 16, 24, 30 and still incre
 - No Lean or other kernel check of the bound; the paper's Lean files were not built.
 - External results used in Sections 5–7 (Korec, Tao, Matomäki–Radziwiłł) were not re-proved.
 - The minimum law in Section 8 depends on a companion paper that was not read.
-- No independent second reader.
+- No independent second reader, and no independent source for the bound.
 
 So input S stays OPEN in the frontier. Both global Collatz obligations remain OPEN.
 
 ## Next test
 
-Compare the Exact Rates proof of its Theorem 2.11 with this argument. If they are the same argument, formalize the kernel and the drift inequality in Lean 4 as the first reusable piece.
+Formalize the six-row kernel identity and the one-step drift inequality in Lean 4, since both proofs rest on them. An independent reader should attack Lemma 2.7 (trial recovery and the departure count), the least mechanical step.
