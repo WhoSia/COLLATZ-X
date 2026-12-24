@@ -2,11 +2,16 @@ Lean kernel receipt: LEAN/OffsetOne.lean (core Lean 4, no imports)
 Date: 2026-12-24, Claude, local cloud container.
 Toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release), official release tarball; matches LEAN/lean-toolchain.
 Command: lean OffsetOne.lean (in LEAN/) -> exit 0, no output.
-Source SHA-256: 4a571bc094a5cbb733db0d0276f346459272874d4859880dd0aabbdd9f73e766
-Axioms: 'OffsetOne.offset_one_union' and 'OffsetOne.chain' depend on [propext, Quot.sound]; no sorryAx.
-Cross-check (#eval in a separate copy): window a=7*2^40, N=2^h:
-  cnt badD h=10 d=1: 673, d=3: 948, shiftedSum d=3: 2019 (=3*673); h=12 d=5: 3602, shiftedSum: 13100 (=5*2620).
-  PYTHON/d1_union_check.integer_fail_count gives 673, 948, 3602 and f(1,12)=2620: equal.
-Negative control: weakening the right side to shiftedSum h a N (d-1) makes the file fail (1 error).
-Scope: window union bound and transitivity chain; the Terras cylinder step (counts over full periods depend only on residues) is not formalized.
-Hosted CI: OffsetOne.lean added to verify-lemmas.yml in the same change; no hosted run retrieved yet.
+Source SHA-256: 8f10d3dea3a601b6f5ee01db7be06167e9f620d106a4c0ecd91fe3eae8d1d7ab
+Axioms (separate copy with #print axioms):
+  OffsetOne.offset_one_period: [propext, Classical.choice, Quot.sound]
+  OffsetOne.merged_shift: [propext, Classical.choice, Quot.sound]
+  OffsetOne.run_shift: [propext, Quot.sound]
+  OffsetOne.offset_one_union: [propext, Quot.sound]
+  No sorryAx.
+Cross-check (#eval): cnt badD h=10 d=3 over [0,1024): 948; bad1 h=10 over [0,1024) and [5,1029): 673, 673; badD h=12 d=5 over [0,4096): 3602; bad1 h=12: 2620.
+  PYTHON/d1_union_check.integer_fail_count with base 7*2^40 gives 948, 673, 3602, 2620: equal.
+Negative control: replacing d by (d - 1) in offset_one_period makes the file fail (1 error).
+Theorems: offset_one_union (window union bound), run_shift (pair Terras cylinder lemma: run h (x + 2^h m) = (T^h x + 3^s m, s)), merged_shift, bad1_periodic, cnt_period, shiftedSum_period, offset_one_period (cnt badD over any full period <= d * cnt bad1 over it, i.e. f_h(d) <= d f_h(1) for d >= 0).
+Not formalized: negative d (symmetric, see the note), absorption itself, the total variation corollaries.
+Hosted CI: OffsetOne.lean is in verify-lemmas.yml (added in ac0a472).

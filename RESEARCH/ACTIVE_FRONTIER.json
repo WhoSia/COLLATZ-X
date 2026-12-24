@@ -576,7 +576,7 @@
       "blob": "61d35824089898f4e7107af71b4c700abd2725f6",
       "status": "PROVED (unrefereed derivation)",
       "scope": "For all h>=1 and integers d, f_h(d) <= |d| f_h(1), by transitivity of balanced merging and translation of residue sets. Elementary; weaker than Leen's log(1+|D|) dependence.",
-      "review": "Claude derivation 2026-12-24, self-review only; PYTHON/d1_union_check.py: 108 exact integer-vs-kernel cases, union bound for |d|<=64, h<=20, negative control detected."
+      "review": "Claude derivation 2026-12-24, self-review only; PYTHON/d1_union_check.py: 108 exact integer-vs-kernel cases, union bound for |d|<=64, h<=20, negative control detected. The d>=0 case is Lean-checked as OFFSET_ONE_LEAN (offset_one_period)."
     },
     {
       "id": "FIXED_MODULUS_LABEL",
@@ -593,11 +593,11 @@
     {
       "id": "OFFSET_ONE_LEAN",
       "path": "LEAN/OffsetOne.lean",
-      "blob": "01b01ab99ec5573f33669017362ac07802e66688",
+      "blob": "d99cd1abb7d46fdd2677c7f068d9aa6d48e5305d",
       "status": "PROVED (Lean-checked)",
-      "scope": "offset_one_union and chain: for all h, d, a, N, #{n in [a,a+N): run h n != run h (n+d)} <= sum_{i<d} #{m in [a+i,a+i+N): run h m != run h (m+1)}, where run h x = (T^h x, odd count). Window form of OFFSET_ONE_UNION; the residue (Terras cylinder) step to f_h(d) <= d f_h(1) is not formalized.",
+      "scope": "offset_one_period: for all h, d>=0 and integer a, #{n in [a,a+2^h): run h n != run h (n+d)} <= d * #{n in [a,a+2^h): run h n != run h (n+1)}, i.e. f_h(d) <= d f_h(1), with run h x = (T^h x, odd count). Includes the pair Terras cylinder lemma run_shift and the window union bound offset_one_union. Negative d, absorption and the TV corollaries are not formalized.",
       "review": "Claude 2026-12-24, self-authored, no independent review. #eval cross-check equals PYTHON/d1_union_check.py counts; negative control fails. Hosted CI step added; no hosted run retrieved yet. See EVIDENCE/lean_offset_one_2026-12-24.txt.",
-      "kernel_receipt": "local: lean OffsetOne.lean in LEAN/, exit 0, core Lean only; Lean 4.19.0 6caaee842e94 official release; source SHA-256 4a571bc094a5cbb733db0d0276f346459272874d4859880dd0aabbdd9f73e766; offset_one_union, chain: [propext, Quot.sound]; no sorryAx",
+      "kernel_receipt": "local: lean OffsetOne.lean in LEAN/, exit 0, core Lean only; Lean 4.19.0 6caaee842e94 official release; source SHA-256 8f10d3dea3a601b6f5ee01db7be06167e9f620d106a4c0ecd91fe3eae8d1d7ab; offset_one_period, merged_shift: [propext, Classical.choice, Quot.sound]; run_shift, offset_one_union: [propext, Quot.sound]; no sorryAx",
       "depends": []
     }
   ],
