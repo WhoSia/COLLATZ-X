@@ -15,4 +15,4 @@ Theorems: T, kernel (definitions); pow3_odd, emod_two, mul_half, T_even, T_odd,
 Scope: the exact one-step six-row pair-offset identity for the shortcut map on all integers.
 Not formalized: drift inequality, half-line Green function, boundary-word recursion,
   segment bound, any absorption rate (input S).
-Hosted CI: PairKernel.lean added to verify-lemmas.yml in the same change; no hosted run retrieved yet.
+Hosted CI: Actions run 51529037491, Lean job 159250673485 success on commit 7fad104 (lake env lean PairKernel.lean, Mathlib environment, sorry grep); no axiom print in CI.

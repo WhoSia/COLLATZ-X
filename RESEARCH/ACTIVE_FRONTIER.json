@@ -558,8 +558,8 @@
       "blob": "5409ea2f1d3ae88ac7389f9cdeda97625e0737af",
       "status": "PROVED (Lean-checked)",
       "scope": "kernel_step and rows row_ee, row_eo, row_oe, row_oo_pos, row_oo_zero, merge_absorbing: for every integer base b, offset D and s>=0, one shortcut step maps other=3^s*b+D to other'=3^s'*base'+D' with (s',D',swapped) given by the six-row kernel of PYTHON/pair_absorption_check.py. Exact algebra only; not the drift inequality, Green function, boundary recursion or any absorption rate, so input S stays OPEN.",
-      "review": "Claude 2026-12-24, self-authored, no independent proof review. Negative control (D+Q in row_oo_pos) fails. Hosted CI step added; no hosted run retrieved yet. See EVIDENCE/lean_pair_kernel_2026-12-24.txt.",
-      "kernel_receipt": "local: lean PairKernel.lean in LEAN/, exit 0, core Lean only (no Mathlib); Lean 4.19.0 6caaee842e94 official release; source SHA-256 dae904b2f4fa1806d385d493dbd7b82d9f35189463e2c5fed48cd4a791cb3541; kernel_step, merge_absorbing, row_oo_pos: [propext, Quot.sound]; no sorryAx",
+      "review": "Claude 2026-12-24, self-authored, no independent proof review. Negative control (D+Q in row_oo_pos) fails. Hosted Actions run 51529037491 (Lean job 159250673485) passed on commit 7fad104; that job does not print axioms. See EVIDENCE/lean_pair_kernel_2026-12-24.txt.",
+      "kernel_receipt": "local: lean PairKernel.lean in LEAN/, exit 0, core Lean only (no Mathlib); Lean 4.19.0 6caaee842e94 official release; source SHA-256 dae904b2f4fa1806d385d493dbd7b82d9f35189463e2c5fed48cd4a791cb3541; kernel_step, merge_absorbing, row_oo_pos: [propext, Quot.sound]; no sorryAx; hosted: run 51529037491, Lean job 159250673485 success, same source",
       "depends": []
     }
   ],
