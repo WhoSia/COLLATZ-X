@@ -67,7 +67,21 @@ def validate(doc, read, changed=()):
                 errors.append(f'{label}: unclosed dependency {dep}')
         if state == 'PROVED (Lean-checked)' and not c.get('kernel_receipt'):
             errors.append(f'{label}: no kernel receipt')
-    for path in set(changed) - tracked - ROUTING:
+    custody = set()
+    for i, c in enumerate(doc.get('custody', [])):
+        path, pin = c.get('path', ''), c.get('blob', '')
+        if not path or not pin or not c.get('note'):
+            errors.append(f'custody[{i}]: needs path, blob and note')
+            continue
+        try:
+            current = blob(read(path))
+        except OSError:
+            current = 'deleted'
+        if current != pin:
+            errors.append(f'custody[{i}]: stale custody pin {path}')
+        else:
+            custody.add(path)
+    for path in set(changed) - tracked - ROUTING - custody:
         errors.append(f'Unregistered scientific change: {path}')
     queue = doc.get('external_review_queue', [])
     if len(queue) > 1 or any(x not in by_id for x in queue):
@@ -157,7 +171,15 @@ def self_test():
     assert not validate(q, read)
     q['incoming_audits'][0]['status'] = 'LOST'
     assert 'incoming_audits[0]: invalid status' in validate(q, read)
-    print('PASS: 16 structural controls; no mathematical proof evaluated.')
+    q = copy.deepcopy(doc); q['custody'] = [{'path': 'RESEARCH/ledger.txt', 'blob': 'deleted', 'note': 'retired'}]
+    gone = lambda p: data if p == path else (_ for _ in ()).throw(OSError(p))
+    assert not validate(q, gone, ['RESEARCH/ledger.txt'])
+    assert 'custody[0]: stale custody pin RESEARCH/ledger.txt' in validate(q, read, ['RESEARCH/ledger.txt'])
+    q['custody'] = [{'path': 'RESEARCH/ptr.md', 'blob': blob(b'old'), 'note': 'pointer'}]
+    assert 'custody[0]: stale custody pin RESEARCH/ptr.md' in validate(q, read, ['RESEARCH/ptr.md'])
+    q['custody'] = [{'path': 'RESEARCH/ptr.md', 'blob': blob(data)}]
+    assert 'custody[0]: needs path, blob and note' in validate(q, read, ['RESEARCH/ptr.md'])
+    print('PASS: 20 structural controls; no mathematical proof evaluated.')
 
 
 if __name__ == '__main__':
