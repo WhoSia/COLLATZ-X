@@ -78,3 +78,20 @@ With k = 25 the counts differ from d = 9 on (|S_9| 1894 instead of 1895; uncover
 **Checks (2026-12-24).** rustc 1.97.0 local. `rustc --edition=2021 -O RUST/shadow17_excess.rs -o /tmp/sx && /tmp/sx --self-test` passes: cycle, h = 0, 1 admissible lists, malformed arguments rejected, the d <= 9 table equal to a separate combinatorial enumerator (scratch Python, itertools over odd positions), d = 1, 2 boundaries of the paper proof, a corrupted admissible set changing level 2, and virtual witnesses for q = 7, 10, 46. `python3 -I PYTHON/shadow17_excess_oracle.py --self-test` passes (forward replay of every witness, a corrupted inverse detected, no join of excess <= 0 found). The oracle searches backward from T^i(Q) on actual integers and shares no code with the Rust cover; on all 240 units with k = 25..30, u <= 60 its least excess (cap 9) equals the residue prediction, while shifting u by one disagrees on 209 of 240. Python and Rust implementations of Lemma V give the same never-covered list below 200 and agree with the residue cover on all 131 units q in [4, 199] at levels <= 13. Explicit instances: Q = 2^25 * 22746 - 17 (= 7 mod 3^10) and Q = 2^25 * 46038 - 17 (= 16 mod 3^10) have no join of excess <= 10; Q = 2^25 * 54 - 17 has least excess 4. Receipt: EVIDENCE/shadow17_excess_2026-12-24.txt. Lean: LEAN/Shadow17Transport.lean kernel-checks the transport of Lemma V in both directions and its size step 0 < z' < N (CI run 51472599833, EVIDENCE/lean_shadow17_2026-12-24.txt); the shadow identity, the product comparison, the cut lemma and the finite search are not formalized, so Theorems E and U are not Lean-checked.
 
 Scores (Claude, self-assessed): L 0.8, P 0.1, G 0.4, V 0.6.
+
+## No height threshold at residue seven (2026-12-24, GPT)
+
+Unrefereed deduction independent of Theorem E's threshold. For every Q=2^k u-17 (k>=25, u positive), **every smaller join inside the window has excess d > v3(Q-7)**. Thus even when the modulus grows alongside Q, no asymptotic size qualification is needed.
+
+Assume 1<=d<=v3(Q-7), write Q=7+3^d t with t>=1, and cut as in E. Put p=L+h. Translate z to z'=z-2^p t along the same first L decisions. Its endpoint x=24*2^h-v is positive since v<=4250*2^h/207. Hence z'>0 by sign preservation. Two cases exhaust the possibilities.
+
+* If 2^p < 3^d then z'<24 by the virtual size argument.
+* If 2^p > 3^d then z'<7-(2^p-3^d)t <7 by z<Q. This uses no carry estimate.
+
+Check z'=1..23 until reaching 1, after which odd-step endpoints are 2, too small since 207x >= 718*2^h. At each odd-step endpoint x enumerate h>=0 satisfying this last inequality, keeping v=24*2^h-x >=17 and either z'<7 or 2^(L+h)<3^d (d counts odd inputs to this cut). The complete list of (h,v) is (0,19),(1,22),(1,28),(1,31),(1,40). Under M all but 31 reach 1 or 5. For 31 the sequence is 31,46,23,34,17. At time 3 it is already on the cycle at 34 while M^2(17)=37. Distinct cycle phases never meet. Thus none is admissible. Nonpositive excess was excluded above. The finite list was independently computed with exact integers. A Rust replay is supplied separately.
+
+More generally any fixed never-covered q>=4 needs only Q=q+3^D t with t>=q-1: a nonexpanding cut forces z'<q-t<=1. For q=7 the finite check removes even that restriction.
+
+### Scale consequence
+
+For each k>=25 and D>=1 choose 1<=t<=2^k with 3^D t=-24 mod 2^k. Then Q=7+3^D t has the required form and Q<=7+2^k 3^D. For k=D>=25, both the protected window and the required excess grow at least as log_6(Q-7). With fixed k, excess exceeds log_3(Q-7)-k log_3(2) on this sequence. These are lower bounds on the cost of transferring marked-arm descents. They do not exclude later joins or prove any divergent orbit. Stop bounded-excess searches.
