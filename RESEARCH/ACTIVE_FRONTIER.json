@@ -564,6 +564,13 @@
       "status": "ANSWERED",
       "answered_in": "069338508024f3078d76a3f9380d915343f5c0a5",
       "note": "Cycle-suffix cancellation and 21-block pairing reviewed (correct); first-entry h=1 list reproduced in Rust; unbounded-h question answered by Theorems E, U (uniform obstruction to bounded-excess window transfer). Lean build added to CI; kernel result recorded separately."
+    },
+    {
+      "file": "COLLATZ-X_AGENT_REVIEW_AND_NEXT_GATE_20261224_pickle.md",
+      "received": "2026-12-24",
+      "from": "Pickle",
+      "status": "OPEN",
+      "note": "Agent review memo from the user's Pickle assistant (not GPT or Claude): Shadow17 independent cross-review, label tightening and equivalence pruning, PARTIAL study-note triage. Title only; file stays in the private COLLATZ-X Drive space."
     }
   ],
   "custody": [
