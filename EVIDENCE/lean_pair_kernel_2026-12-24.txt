@@ -1,0 +1,18 @@
+Lean kernel receipt: LEAN/PairKernel.lean (core Lean 4, no imports)
+Date: 2026-12-24, Claude (scheduled session), local cloud container.
+Toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release),
+  official release tarball lean-4.19.0-linux.tar.zst from github.com/leanprover/lean4; matches LEAN/lean-toolchain.
+Command: lean PairKernel.lean   (run in LEAN/) -> exit 0, no output (no errors, no warnings).
+Source SHA-256: dae904b2f4fa1806d385d493dbd7b82d9f35189463e2c5fed48cd4a791cb3541
+Axiom check (PairKernel.lean with appended #print axioms lines, run as a separate file):
+  'PairKernel.kernel_step' depends on axioms: [propext, Quot.sound]
+  'PairKernel.merge_absorbing' depends on axioms: [propext, Quot.sound]
+  'PairKernel.row_oo_pos' depends on axioms: [propext, Quot.sound]
+  No sorryAx.
+Negative control: replacing (D - Q)/2 by (D + Q)/2 in row_oo_pos makes the file fail (2 errors).
+Theorems: T, kernel (definitions); pow3_odd, emod_two, mul_half, T_even, T_odd,
+  row_ee, row_eo, row_oe, row_oo_pos, row_oo_zero, kernel_step, merge_absorbing.
+Scope: the exact one-step six-row pair-offset identity for the shortcut map on all integers.
+Not formalized: drift inequality, half-line Green function, boundary-word recursion,
+  segment bound, any absorption rate (input S).
+Hosted CI: PairKernel.lean added to verify-lemmas.yml in the same change; no hosted run retrieved yet.
