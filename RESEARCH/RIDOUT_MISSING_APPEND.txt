@@ -1,4 +1,4 @@
-# Pending append to canonical 00_MISSING_LITERATURE.txt — 2026-12-03
+# Pending append to the canonical Google Doc 00_MISSING_LITERATURE (document ID 163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY) — 2026-12-03
 # Deduplicate by DOI and allocate entry numbers after rereading the current ledger.
 
 Ridout, D. (1958) — The p-adic generalization of the Thue–Siegel–Roth theorem. Mathematika 5(1), 40–48.
