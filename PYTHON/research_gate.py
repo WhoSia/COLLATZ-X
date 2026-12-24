@@ -9,7 +9,8 @@ from pathlib import Path, PurePosixPath
 
 FRONTIER = 'RESEARCH/ACTIVE_FRONTIER.json'
 SCOPES = ('RESEARCH', 'BARRIERS', 'THEORY', 'LEAN')
-ROUTING = {FRONTIER, 'RESEARCH/ATTACK_CARDS.md', 'LEAN/README.md', 'BARRIERS/INDEX.md'}
+ROUTING = {FRONTIER, 'RESEARCH/ATTACK_CARDS.md', 'LEAN/README.md', 'BARRIERS/INDEX.md',
+           'RESEARCH/STRATEGY_MAP.md'}
 PRIVATE = re.compile(r'drive\.google\.com|docs\.google\.com|notion\.so|app\.notion\.com', re.I)
 PRIVATE_URL = (r'https?://(?:drive\.google\.com|docs\.google\.com|(?:www\.)?notion\.so|app\.notion\.com)'
                r'[^\s)\]>,;]*')
@@ -149,6 +150,8 @@ def self_test():
     assert not validate(doc, read, [path, FRONTIER])
     assert 'a: stale artifact pin' in validate(doc, lambda _: b'changed')
     assert 'Unregistered scientific change: THEORY/new.md' in validate(doc, read, ['THEORY/new.md'])
+    assert not validate(doc, read, ['RESEARCH/STRATEGY_MAP.md'])
+    assert 'Unregistered scientific change: RESEARCH/STRATEGY_MAPS.md' in validate(doc, read, ['RESEARCH/STRATEGY_MAPS.md'])
     q = copy.deepcopy(doc); q['claims'].append(copy.deepcopy(q['claims'][0]))
     assert 'Duplicate claim IDs.' in validate(q, read)
     q = copy.deepcopy(doc); q['claims'][0]['status'] = 'CONDITIONAL'
@@ -179,7 +182,7 @@ def self_test():
     assert 'custody[0]: stale custody pin RESEARCH/ptr.md' in validate(q, read, ['RESEARCH/ptr.md'])
     q['custody'] = [{'path': 'RESEARCH/ptr.md', 'blob': blob(data)}]
     assert 'custody[0]: needs path, blob and note' in validate(q, read, ['RESEARCH/ptr.md'])
-    print('PASS: 20 structural controls; no mathematical proof evaluated.')
+    print('PASS: 22 structural controls; no mathematical proof evaluated.')
 
 
 if __name__ == '__main__':
