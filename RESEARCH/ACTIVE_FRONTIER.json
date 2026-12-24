@@ -587,8 +587,9 @@
       "file": "COLLATZ-X_AGENT_REVIEW_AND_NEXT_GATE_20261224_pickle.md",
       "received": "2026-12-24",
       "from": "Pickle",
-      "status": "OPEN",
-      "note": "Agent review memo from the user's Pickle assistant (not GPT or Claude); file stays in the private COLLATZ-X Drive space. Read in full 2026-12-24 by Claude. Step 1 (independent Shadow17 review): DEFERRED, since any Claude session reviewing Claude-authored Shadow17 work is self-review; needs GPT or a human, and MAZUR_P stays the single external review target. Step 2 (renaming PROVED (unrefereed derivation)): DECLINED here, because status vocabulary is owned by DOCTRINE and changes need the owner; recent review fields already say self-review only. Step 3 (PARTIAL study-note triage): DEFERRED, no notes edited this run. Snapshot facts were not re-verified line by line."
+      "status": "PARTIAL",
+      "note": "Agent review memo from the user's Pickle assistant (not GPT or Claude); file stays in the private COLLATZ-X Drive space. Read in full 2026-12-24 by Claude. Step 1 (independent Shadow17 review): DEFERRED, since any Claude session reviewing Claude-authored Shadow17 work is self-review; needs GPT or a human, and MAZUR_P stays the single external review target. Step 2 (renaming PROVED (unrefereed derivation)): DECLINED here, because status vocabulary is owned by DOCTRINE and changes need the owner; recent review fields already say self-review only. Step 3 (PARTIAL study-note triage): DEFERRED, no notes edited this run. Snapshot facts were not re-verified line by line.",
+      "answered_in": "7e587af92664c1a341d7052fdf6ed93c7b28aa36"
     }
   ],
   "custody": [
