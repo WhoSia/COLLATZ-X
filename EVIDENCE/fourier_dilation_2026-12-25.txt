@@ -1,0 +1,29 @@
+Finite controls: PYTHON/fourier_dilation_check.py (2026-12-25, Claude, workspace container).
+Corresponds to RESEARCH/OFFSET_ONE_REDUCTION.md Corollary 4 (lemmas 4.1-4.3 and the obstruction).
+Python: Python 3.12.16. Standard library only. Not edited into any CI workflow; run locally.
+Source SHA-256: 3fc564b7f95b4307bdeca7a927fd0372b5a931a71e997cff98c44748ce4d615b
+RESEARCH/OFFSET_ONE_REDUCTION.md SHA-256: 80a636dd926f4b0828d9ad3dfd4caa79994d5dbc2211951a4841156238dad917
+
+Command: python3 -I PYTHON/fourier_dilation_check.py --self-test
+SELF-TEST PASS: telescoping rel err 5.6e-09, bound 0.9998, 3000 kernel steps, absorbed [0, 100, 87], residual 1.52 <= 17, 0.94 <= 54, n mod 2 control 0.499
+
+Command: python3 -I PYTHON/fourier_dilation_check.py
+E1 telescoping max relative error 5.56e-09; max deflated product 0.999825 (<= pi/2 = 1.570796)
+E2 six-row pair kernel vs simultaneous T iteration: 3000 step checks, Y = 3^s X + D preserved
+E3 absorbed within h<=8 on [R0*2^h, +600) (256000..256599): c=0 73, c=1 309, c=2 299 starts; label violations 0
+E4 N=3888: 3-dilation b(M)+8=1713 (worst residual so far 264.4, least slack 1448.6); 2-dilation b_2+R0+4=1724 (worst residual 570.7, least slack 1153.3)
+E4 N=11664: 3-dilation b(M)+8=4269 (worst residual so far 264.4, least slack 1448.6); 2-dilation b_2+R0+4=2698 (worst residual 570.7, least slack 1153.3)
+E4 N=34992: 3-dilation b(M)+8=11057 (worst residual so far 264.4, least slack 1448.6); 2-dilation b_2+R0+4=5379 (worst residual 570.7, least slack 1153.3)
+E4 N=104976: 3-dilation b(M)+8=30221 (worst residual so far 264.4, least slack 1448.6); 2-dilation b_2+R0+4=13093 (worst residual 570.7, least slack 1153.3)
+E5 deflated transfer factor prod_{j<k} |mu3(3^j x)| / 3^k (self-similar at x = c/N)
+    k=2  x=0.25: 0.11111  x=9.52599e-06: 1.00000  x=1.9052e-05: 1.00000
+    k=4  x=0.25: 0.01235  x=9.52599e-06: 1.00000  x=1.9052e-05: 1.00000
+    k=6  x=0.25: 0.00137  x=9.52599e-06: 0.99992  x=1.9052e-05: 0.99968
+    k=8  x=0.25: 0.00015  x=9.52599e-06: 0.99359  x=1.9052e-05: 0.97450
+E6 sup over the frequency set of |D_N(alpha)|/N (context only):
+    N=3888: sup=0.12937 at alpha=0.5
+    N=11664: sup=0.03764 at alpha=0.5
+    N=34992: sup=0.01455 at alpha=0.5
+    N=104976: sup=0.00706 at alpha=0.5
+E7 negative controls: label n mod 2: b/M=1.000, |D_M(1/2)|/M=0.5000; label 1_3: b/M=1.333, |D_M(1/3)|/M=0.3333
+TOTAL PASS: affine-row dilation controls E1-E6 and negative controls E7
