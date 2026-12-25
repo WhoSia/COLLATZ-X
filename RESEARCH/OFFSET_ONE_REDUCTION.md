@@ -1,6 +1,6 @@
 # Offset-one reduction of the pair absorption input
 
-2026-12-24, Claude. Status: the lemma is PROVED (unrefereed derivation, elementary); the corollaries are CONDITIONAL on external absorption results for the single offset D=1. Both global obligations (divergence, nontrivial cycles) remain OPEN. Nothing here shows that any integer reaches 1.
+2026-12-24, Claude. Status: the lemma is PROVED (unrefereed derivation, elementary); the corollaries are CONDITIONAL on external absorption results for the single offset D=1. Both global obligations (divergence, nontrivial cycles) remain OPEN. Nothing here shows that any integer reaches 1. 2026-12-25: Corollary 4 adds the level-one affine-row relation and the dilation identities, conditional on level-one absorption, and records why they do not close the low-frequency range.
 
 ## Placement (STRATEGY_MAP entry filters)
 
@@ -50,6 +50,54 @@ Consequences, with h=floor(log2(X)/2), N=floor(delta X), fixed R0: under D1-qual
 
 Placement. Same line and no escape step: this is equidistribution of invariant sets, and it holds verbatim for 3x−1 and 3x+q given their own pair absorption, where cycle basins are nontrivial invariant sets. It cannot exclude a divergent orbit or a cycle. Prior work: Yates, *Fourier uniformity of invariant sets of the 2-adic 3x+1 map, via coalescence of affine rows* (Zenodo 10.5281/zenodo.25513157, v3, 22 December 2026, unrefereed) claims Fourier uniformity of inverse-invariant sets uniformly over all frequencies, including those tending to 0, by coalescence of 3^a n+c and 3^b n+d. Only the record abstract was read. If that claim holds, Corollary 3 is a special case of it. L=0.9, P=0.1, G=0.6, V=0.5.
 
+## Corollary 4 (2026-12-25): affine-row coalescence and the dilation identities
+
+Status: the identities below are PROVED (unrefereed derivation), CONDITIONAL on level-one pair absorption: that the canonical pair process of Leen, started from the state (1,c), c ∈ {0,1,2}, is absorbed almost surely. That is the second sentence of Leen, *Quantitative synchronization of Collatz trajectories*, Theorem 1.5 ("every initial state (s,D), s >= 0, is absorbed almost surely"), behind the one-reader audit in PAIR_ABSORPTION_AUDIT_2026-12-24.md (sections 2–4). No density theorem is used. The full-frequency statement claimed by Yates is NOT proved here; the last part records where these identities stop.
+
+### Lemma 4.1 (affine-row relation)
+
+Let a: N -> [-1,1] be T-invariant above R0: a(T(n)) = a(n) for n >= R0. (C-invariance above R0 as in Corollary 3 implies this: for odd n, C(n)=3n+1 and C(3n+1)=T(n); for even n, T(n)=C(n).) For c in {0,1,2} put b_c(M) = #{1 <= n <= M : a(3n+c) != a(n)} and b(M) = b_0(M)+b_1(M)+b_2(M). Then for every horizon h >= 1 and every M >= 1,
+
+    b_c(M) <= M f_h(c) + 2^h + R0 2^h,    f_h(c) := P_{(1,c)}(tau_c > h),                       (4.1)
+    |d_{3M} - d_M| <= (b(M)+4)/(3M),       |d_{2M} - d_M| <= (b_2(M)+R0+1)/(2M),    d_M = M^{-1} sum_{n<=M} a(n).   (4.2)
+
+Since f_h(c) -> 0 (a.s. absorption), b(M)/M -> 0 as M -> infinity.
+
+Proof. Run the canonical pair process of Leen from the state (1,c) with base X = n: Y = 3X + c = 3n+c. Every step replaces the two entries by their T-images simultaneously (the six-row kernel of PYTHON/pair_absorption_check.py; the last row swaps which entry is called the base), so at time t the entries are T^t(n) and T^t(3n+c), and absorption (state (0,0)) means T^h(n) = T^h(3n+c). If h <= H and n >= R0 2^H, then T(x) >= x/2 gives T^t(n) >= n/2^t >= R0 and T^t(3n+c) >= R0 for t <= h; hence
+
+    a(3n+c) = a(T^h(3n+c)) = a(T^h(n)) = a(n).
+
+{tau_c > h} is a union of residue classes mod 2^h (Leen's cylinder statement: each parity word of length h is one class mod 2^h, of measure 2^{-h}), so it has density f_h(c) in every interval. Counting it on [1,M] and adding the excluded n < R0 2^h gives (4.1); h -> infinity gives b(M)/M -> 0. Integrating (4.3)–(4.4) at x = 0 gives (4.2). ∎
+
+### Lemma 4.2 (dilation identities)
+
+With e(x) = exp(2 pi i x), mu_3(x) = 1+e(x)+e(2x), mu_2(x) = 1+e(x) and S_M(x) = sum_{n<=M} a(n) e(x n):
+
+    S_{3M}(x) = mu_3(x) S_M(3x) + O(b(M)+4),              (4.3)
+    S_{2M}(x) = mu_2(x) S_M(2x) + O(b_2(M)+R0+1).          (4.4)
+
+Proof. For (4.3) split m in [1,3M] as m = 3n+c: c=0 with n=1..M, c=1,2 with n=0..M-1; the n=0 terms a(c)e(cx) and the range shift by one cost O(1), and replacing a(3n+c) by a(n) costs b_c(M). For (4.4) split m <= 2M into even m = 2n (a(2n) = a(n) above R0, n=1..M) and odd m = 2n+1 (a(2n+1) = a(T(2n+1)) = a(3n+2) above R0, n=0..M-1); the n < R0/2 exceptions and the a(3n+2) -> a(n) replacement cost O(R0 + b_2(M)). ∎
+
+### Lemma 4.3 (exact telescoping)
+
+For every real x and every k >= 1,
+
+    prod_{j<k} |mu_3(3^j x)| = |sin(3^k pi x)/sin(pi x)|,     3^{-k} prod_{j<k} |mu_3(3^j x)| <= pi/2.      (4.5)
+
+Proof. |mu_3(x)| = |1+e(x)+e(2x)| = |sin(3 pi x)/sin(pi x)| and the product telescopes. For the bound let rho = ||x||_Z: |sin(pi x)| >= 2 rho and |sin(3^k pi x)| <= min(1, pi 3^k rho); if pi 3^k rho <= 1 the deflated ratio is at most pi/2, otherwise 3^{-k}/(2 rho) < pi/2. ∎
+
+### Obstruction: the identities do not close the low-frequency range
+
+Unrolling (4.3) from N = 3^k N_0 to the scale N_0 gives, for every frequency alpha,
+
+    D_N(alpha) = [prod_{j<k} mu_3(3^j alpha)] D_{N_0}(3^k alpha) + sum_{l<k} [prod_{j<l} mu_3(3^j alpha)] E_l,
+
+with D_M(x) = S_M(x) - d_M C_M(x) (C_M(x) = sum_{n<=M} e(xn)) and |E_l| <= b(M_l)+8. By (4.5) the l-th error is weighted by |sin(3^l pi alpha)/sin(pi alpha)|. At alpha = c/N with c fixed: 3^k alpha = c/N_0, so the terminal sum sits again at the same relative frequency c/N_0, the prefactor equals |sin(pi c/N_0)|/|sin(pi c/N)| ~ N/N_0 = 3^k, and the main term is bounded by (N/N_0) N_0 = N: the recursion is exactly self-similar and does not contract. The deflated transfer factors 3^{-k} prod_{j<k}|mu_3(3^j alpha)| tend to 1 at alpha = c/N (0.994 at N = 3^8*16, k=8, c=1; 0.99992 at k=6; PYTHON/fourier_dilation_check.py E5) while they decay geometrically at alpha = 1/4 (E5). The error weights |sin(3^l pi alpha)/sin(pi alpha)| ~ 3^l cancel the scale shrink: the total error is of order N sum_l b(M_l)/M_l, which grows with the number of levels k (deep scales have no small b/M). The 2-dilation (4.4) behaves the same way at alpha = c/N since |mu_2(alpha)| -> 2. So pair absorption plus the coupling n <-> 3n+c alone does not give sup_alpha |D_N(alpha)| = o(N): the failing step is the self-similarity at alpha ~ 1/N and the accumulation of k o(N) errors. What the identities do give is a correlation transfer: with R_N(alpha) = |S_N(alpha)|/N, (4.3) and (4.4) give R_{N/Q}(Q alpha) >= R_N(alpha) - o(1) along every Q = 2^a 3^b (since |mu_3| <= 3 and |mu_2| <= 2), and the density drift (4.2).
+
+The low-frequency uniformity therefore still needs one of two inputs this note does not supply: an orthogonality or averaging statement for the (2,3)-dilates (the mechanism Yates's abstract describes), or a quantitative form of the density theorem D (a rate for |F(x) - d x|). This closes the test "derive it from pair absorption plus the multiplicative coupling alone" with a recorded obstruction.
+
+Placement. Same line (density / almost all), no escape step: equidistribution of invariant sets, verbatim for 3x−1 and 3x+q with their own pair absorption. Prior work: Yates (Zenodo 10.5281/zenodo.25513157 v3, abstract only; zenodo.org answers HTTP 403 from this workspace, 2026-12-24 and 2026-12-25); his route also rests on coalescence of affine rows. The identities are elementary consequences of Leen's state (1,c); no novelty is claimed. L 0.9, P 0.1, G 0.6, V 0.6.
+
 ## Finite checks
 
 `python3 PYTHON/d1_union_check.py` (Python 3, standard library, about 2 s; source SHA-256 316a300c668d498bd2320a0c5d37d7ffdb5a8c89e9377ea771ab852ece79c831):
@@ -61,6 +109,8 @@ Placement. Same line and no escape step: this is equidistribution of invariant s
 
 `python3 -I PYTHON/fourier_label_check.py` (standard library, about 6 s; source SHA-256 a1ad999c6ca6564a9e7e830cce9353bc7b2ccff8fe01f939239e03ad35014aac; `--self-test` needs no data): label = parity of the first C-orbit value below R0=1000, I=[2^22, 2^22+2^15), h=8, D in {1,4,16,64}, 11 frequencies including two irrational ones. The inequality |S| <= |K_D| N + (1/D) sum B_d + D (a weaker form of step (iii) before dividing) holds in all 44 cases, and the transitivity bound on B_d holds for every d<D. Here f_8(1)=0.68, so the bound itself is far from small; the measured |S|/N is between 0.001 and 0.012. Negative control: the non-invariant label n mod 2 violates the inequality at alpha=1/2, D=2 (slack −5246). The self-test also checks that the range guard X>=R0 2^h fires.
 
+`python3 -I PYTHON/fourier_dilation_check.py` (standard library, about 4 s; `--self-test` needs no data): label = parity of the first C-orbit value below R0=1000, as in `fourier_label_check.py`. E1: telescoping identity (4.5), relative error 5.6e-9 over 600 (alpha,k); deflated product <= 0.99983 < pi/2. E2: 3000 kernel steps from random states (s,D) against simultaneous T iteration, Y = 3^s X + D preserved. E3: at H=8, on n in [256000, 256600), absorbed starts c=0: 73, c=1: 309, c=2: 299; label violations a(3n+c) != a(n): 0. E4: (4.3) residual <= b(M)+8 on 4 scales (N = 3888..104976) and 11 frequencies (least slack 1448.6); (4.4) residual <= b_2(M)+R0+4 (least slack 1153.3). E5: deflated product 0.111/0.0123/0.00137/0.00015 at alpha=1/4 for k=2,4,6,8, and 1.00000/1.00000/0.99992/0.99359 at alpha=1/N (self-similar). E6: sup over 46 frequencies of |D_N(alpha)|/N = 0.129, 0.0376, 0.0146, 0.00706 at N = 3888, 11664, 34992, 104976 (alpha = 1/2; context only, not a proof). E7 negative controls: label n mod 2 has b/M = 1.000 and |D_M(1/2)|/M = 0.500; label 1_{3|n} has b/M = 1.333 and |D_M(1/3)|/M = 0.333.
+
 These are finite controls of the definitions and of the kernel; the lemma is the transitivity argument above.
 
 ## Relation to PAIR_KERNEL_LEAN
@@ -70,3 +120,5 @@ Said Duran's Lemma 2.1 (`TejonasGao.canon_paso`) already proves in Lean that his
 ## Scores and next test
 
 L=0.9, P=0.1, G=0.5, V=0.6 (formative, not probabilities). Next: build Said Duran's archived Lean project, if it can be obtained lawfully, to turn D1-qualitative from an author-reported result into a locally replayed kernel receipt. Then check that `MartasGao.martas` states P(sigma>h) -> 0 for the chain that the residue transport uses. Neither step touches the two OPEN obligations.
+
+Follow-up 2026-12-25 (Corollary 4): the level-one affine-row relation and the dilation identities (4.3)–(4.5) are proved conditional on level-one absorption, and the low-frequency gap is narrowed to one precise missing input (an orthogonality statement for the (2,3)-dilates, or a rate for the density theorem D).
