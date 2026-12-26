@@ -1,0 +1,20 @@
+COLLATZ-X exact census receipt, 2026-12-27 (Asia/Seoul)
+gate: BARRIERS/E102.md, divergence Q one-point value-prefix coupling census
+rustc: 1.101.0, target x86_64-unknown-linux-musl, -O
+command: ./prefix_residue_clustering --self-test -> PASS: 28 prefix-residue clustering controls
+command: python3 -I PYTHON/prefix_residue_clustering_check.py --self-test -> PASS: 44 prefix-residue oracle controls
+command: ./prefix_residue_clustering 30
+columns: t, |Pi_t|, distinct, max ratio-e window, its fraction, top window count, 16-bin max/min, XOR, sum
+t=4 count=3 distinct=true max_e=3 max_e_at=7 max_e_frac=1.0000 top_e=3 top_frac=1.0000 max_2=2 max_2_frac=0.6667 hist16_max=1 hist16_min=0 xor=0000000000000003 sum=0000000000000021
+t=8 count=19 distinct=true max_e=13 max_e_at=103 max_e_frac=0.6842 top_e=13 top_frac=0.6842 max_2=10 max_2_frac=0.5263 hist16_max=2 hist16_min=0 xor=000000000000007f sum=0000000000000abd
+t=12 count=226 distinct=true max_e=142 max_e_at=1511 max_e_frac=0.6283 top_e=142 top_frac=0.6283 max_2=114 max_2_frac=0.5044 hist16_max=18 hist16_min=12 xor=00000000000003cc sum=0000000000070ce2
+t=16 count=2114 distinct=true max_e=1337 max_e_at=24111 max_e_frac=0.6325 top_e=1337 top_frac=0.6325 max_2=1056 max_2_frac=0.4995 hist16_max=139 hist16_min=127 xor=000000000000534c sum=0000000004209eda
+t=20 count=27328 distinct=true max_e=17283 max_e_at=385767 max_e_frac=0.6324 top_e=17283 top_frac=0.6324 max_2=13680 max_2_frac=0.5006 hist16_max=1740 hist16_min=1676 xor=000000000002744c sum=000000035754c49c
+t=24 count=286581 distinct=true max_e=181195 max_e_at=6172007 max_e_frac=0.6323 top_e=181195 top_frac=0.6323 max_2=143201 max_2_frac=0.4997 hist16_max=18004 hist16_min=17860 xor=0000000000b50fff sum=0000022fc05587cb
+t=28 count=3524586 distinct=true max_e=2228128 max_e_at=98751903 max_e_frac=0.6322 top_e=2228128 top_frac=0.6322 max_2=1762293 max_2_frac=0.5000 hist16_max=220697 hist16_min=219857 xor=0000000008000000 sum=0001ae3f863a2926
+t=29 count=6385637 distinct=true max_e=4036549 max_e_at=197503807 max_e_frac=0.6321 top_e=4036549 top_frac=0.6321 max_2=3192950 max_2_frac=0.5000 hist16_max=399342 hist16_min=398966 xor=000000000c865cb3 sum=00061707daaca607
+t=30 count=12771274 distinct=true max_e=8072967 max_e_at=395007647 max_e_frac=0.6321 top_e=8072967 top_frac=0.6321 max_2=6385637 max_2_frac=0.5000 hist16_max=798406 hist16_min=797999 xor=0000000020000000 sum=00185c0c55594c0e
+note: max ratio-e window is the top window [2^t/e, 2^t) for t>=10; fraction converges to 1-1/e = 0.6321205588
+--- sha256 ---
+c116897d5369e0c1dc5c7be53241bf91f153276413ded88d301afb5f4314e681  RUST/prefix_residue_clustering.rs
+f41ac8a9d402ef53a634177695083d6e8fa496b6e93c29bdc7472cc7b3eefc5d  PYTHON/prefix_residue_clustering_check.py
