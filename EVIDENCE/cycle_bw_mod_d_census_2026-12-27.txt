@@ -1,0 +1,13 @@
+COLLATZ-X exact check receipt, 2026-12-27 (Asia/Seoul)
+gate: BARRIERS/E101.md, CYCLE_BW_MOD_D finite census and saving exponent
+command: python3 -I PYTHON/cycle_bw_mod_d_census.py --self-test
+result:
+n=2003 u=1263 log2(N2)/n=0.6475 log2(D/N2)=705.3 saving exponent=0.3522
+PASS: 58 census controls; no cycle excluded beyond the finite census.
+command: python3 -I PYTHON/bounded_discrepancy_scale_pinning.py (H1 row at n=2003)
+H1 n=2003 band=2: log2(N)/n=0.6475 log2(N/D)=-705.3
+H1 n=2003 band=3: log2(N)/n=0.8019 log2(N/D)=-395.9
+exact: D^0.647 < N2 < D^0.648 and D^0.802 < N3 < D^0.803 (N^1000 vs D^647/648/802/803)
+saving: log2 D=2002.170, log2(D/N2)=705.25, saving exponent 0.3522; c=3: 0.1977
+--- sha256 ---
+5e7bf97a288e7db3eeecea5c30f9e68aad46fd6edb2b44b55c83ef9d7378b2ca  PYTHON/cycle_bw_mod_d_census.py

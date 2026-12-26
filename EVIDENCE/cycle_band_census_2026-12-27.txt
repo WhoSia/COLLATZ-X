@@ -1,0 +1,74 @@
+COLLATZ-X exact census receipt, 2026-12-27 (Asia/Seoul)
+gate: BARRIERS/E101.md, CYCLE_BW_MOD_D bounded-discrepancy divisibility census
+rustc: 1.101.0, target x86_64-unknown-linux-musl, -O
+command: ./cycle_band_census 36 52
+self-test: ./cycle_band_census --self-test -> PASS: 44 rust census controls
+python oracle: python3 -I PYTHON/cycle_bw_mod_d_census.py --self-test -> PASS: 58 census controls
+cross-check: Rust and Python agree on all 78 (n,u) rows n<=16 (total, prim, prim_sol, nonprim_sol, XOR, sum)
+band d<2 (thr 2000), n=2..36: prim_sol=2 only at n=2; nonprim_sol=2 for even n>=4, 0 for odd n
+band d<1.214 (thr 1214), n=2..52: prim_sol=2 only at n=2; nonprim_sol=2 for even n>=4, 0 for odd n
+--- C2 summary ---
+C2 n=2 band_words=2 prim_sol=2 nonprim_sol=0
+C2 n=3 band_words=3 prim_sol=0 nonprim_sol=0
+C2 n=4 band_words=10 prim_sol=0 nonprim_sol=2
+C2 n=5 band_words=25 prim_sol=0 nonprim_sol=0
+C2 n=6 band_words=41 prim_sol=0 nonprim_sol=2
+C2 n=7 band_words=98 prim_sol=0 nonprim_sol=0
+C2 n=8 band_words=210 prim_sol=0 nonprim_sol=2
+C2 n=9 band_words=354 prim_sol=0 nonprim_sol=0
+C2 n=10 band_words=687 prim_sol=0 nonprim_sol=2
+C2 n=11 band_words=1254 prim_sol=0 nonprim_sol=0
+C2 n=12 band_words=2293 prim_sol=0 nonprim_sol=2
+C2 n=13 band_words=4979 prim_sol=0 nonprim_sol=0
+C2 n=14 band_words=7156 prim_sol=0 nonprim_sol=2
+C2 n=15 band_words=14503 prim_sol=0 nonprim_sol=0
+C2 n=16 band_words=26290 prim_sol=0 nonprim_sol=2
+C2 n=17 band_words=49011 prim_sol=0 nonprim_sol=0
+C2 n=18 band_words=76964 prim_sol=0 nonprim_sol=2
+C2 n=19 band_words=147744 prim_sol=0 nonprim_sol=0
+C2 n=20 band_words=226035 prim_sol=0 nonprim_sol=2
+C2 n=21 band_words=452525 prim_sol=0 nonprim_sol=0
+C2 n=22 band_words=687084 prim_sol=0 nonprim_sol=2
+C2 n=23 band_words=1453324 prim_sol=0 nonprim_sol=0
+C2 n=24 band_words=2119101 prim_sol=0 nonprim_sol=2
+C2 n=25 band_words=3926625 prim_sol=0 nonprim_sol=0
+C2 n=26 band_words=6364789 prim_sol=0 nonprim_sol=2
+C2 n=27 band_words=12231516 prim_sol=0 nonprim_sol=0
+C2 n=28 band_words=17638204 prim_sol=0 nonprim_sol=2
+C2 n=29 band_words=37460692 prim_sol=0 nonprim_sol=0
+C2 n=30 band_words=47427171 prim_sol=0 nonprim_sol=2
+C2 n=31 band_words=106144930 prim_sol=0 nonprim_sol=0
+C2 n=32 band_words=155605970 prim_sol=0 nonprim_sol=2
+C2 n=33 band_words=277922868 prim_sol=0 nonprim_sol=0
+C2 n=34 band_words=440930549 prim_sol=0 nonprim_sol=2
+C2 n=35 band_words=786413373 prim_sol=0 nonprim_sol=0
+C2 n=36 band_words=1138912396 prim_sol=0 nonprim_sol=2
+--- C1214 summary (n=32..52) ---
+C1214 n=32 band_words=162514 prim_sol=0 nonprim_sol=2
+C1214 n=33 band_words=66113 prim_sol=0 nonprim_sol=0
+C1214 n=34 band_words=317222 prim_sol=0 nonprim_sol=2
+C1214 n=35 band_words=243219 prim_sol=0 nonprim_sol=0
+C1214 n=36 band_words=593464 prim_sol=0 nonprim_sol=2
+C1214 n=37 band_words=82917 prim_sol=0 nonprim_sol=0
+C1214 n=38 band_words=1236066 prim_sol=0 nonprim_sol=2
+C1214 n=39 band_words=163959 prim_sol=0 nonprim_sol=0
+C1214 n=40 band_words=2969377 prim_sol=0 nonprim_sol=2
+C1214 n=41 band_words=194791 prim_sol=0 nonprim_sol=0
+C1214 n=42 band_words=4513930 prim_sol=0 nonprim_sol=2
+C1214 n=43 band_words=432408 prim_sol=0 nonprim_sol=0
+C1214 n=44 band_words=8853041 prim_sol=0 nonprim_sol=2
+C1214 n=45 band_words=3256504 prim_sol=0 nonprim_sol=0
+C1214 n=46 band_words=17201932 prim_sol=0 nonprim_sol=2
+C1214 n=47 band_words=995178 prim_sol=0 nonprim_sol=0
+C1214 n=48 band_words=34772385 prim_sol=0 nonprim_sol=2
+C1214 n=49 band_words=1282379 prim_sol=0 nonprim_sol=0
+C1214 n=50 band_words=79337257 prim_sol=0 nonprim_sol=2
+C1214 n=51 band_words=1640027 prim_sol=0 nonprim_sol=0
+C1214 n=52 band_words=135994921 prim_sol=0 nonprim_sol=2
+--- sha256 ---
+3dd7e10638bc5fd66f2f8dd42e57b856290b2d8066e604c1e43432307267d628  RUST/cycle_band_census.rs
+5e7bf97a288e7db3eeecea5c30f9e68aad46fd6edb2b44b55c83ef9d7378b2ca  PYTHON/cycle_bw_mod_d_census.py
+fb1f716c3f578a64896ba083af0158d32faab3cf8add0de7be00828fc09fb152  PYTHON/bounded_discrepancy_short_runs.py
+41371e73986938b7406019fc88300bbd65167e4743112204b46a6b6ec539f10a  PYTHON/bounded_discrepancy_scale_pinning.py
+note: the full n<=36 / n<=52 run was recorded before code-rigor comments were added to RUST/cycle_band_census.rs;
+      after the comment-only edit the self-test and the 78-row n<=16 cross-check were rerun and agree exactly.
