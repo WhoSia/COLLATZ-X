@@ -565,7 +565,7 @@
     {
       "id": "SAID_DURAN_ABS",
       "path": "RESEARCH/OFFSET_ONE_REDUCTION.md",
-      "blob": "48b2deccc196632ab0764737177f279a83bf2662",
+      "blob": "0aa66ac0b20cf02069b6dbb5db44e7427e1bcaf5",
       "status": "OPEN",
       "scope": "External: Said Duran (Zenodo 10.5281/zenodo.23003524, v1) Theorem 3.1, P(sigma>h)->0 for the consecutive-pair chain from (0,1), i.e. f_h(1)->0; author-reported Lean 4.32.2 build with standard axioms and leanchecker replay.",
       "review": "Paper read in full 2026-12-24 by Claude (proof sketch sections, not the Lean sources); the archived Lean project was not obtained or built here. 2026-12-24 (later run): the archive (Zenodo 23003500 v1.0.0, Apache-2.0, said-duran-collatz-lean-1.0.0.zip, md5 33df5cd80a7e8d805d5721df7b522c8d per the record page) is public, but zenodo.org is refused by the workspace network allowlist (HTTP 403), so it was again not built. A copy placed in the literature Drive would make the build possible."
@@ -573,7 +573,7 @@
     {
       "id": "OFFSET_ONE_UNION",
       "path": "RESEARCH/OFFSET_ONE_REDUCTION.md",
-      "blob": "48b2deccc196632ab0764737177f279a83bf2662",
+      "blob": "0aa66ac0b20cf02069b6dbb5db44e7427e1bcaf5",
       "status": "PROVED (unrefereed derivation)",
       "scope": "For all h>=1 and integers d, f_h(d) <= |d| f_h(1), by transitivity of balanced merging and translation of residue sets. Elementary; weaker than Leen's log(1+|D|) dependence. Rediscovery: the same transitivity union bound is Said Duran, Zenodo 10.5281/zenodo.23003526, Lemma 3.1 and Proposition 3.2 (block form, Lean-reported).",
       "review": "Claude derivation 2026-12-24, self-review only; PYTHON/d1_union_check.py: 108 exact integer-vs-kernel cases, union bound for |d|<=64, h<=20, negative control detected. The d>=0 case is Lean-checked as OFFSET_ONE_LEAN (offset_one_period)."
@@ -581,7 +581,7 @@
     {
       "id": "FIXED_MODULUS_LABEL",
       "path": "RESEARCH/OFFSET_ONE_REDUCTION.md",
-      "blob": "48b2deccc196632ab0764737177f279a83bf2662",
+      "blob": "0aa66ac0b20cf02069b6dbb5db44e7427e1bcaf5",
       "status": "CONDITIONAL",
       "scope": "Under f_h(1)->0: for every fixed modulus q and relative window [X,X+delta X), every C-invariant label above fixed R0 has TV(label on a residue class mod q, label on the window) -> 0, uniformly in the class and the label. Under f_h(1)<=A h^(-1/2): the same for odd q=o(sqrt(log X)). Equidistribution only; no convergence, no exclusion of divergence or cycles.",
       "review": "Claude derivation 2026-12-24, self-review only; combines OFFSET_ONE_UNION with GROWING_ODD_MODULUS section 1.",
@@ -593,7 +593,7 @@
     {
       "id": "FOURIER_LABEL",
       "path": "RESEARCH/OFFSET_ONE_REDUCTION.md",
-      "blob": "48b2deccc196632ab0764737177f279a83bf2662",
+      "blob": "0aa66ac0b20cf02069b6dbb5db44e7427e1bcaf5",
       "status": "CONDITIONAL",
       "scope": "Corollary 3: for |a_n|<=1 invariant under C above R0, I=[X,X+N), X>=R0 2^h, and alpha not in Z, |S(alpha)|/N <= (f_h(1)+(2+2^h)/N)/||alpha|| unconditionally (proved part); hence under f_h(1)->0 the label is uncorrelated with every e(alpha n), ||alpha||>=epsilon, in relative windows, and under f_h(1)<=A h^(-1/2) uniformly for ||alpha||>=psi(X)(log X)^(-1/2). Frequencies near 0 not controlled by Corollary 3; AFFINE_ROW_DILATION (2026-12-25) records that the dilation identities do not control them either. Equidistribution only; possibly a special case of Yates (Zenodo 10.5281/zenodo.25513157 v3, abstract only read).",
       "review": "Claude derivation 2026-12-24, self-review only. PYTHON/fourier_label_check.py (SHA-256 a1ad999c...): 44 inequality cases, transitivity bound, negative control n mod 2 at alpha=1/2 detected, range guard self-test. No Lean.",
@@ -615,7 +615,7 @@
     {
       "id": "LEEN_PAIR_ABS",
       "path": "RESEARCH/OFFSET_ONE_REDUCTION.md",
-      "blob": "48b2deccc196632ab0764737177f279a83bf2662",
+      "blob": "0aa66ac0b20cf02069b6dbb5db44e7427e1bcaf5",
       "status": "OPEN",
       "scope": "External: Leen, Quantitative synchronization of Collatz trajectories, Theorem 1.5: every initial state (s,D), s>=0, of the canonical pair process is absorbed almost surely, and at (0,D) P(tau>h) <= min(1, A sqrt((1+log(1+|D|))/h)). Sections 2-4: one-reader hand audit only (PAIR_ABSORPTION_AUDIT_2026-12-24.md); the proof was not re-proved here.",
       "review": "Claude hand audit 2026-12-24, self-review only, no gap found in sections 2-4. The level-one states (1,c), c=0,1,2, are used in Corollary 4; their quantitative tail was not audited."
@@ -623,7 +623,7 @@
     {
       "id": "AFFINE_ROW_DILATION",
       "path": "RESEARCH/OFFSET_ONE_REDUCTION.md",
-      "blob": "48b2deccc196632ab0764737177f279a83bf2662",
+      "blob": "0aa66ac0b20cf02069b6dbb5db44e7427e1bcaf5",
       "status": "CONDITIONAL",
       "scope": "Corollary 4 (2026-12-25): for a T-invariant above R0, absorption of the states (1,c), c=0,1,2, gives a(3n+c)=a(n) outside natural density zero with b_c(M)<=M f_h(c)+2^h+R0 2^h, the dilation identities S_{3M}(x)=mu_3(x)S_M(3x)+O(b(M)+4) and S_{2M}(x)=mu_2(x)S_M(2x)+O(b_2(M)+R0+1), the exact telescoping prod_{j<k}|mu_3(3^j x)|=|sin(3^k pi x)/sin(pi x)| <= 3^k pi/2, the density drift (4.2) and the correlation transfer R_{N/Q}(Q alpha)>=R_N(alpha)-o(1) for Q=2^a3^b. Low-frequency sup_alpha |D_N(alpha)|=o(N) NOT obtained: at alpha=c/N the recursion is self-similar and the k o(N) errors accumulate.",
       "review": "Claude derivation 2026-12-25, self-review only. PYTHON/fourier_dilation_check.py (SHA-256 3fc564b7...): telescoping relative error 5.6e-9 and deflated product <= 0.99983; 3000 kernel steps against simultaneous T iteration; absorption forces label equality on 681 absorbed starts (0 violations); 3- and 2-dilation residuals within b(M)+8 and b_2(M)+R0+4 on N=3888..104976; negative controls n mod 2 and 1_{3|n} detected. No Lean.",

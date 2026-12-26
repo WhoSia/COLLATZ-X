@@ -1,6 +1,6 @@
 # Offset-one reduction of the pair absorption input
 
-2026-12-24, Claude. Status: the lemma is PROVED (unrefereed derivation, elementary); the corollaries are CONDITIONAL on external absorption results for the single offset D=1. Both global obligations (divergence, nontrivial cycles) remain OPEN. Nothing here shows that any integer reaches 1. 2026-12-25: Corollary 4 adds the level-one affine-row relation and the dilation identities, conditional on level-one absorption, and records why they do not close the low-frequency range.
+2026-12-24, Claude. Status: the lemma is PROVED (unrefereed derivation, elementary); the corollaries are CONDITIONAL on external absorption results for the single offset D=1. Both global obligations (divergence, nontrivial cycles) remain OPEN. Nothing here shows that any integer reaches 1. 2026-12-25: Corollary 4 adds the level-one affine-row relation and the dilation identities, conditional on level-one absorption, and records why they do not close the low-frequency range. 2026-12-26: Corollary 5 unrolls (4.3) with an explicit exponent bookkeeping and records the threshold exponent of that unrolling.
 
 ## Placement (STRATEGY_MAP entry filters)
 
@@ -98,6 +98,60 @@ The low-frequency uniformity therefore still needs one of two inputs this note d
 
 Placement. Same line (density / almost all), no escape step: equidistribution of invariant sets, verbatim for 3x−1 and 3x+q with their own pair absorption. Prior work: Yates (Zenodo 10.5281/zenodo.25513157 v3, abstract only; zenodo.org answers HTTP 403 from this workspace, 2026-12-24 and 2026-12-25); his route also rests on coalescence of affine rows. The identities are elementary consequences of Leen's state (1,c); no novelty is claimed. L 0.9, P 0.1, G 0.6, V 0.6.
 
+## Corollary 5 (2026-12-26): quantitative threshold of the dilation unrolling
+
+Status: the identities below are PROVED (unrefereed derivation), CONDITIONAL on level-one pair absorption exactly as in Corollary 4 (no new external input, no density theorem). The threshold is a statement about what unrolling (4.3) can deliver; it neither proves nor refutes Fourier uniformity at frequencies near 1/N.
+
+Let F_h = max_{c in {0,1,2}} f_h(c), with f_h(c) = P_{(1,c)}(tau_c > h) as in Corollary 4. For an integer interval I = [L+1, L+N] write S_I(y) = sum_{n in I} a(n) e(y n).
+
+### Lemma 5.1 (unrolling to a high-frequency window)
+
+For real x in (0, 1/2] put k = floor(log_3(1/(2x))) and y = 3^k x in [1/6, 1/2). Let I_0 = I and, for l < k, let I_{l+1} = [L_{l+1}+1, L_{l+1}+M_l] be the interval of integers m with 3m+c in I_l for some c in {0,1,2}; then L_{l+1} = L_l/3 + O(1) and M_l = |I_{l+1}| = N/3^{l+1} + O(1). For every horizon h with R0 2^h <= L_l/3,
+
+    S_{I_l}(3^l x) = mu_3(3^l x) S_{I_{l+1}}(3^{l+1} x) + E_l,    |E_l| <= b(M_l) + 8,    (5.2)
+
+and telescoping from l = 0 to k-1,
+
+    |S_I(x)| <= |sin(pi y)/sin(pi x)| |S_{I_k}(y)| + sum_{l<k} |sin(3^l pi x)/sin(pi x)| (b(M_l) + 8).    (5.3)
+
+Proof. Split n in I_l as n = 3m+c: for each c the m's form an interval J_c with |J_c| <= M_l + 1 differing from I_{l+1} by at most one point, and S_{I_l}(3^l x) = sum_c e(c 3^l x) sum_{m in J_c} a(3m+c) e(3^{l+1} x m). For m in J_c, m >= L_l/3 >= R0 2^h, and an absorbed pair T^h(m) = T^h(3m+c) gives a(3m+c) = a(T^h(3m+c)) = a(T^h(m)) = a(m), because T(u) >= u/2 keeps every intermediate iterate above R0. The set of m with T^h(m) != T^h(3m+c) is a union of residue classes mod 2^h (the cylinder statement of Corollary 4), so it meets J_c in at most |J_c| f_h(c) + 2^h integers. Summing over c = 0,1,2 and using (4.1) at M_l gives (5.2) with the R0 2^h term and the O(1) endpoint terms inside the +8. Telescoping (5.2) gives (5.3): the product is exact, prod_{j<l} mu_3(3^j x) = (e(3^l x) - 1)/(e(x) - 1) = e^{i pi (3^l - 1) x} sin(3^l pi x)/sin(pi x) (Lemma 4.3 in its telescoped form). ∎
+
+### Theorem 5.2 (threshold exponent)
+
+Assume the rate hypothesis
+
+    F_h <= A h^(-gamma) for all h >= 1, with A >= 1.    (R_gamma)
+
+For a window I = [L+1, L+N] with L >= R0^2 3^{k(x)} for the frequencies x below:
+
+(a) If gamma > 1, then for every function omega(N) -> infinity (as slowly as desired)
+
+    sup_{omega(N)/N <= x <= 1/2} |S_I(x)|/N -> 0.
+
+(b) If gamma = 1, then the same holds over x >= N^{-eps(N)} for every eps(N) -> 0 with eps(N) log N -> infinity.
+
+(c) If 0 < gamma < 1, then for every fixed delta > 0 the bound (5.4)-(5.5) is of order (log_2 N)^{1-gamma} on x >= N^delta and no o(1) follows from the unrolling.
+
+(d) At x = tau/N with tau bounded, |I_k| = O(tau) is a bounded window: (5.3) gives no o(1) there for any gamma.
+
+Proof. From (4.5), |sin(pi 3^l x)| <= pi 3^l x and |sin(pi x)| >= 2x for x <= 1/2 give |sin(3^l pi x)/sin(pi x)| <= (pi/2) 3^l; and |sin(pi y)/sin(pi x)| <= (pi y)/(2x) = (pi/2) 3^k. Since |I_k| <= N/3^k, dividing (5.3) by N gives
+
+    |S_I(x)|/N <= (pi/2) |S_{I_k}(y)|/|I_k| + (pi/2) sum_{l<k} (b(M_l) + 8)/M_l.    (5.4)
+
+Bottom term: y in [1/6, 1/2), so ||y|| >= 1/6, and Corollary 3 applies to the window I_k (whose left end L_k = L/3^k + O(1) satisfies L_k >= R0 2^{h'} for h' = floor(log2 L_k / 2) once L_k >= R0^2, as L >= R0^2 3^k ensures): |S_{I_k}(y)|/|I_k| <= 6 (f_{h'}(1) + (2 + 2^{h'})/|I_k|) -> 0 whenever |I_k| ~ Nx/y >= 2Nx -> infinity.
+
+Error sum: in (4.1) take h = h_l = floor(log2(M_l/(3(1+R0)))), so 3(1+R0) 2^{h_l} <= M_l and (b(M_l)+8)/M_l <= sum_c f_{h_l}(c) + 1 + 8/M_l <= 4A h_l^(-gamma) for M_l >= 8. With log_2 M_l = log_2 tau + (k-l-1) log_2 3 + O(1) and log_2 tau = log_2(N/3^k) = log_2(Nx) + O(1),
+
+    sum_{l<k} (b(M_l)+8)/M_l <= C_A sum_{i=0}^{k-1} (log_2 tau + i log_2 3)^(-gamma) =: C_A Sigma(k, gamma, tau),    (5.5)
+
+C_A = 4A(1+o(1)) as tau -> infinity. Gamma > 1: Sigma <= (log_2 tau)^(-gamma) + (log_2 tau)^{1-gamma}/((gamma-1) log 2 3) -> 0, and tau >= 2 omega(N) -> infinity gives (a). Gamma = 1: Sigma = (1/log 3) ln(log N / log tau) + O(1) -> 0 exactly when log tau = (1-o(1)) log N, i.e. x >= N^{-eps(N)} with eps(N) -> 0 and eps(N) log N -> infinity, which is (b). Gamma < 1: the integral comparison gives Sigma = ((log_2 N)^{1-gamma} - (log_2 tau)^{1-gamma})/((1-gamma) log 2 3)(1+o(1)) -> infinity for every tau = N^{o(1)}, which is (c). At x = tau/N with tau bounded, log_2 tau = O(1) and the sum in (5.5) contains the constant term (log_2 tau)^(-gamma), while |I_k| = O(tau) forbids Corollary 3: this is (d). ∎
+
+### Corollary 5.3 (drift along dilation chains)
+
+Under (R_gamma) with gamma > 1 the drift bounds (4.2) sum: sum_{l>=0} (b(3^l M)+4)/(3^{l+1} M) < infinity and sum_{l>=0} (b_2(2^l M)+R0+1)/(2^{l+1} M) < infinity, so (d_{3^l M})_{l>=0} and (d_{2^l M})_{l>=0} are Cauchy and |d_M - d_{3^k M}| = O((log M)^{1-gamma}). This is a rate only along the dilation chains, not the limit along all M of Leen's density theorem D. ∎
+
+Placement. Same line (density / almost all), no escape step: all of it is equidistribution of invariant sets, verbatim for 3x−1 and 3x+q given their own pair absorption, and nothing here excludes a divergent orbit or a cycle. Relative to Corollary 4 the only new content is a threshold statement about the recursion: (5.3) closes every frequency x >= N^{-1+o(1)} exactly when the level-one tail decays faster than h^{-1}; at the rate h^{-1/2} proved by Leen at (0,D) the unrolling gives (log_2 N)^{1/2}, and the boundary x ~ 1/N is out of reach at every exponent because the bottom window has bounded length. The same unrolling with the 2-dilation (4.4) replaces log_2 3 by 1 in (5.5) and leaves the threshold gamma = 1 unchanged; mixing 2 and 3 gives no contraction (E4). Prior work: Yates claims the full range (Zenodo 10.5281/zenodo.25513157 v3, abstract only); nothing here decides that claim. L 0.9, P 0.1, G 0.6, V 0.6.
+
 ## Finite checks
 
 `python3 PYTHON/d1_union_check.py` (Python 3, standard library, about 2 s; source SHA-256 316a300c668d498bd2320a0c5d37d7ffdb5a8c89e9377ea771ab852ece79c831):
@@ -111,6 +165,8 @@ Placement. Same line (density / almost all), no escape step: equidistribution of
 
 `python3 -I PYTHON/fourier_dilation_check.py` (standard library, about 4 s; `--self-test` needs no data): label = parity of the first C-orbit value below R0=1000, as in `fourier_label_check.py`. E1: telescoping identity (4.5), relative error 5.6e-9 over 600 (alpha,k); deflated product <= 0.99983 < pi/2. E2: 3000 kernel steps from random states (s,D) against simultaneous T iteration, Y = 3^s X + D preserved. E3: at H=8, on n in [256000, 256600), absorbed starts c=0: 73, c=1: 309, c=2: 299; label violations a(3n+c) != a(n): 0. E4: (4.3) residual <= b(M)+8 on 4 scales (N = 3888..104976) and 11 frequencies (least slack 1448.6); (4.4) residual <= b_2(M)+R0+4 (least slack 1153.3). E5: deflated product 0.111/0.0123/0.00137/0.00015 at alpha=1/4 for k=2,4,6,8, and 1.00000/1.00000/0.99992/0.99359 at alpha=1/N (self-similar). E6: sup over 46 frequencies of |D_N(alpha)|/N = 0.129, 0.0376, 0.0146, 0.00706 at N = 3888, 11664, 34992, 104976 (alpha = 1/2; context only, not a proof). E7 negative controls: label n mod 2 has b/M = 1.000 and |D_M(1/2)|/M = 0.500; label 1_{3|n} has b/M = 1.333 and |D_M(1/3)|/M = 0.333.
 
+`python3 -I PYTHON/fourier_threshold_check.py` (standard library, about 1.2 s; `--self-test` about 0.06 s): E1 level-one tails exactly over residues mod 2^h (f_h(c) = P(T^h(n) != T^h(3n+c))): f_8 = (0.87500, 0.48438, 0.50000), f_16 = (0.77664, 0.45018, 0.45668). f_h(0) is the largest level-one tail and decays far slower than h^{-1/2} on this range (local exponent 0.17 between h=8 and h=16; no rate inferred). The row h=8 reproduces the absorbed counts of fourier_dilation_check.py E3 (absorbed fractions 0.125, 0.516, 0.500). E2 on the parity label (R0=1000), N = 3888, 34992, 104976 and tau in {1,2,3}: telescoping residual below 3e-12, per-level |E_l| <= b(M_l)+8 (least slack 10.6), and both the main-term bound and the error bound of (5.4) hold in all 9 cases. E3 the threshold sum of (5.5) at log_2 tau = 4: 156.6 (gamma = 0.5), 24.9 (0.75), 5.36 (1), 1.655 (1.25), 0.690 (1.5), 0.193 (2) at k = 10000, matching the integral prediction within 2%; the sum decreases in tau and is bounded only for gamma > 1. E4 mixed (2,3)-dilates at x = c/N: 177 factors with qx <= 0.1, minimum deflated factor 0.984 (no contraction). E5 negative control: the label n mod 2 has b(M)/M = 1 and |S_M(1/2)|/M = 0.5. Finite controls only.
+
 These are finite controls of the definitions and of the kernel; the lemma is the transitivity argument above.
 
 ## Relation to PAIR_KERNEL_LEAN
@@ -122,3 +178,5 @@ Said Duran's Lemma 2.1 (`TejonasGao.canon_paso`) already proves in Lean that his
 L=0.9, P=0.1, G=0.5, V=0.6 (formative, not probabilities). Next: build Said Duran's archived Lean project, if it can be obtained lawfully, to turn D1-qualitative from an author-reported result into a locally replayed kernel receipt. Then check that `MartasGao.martas` states P(sigma>h) -> 0 for the chain that the residue transport uses. Neither step touches the two OPEN obligations.
 
 Follow-up 2026-12-25 (Corollary 4): the level-one affine-row relation and the dilation identities (4.3)–(4.5) are proved conditional on level-one absorption, and the low-frequency gap is narrowed to one precise missing input (an orthogonality statement for the (2,3)-dilates, or a rate for the density theorem D).
+
+Follow-up 2026-12-26 (Corollary 5): the dilation unrolling closes the frequency range x >= omega(N)/N under (R_gamma) with gamma > 1 and x >= N^{-eps(N)} under gamma = 1, and gives nothing for gamma < 1; the boundary x ~ tau/N has a bottom window of bounded length and stays open at every exponent. Next: the actual level-one tail exponent (or a distinct mechanism at x ~ c/N); the measured tails at h <= 16 do not support gamma > 1.
