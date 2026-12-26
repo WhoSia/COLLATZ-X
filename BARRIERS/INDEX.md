@@ -138,3 +138,9 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E98 — The 5/7 implication has no local coupling in the 3x+q models](E98.md)
 
 - [E99 — Rational-cycle pinning bound refuted (w = 0001); corrected Lambda-term bound](E99.md)
+
+- [E100 — Integer-only cycle-minimum bounds from residue classes and agreement runs cap at n^6](E100.md)
+
+- [E101 — B(w) mod D over bounded-discrepancy words: exact census n ≤ 36 and the saving exponent D^0.352](E101.md)
+
+- [E102 — Divergence Q: one-point value–prefix coupling removes only a factor e from the ladder count](E102.md)
