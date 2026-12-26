@@ -1,0 +1,11 @@
+COLLATZ-X exact check receipt, 2026-12-27 (Asia/Seoul)
+gate: BARRIERS/E100.md integer-only cycle-minimum lower bounds
+command: python3 -I PYTHON/cycle_integer_m_lower_check.py
+result: TOTAL 1564 FAIL 0
+scope: L1 residue-class bound, L2 d<2 exponent cap (a_max<=4; 26,068 words n<=16, 2u>=n),
+       L3 agreement-run bound, L4 barrier words n=601,1009,2003,4001 (2 seeds each),
+       positive controls: 45 primitive 3x+q cycles (odd q<=31, start<=3000) plus the trivial 2-cycle,
+       negative controls: rational 0001 minimum 1/13, zero-run word w4, corrupted words.
+--- sha256 ---
+4fa066241a904b5775e13cf135ed3aa9a8a3f431314713f0d86c776660692e2a  PYTHON/cycle_integer_m_lower_check.py
+3dd7e10638bc5fd66f2f8dd42e57b856290b2d8066e604c1e43432307267d628  RUST/cycle_band_census.rs
