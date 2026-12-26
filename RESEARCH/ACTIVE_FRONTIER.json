@@ -645,7 +645,7 @@
     {
       "id": "PINNING_RATIONAL_COUNTEREXAMPLE",
       "path": "BARRIERS/E99.md",
-      "blob": "095696a99856db442de880fbddede9658b78614c",
+      "blob": "78e1cc84b95a87ec27c941a5551cd2b4d4b38d63",
       "status": "BARRIER",
       "scope": "Counterexample w=0001 (cycle (8,4,2,1)/13, d=3/4, M/m=8 > 2*3^(3/4)=4.559) refutes the rational-cycle ratio clause M/m <= 2*3^d of the 2026-12-23 pinning proposition; corrected bound log2(M/m) <= d log2 3 + 2 Lambda/ln 2 (M/m <= 3^d e^{2 Lambda}), q-free; the exact n<=16 census (112,892 words) has 56,318 old-bound violations and 0 corrected failures; integer cycles recover the +1 form only for u <= 3*2^71 ln 2/2 via E49. Correction only; neither universal obligation is advanced or excluded.",
       "review": "Claude 2026-12-27, pre-registered gate PINNING-SCOPE (work/collatz_x_wave2_20261227/PREREGISTRATION.md); PYTHON/pinning_scope_check.py, 6 checks, 0 failures, --self-test PASS; receipt EVIDENCE/pinning_scope_2026-12-27.txt; self-review only."
