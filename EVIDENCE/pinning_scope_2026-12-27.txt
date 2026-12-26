@@ -1,0 +1,28 @@
+COLLATZ-X pinning scope check receipt, 2026-12-27 (Asia/Seoul)
+command: python3 -I PYTHON/pinning_scope_check.py
+python: Python 3.12.16
+base commit: 657f570bbcca38fe7b79c5ba8811bd5fbcb15dd9
+source sha256: 32c4d2411711458e4f92923dfbe708939d84a2225e3f693346a8f9e8a432edd2  PYTHON/pinning_scope_check.py
+source git blob: 26fa34d1b4ead128f78c1aca467b18b24df26c36
+--- full run ---
+E1 witness w=0001: cycle (8,4,2,1)/13, d=3/4, M/m=8, 2*3^(3/4)=4.559014, log2(M/m)=3.0000, d log2 3+1=2.188722, d log2 3+2 Lambda/ln2=6.0188
+E2 census n<=16: words=112892 old-bound violations=56318 corrected-bound failures=0
+E2 violations by length: 4:4 5:10 6:18 7:35 8:84 9:171 10:380 11:770 12:1642 13:3263 14:6895 15:13810 16:29236
+E2 smallest witness n=4 word=0001; n=4 witnesses ['0001', '0010', '0100', '1000']
+E2 violations with d<2: 26202; primitive 56153, non-primitive 165
+E3 corrected inequality log2(M/m)<=d log2 3+2 Lambda/ln2: failures 0 of 112892; largest (lhs-d log2 3)/(Lambda/ln2)=0.9375 at 0000000000000001
+E4 E49 (m>2^71): 2 Lambda/ln2 <= 1 for u <= floor(3 ln2 2^71 / 2) = 2454971259878909886679; the line 3^u>=2^(n-1) needs u <= floor(3 ln2 2^71) = 4909942519757819773358
+E5 q-control: 44 primitive positive 3x+q cycles (q<=31, start<=3000); old bound fails 5 (e.g. q=11 (1, 7, 16, 8, 4, 2)); corrected bound fails 0
+E6 negative controls: 3 malformed words rejected; repeated trivial word 1010 passes both bounds; all 4 rotations of 0001 violate the old bound
+TOTAL PASS: the rational-cycle ratio clause M/m<=2*3^d is refuted (w=0001); the corrected bound holds on the census; integer cycles need the E49 small-Lambda condition; cycle obligation stays OPEN
+--- self-test ---
+E1 witness w=0001: cycle (8,4,2,1)/13, d=3/4, M/m=8, 2*3^(3/4)=4.559014, log2(M/m)=3.0000, d log2 3+1=2.188722, d log2 3+2 Lambda/ln2=6.0188
+E2 census n<=16: words=397 old-bound violations=151 corrected-bound failures=0
+E2 violations by length: 4:4 5:10 6:18 7:35 8:84
+E2 smallest witness n=4 word=0001; n=4 witnesses ['0001', '0010', '0100', '1000']
+E2 violations with d<2: 151; primitive 147, non-primitive 4
+E3 corrected inequality log2(M/m)<=d log2 3+2 Lambda/ln2: failures 0 of 397; largest (lhs-d log2 3)/(Lambda/ln2)=0.8750 at 00000001
+E4 E49 (m>2^71): 2 Lambda/ln2 <= 1 for u <= floor(3 ln2 2^71 / 2) = 2454971259878909886679; the line 3^u>=2^(n-1) needs u <= floor(3 ln2 2^71) = 4909942519757819773358
+E5 q-control: 44 primitive positive 3x+q cycles (q<=31, start<=3000); old bound fails 5 (e.g. q=11 (1, 7, 16, 8, 4, 2)); corrected bound fails 0
+E6 negative controls: 3 malformed words rejected; repeated trivial word 1010 passes both bounds; all 4 rotations of 0001 violate the old bound
+SELF-TEST PASS: n<=8 census, witness, integer scope, q-control, negatives
