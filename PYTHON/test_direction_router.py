@@ -72,8 +72,14 @@ class DirectionRouterTests(unittest.TestCase):
 
     def test_top5_follows_pareto_order(self) -> None:
         top5 = [e["id"] for e in self.result["ranking"][:5]]
-        self.assertEqual(top5, ["CYCLE_BW_MOD_D", "CYCLE_INTEGER_M_LOWER", "DIVERGENCE_Q_UPPER",
-                                "DENSITY_FOURIER_THRESHOLD", "DIVERGENCE_SAME_ORBIT_COUPLING"])
+        self.assertEqual(top5, ["CYCLE_BW_MOD_D", "DIVERGENCE_Q_UPPER", "DIVERGENCE_SAME_ORBIT_COUPLING",
+                                "DENSITY_FOURIER_THRESHOLD", "FIVE_SEVEN_IMPLICATION"])
+
+    def test_e100_cycle_integer_m_lower_exhausted(self) -> None:
+        entry = self.by_id["CYCLE_INTEGER_M_LOWER"]
+        self.assertEqual(entry["tier"], 4)
+        self.assertIn("EXHAUSTED_BARRIER", entry["gate_failures"])
+        self.assertIn("CYCLE_INTEGER_M_LOWER", self.result["auto_demoted"])
 
     def test_no_compensatory_score_key_in_output(self) -> None:
         self.assertEqual(dr.forbidden_keys(self.result), [])

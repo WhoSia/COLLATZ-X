@@ -1,0 +1,58 @@
+COLLATZ-X direction router receipt after the Tier 1 assault, 2026-12-27 (Asia/Seoul)
+base commit: 5ebc90410d6afc199b52cc122e935a10e7fc5f46 (assault base; commits add E100-E102)
+changes: CYCLE_INTEGER_M_LOWER stopped by E100 (barrier_state exhausted, Tier 4); CYCLE_BW_MOD_D next test and sources updated by E101; DIVERGENCE_Q_UPPER escape 1 -> 0.5 and next test updated by E102.
+command: python3 -I PYTHON/direction_router.py --self-test
+PASS: 24 direction-router controls; no proof status evaluated.
+command: python3 -I PYTHON/test_direction_router.py
+test_auto_demoted_matches_tier4_and_counts (__main__.DirectionRouterTests.test_auto_demoted_matches_tier4_and_counts) ... ok
+test_bad_rubric_rejected (__main__.DirectionRouterTests.test_bad_rubric_rejected) ... ok
+test_duplicate_id_rejected (__main__.DirectionRouterTests.test_duplicate_id_rejected) ... ok
+test_e100_cycle_integer_m_lower_exhausted (__main__.DirectionRouterTests.test_e100_cycle_integer_m_lower_exhausted) ... ok
+test_e99_refuted_pinning_card_auto_demoted (__main__.DirectionRouterTests.test_e99_refuted_pinning_card_auto_demoted) ... ok
+test_goals_unchanged_open (__main__.DirectionRouterTests.test_goals_unchanged_open) ... ok
+test_incomparable_vectors_both_on_frontier (__main__.DirectionRouterTests.test_incomparable_vectors_both_on_frontier) ... ok
+test_integrality_gate_blocks_real_map_agnostic_route (__main__.DirectionRouterTests.test_integrality_gate_blocks_real_map_agnostic_route) ... ok
+test_markdown_and_determinism (__main__.DirectionRouterTests.test_markdown_and_determinism) ... ok
+test_missing_next_test_blocks_candidate (__main__.DirectionRouterTests.test_missing_next_test_blocks_candidate) ... ok
+test_no_compensatory_score_key_in_output (__main__.DirectionRouterTests.test_no_compensatory_score_key_in_output) ... ok
+test_pareto_layers_and_dominance (__main__.DirectionRouterTests.test_pareto_layers_and_dominance) ... ok
+test_tier2_requires_leverage (__main__.DirectionRouterTests.test_tier2_requires_leverage) ... ok
+test_tier_definitions_hold_on_ranking (__main__.DirectionRouterTests.test_tier_definitions_hold_on_ranking) ... ok
+test_top5_follows_pareto_order (__main__.DirectionRouterTests.test_top5_follows_pareto_order) ... ok
+test_unknown_claim_id_rejected (__main__.DirectionRouterTests.test_unknown_claim_id_rejected) ... ok
+test_weighted_score_input_rejected (__main__.DirectionRouterTests.test_weighted_score_input_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.007s
+
+OK
+summary: T1=1 T2=2 T3=4 T4=15 total=22
+goals: {"divergence": "OPEN", "nontrivial_cycles": "OPEN"}
+rank=1 tier=1 layer=1 id=CYCLE_BW_MOD_D gates=PASS vector=[1, 1, 1, 1, 1]
+rank=2 tier=2 layer=2 id=DIVERGENCE_Q_UPPER gates=PASS vector=[1, 0.5, 1, 1, 1]
+rank=3 tier=2 layer=2 id=DIVERGENCE_SAME_ORBIT_COUPLING gates=PASS vector=[1, 1, 0.5, 1, 1]
+rank=4 tier=3 layer=3 id=DENSITY_FOURIER_THRESHOLD gates=PASS vector=[0.5, 0, 1, 0.5, 0.5]
+rank=5 tier=3 layer=3 id=FIVE_SEVEN_IMPLICATION gates=PASS vector=[1, 0.5, 1, 0.5, 0]
+rank=6 tier=3 layer=3 id=MODIFIED_MAP_REPAIR gates=PASS vector=[1, 0, 0.5, 0.5, 0.5]
+rank=7 tier=3 layer=4 id=TRIPLING_PROPAGATION gates=PASS vector=[1, 0, 0.5, 0.5, 0]
+auto_demoted: 15 ids: ALL_SHIFT_COPRIME_ROUTE, CARD_A_INTEGER_WINDOWS, CARD_B_PRIME_REUSE, CARD_C_RESTRICTED_CYCLES, CARD_D_DISTRIBUTION_INVERSE, CARD_E_AUTOMATA, CARD_F_DIOPHANTINE, CARD_G_MODEL_CONTROLS, CYCLE_INTEGER_M_LOWER, DISCREPANCY_TEST, ENGINE_FIXED_WEIGHT_REFINEMENT, FIXED_SCALE_DYADIC_CATALOGUE, OCCUPATION_DECOMPOSITION_Q, PINNING_RATIO_2_3D_REFUTED, SHADOW17_BOUNDED_EXCESS_TRANSFER
+focus id=CYCLE_BW_MOD_D tier=1 layer=1 vector=[1, 1, 1, 1, 1] gates={'OBLIGATION_TARGET': 'PASS', 'USES_INTEGRALITY': 'PASS', 'NOT_REFUTED': 'PASS', 'NOT_EXHAUSTED_BARRIER': 'PASS', 'HAS_FALSIFIABLE_NEXT_TEST': 'PASS'}
+focus id=DIVERGENCE_Q_UPPER tier=2 layer=2 vector=[1, 0.5, 1, 1, 1] gates={'OBLIGATION_TARGET': 'PASS', 'USES_INTEGRALITY': 'PASS', 'NOT_REFUTED': 'PASS', 'NOT_EXHAUSTED_BARRIER': 'PASS', 'HAS_FALSIFIABLE_NEXT_TEST': 'PASS'}
+focus id=CYCLE_INTEGER_M_LOWER tier=4 layer=None vector=[1, 0, 0, 1, 0.5] gates={'OBLIGATION_TARGET': 'PASS', 'USES_INTEGRALITY': 'PASS', 'NOT_REFUTED': 'PASS', 'NOT_EXHAUSTED_BARRIER': 'FAIL:EXHAUSTED_BARRIER', 'HAS_FALSIFIABLE_NEXT_TEST': 'FAIL:NO_FALSIFIABLE_NEXT_TEST'}
+E99 regression: tier=4 failures=['BARRIER_REAL_MAP_AGNOSTIC', 'REFUTED', 'NO_FALSIFIABLE_NEXT_TEST']
+command: python3 slop_gate.py --mode paper --strict EVIDENCE/direction_ranking_2026-12-27.md
+PASS · errors=0 warnings=0 · chars=20057 words=1373 sentences=5 paragraphs=5
+command: code_rigor.py check <new and updated python files> --strict
+code-rigor v0.2.0: 0 error(s), 0 warning(s) in 4 file(s)
+command: python3 -I PYTHON/research_gate.py --self-test
+PASS: 22 structural controls; no mathematical proof evaluated.
+command: python3 -I PYTHON/research_gate.py
+PASS: structural freshness only; universal obligations remain OPEN.
+PASS: 0 tracked files with private Drive/Notion links
+--- sha256 ---
+0872da8fa3c35444153a249732cfba463ec6c95552bee345509fa32211d558ea  PYTHON/direction_router.py
+8b543d39e162c8fe4055e3a644b67585ca152776273dc0b4e9092a917a2c9fa1  PYTHON/test_direction_router.py
+64a359e7760f9348bfa444ab19f099a8f40ceeae331b0461633b88ef8aeb3213  STRATEGY/direction_rubric.json
+ee861799f2aeedea03594f72af7405cc98ed226092cf70801b21625541c5677b  STRATEGY/direction_candidates_2026-12-27.json
+78954655747ff5f17cc443ab81ddef2491a9a2d6083c329e2806f8b1d5059d63  EVIDENCE/direction_ranking_2026-12-27.json
+3a6ce919f4c61f015dbda12e824497f8959a1dcce493ea80b44ae6ea18d47e05  EVIDENCE/direction_ranking_2026-12-27.md
