@@ -32,6 +32,10 @@ Check by theorem statement, not by name. README claims are the authors' own.
 - Said Duran, Zenodo 10.5281/zenodo.23003500 (Lean 4.32.2, Mathlib 905b95818eb3) — consecutive-pair chain exactness `TejonasGao.canon_paso`, almost sure absorption `MartasGao.martas`, Gao's conjecture `GaoEnunciado.conjetura_gao`. Compare before adding pair-process Lean lemmas (see OFFSET_ONE_REDUCTION).
 - Mazur ProofAtlas archives (the `MAZUR_P` target).
 
+## Automatic direction routing (2026-12-27)
+
+The rubric in `STRATEGY/direction_rubric.json` turns the entry filters above into five non-compensating hard gates (OBLIGATION_TARGET, USES_INTEGRALITY, NOT_REFUTED, NOT_EXHAUSTED_BARRIER, HAS_FALSIFIABLE_NEXT_TEST) and a five-axis ordinal vector (integrality, escape, falsifiability, model_test, leverage, each 0, 0.5 or 1), after which `PYTHON/direction_router.py` assigns Pareto non-dominated layers and prints Tier 1-4 with no weighted sum. Running `python3 -I PYTHON/direction_router.py --candidates STRATEGY/direction_candidates_2026-12-27.json --format md` reproduces `EVIDENCE/direction_ranking_2026-12-27.md`, where the E99 pinning ratio clause enters as a refuted real-map-agnostic card and is blocked at Tier 4 automatically. The output is guidance only and changes no claim status: both universal obligations remain OPEN.
+
 ## Sources
 
 - Tao: https://arxiv.org/abs/1909.03562
