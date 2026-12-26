@@ -8,9 +8,9 @@ Two independent obligations remain open: exclude divergent positive orbits, and 
 
 For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` for odd n. The objective is to prove that every positive integer reaches 1, or to produce a rigorously verified counterexample.
 
-## Active frontier — 2026-12-25
+## Active frontier — 2026-12-26
 
-[Active state and dependency pins](RESEARCH/ACTIVE_FRONTIER.json) · [Research entry](AGENTS.md) · [Attack cards](RESEARCH/ATTACK_CARDS.md) · [Strategy map](RESEARCH/STRATEGY_MAP.md). Both obligations — divergent positive orbits and nontrivial positive cycles — remain OPEN. The latest step (OFFSET_ONE_REDUCTION Corollary 4) derives, conditional on level-one pair absorption, the affine-row relation a(3n+c)=a(n) outside natural density zero and the dilation identities for invariant labels at frequency dilates 2 and 3, and records why they do not reach frequencies near 1/N. The density line's known limit is unchanged: a density statement leaves an exceptional set that can hold a divergent orbit or a cycle. The next task is an actual integer implication with a named escape step, not another equivalent criterion.
+[Active state and dependency pins](RESEARCH/ACTIVE_FRONTIER.json) · [Research entry](AGENTS.md) · [Attack cards](RESEARCH/ATTACK_CARDS.md) · [Strategy map](RESEARCH/STRATEGY_MAP.md). Both obligations — divergent positive orbits and nontrivial positive cycles — remain OPEN. The latest step (OFFSET_ONE_REDUCTION Corollary 5) unrolls the dilation identities of Corollary 4 to a high-frequency window and records a threshold exponent: under a level-one pair tail F_h <= A h^(-gamma), every frequency x >= omega(N)/N is controlled exactly when gamma > 1, the boundary x ~ c/N is not reached at any exponent, and the measured level-one tails decay far slower than h^(-1/2). Corollary 4 derives, conditional on level-one pair absorption, the affine-row relation a(3n+c)=a(n) outside natural density zero and the dilation identities for invariant labels at frequency dilates 2 and 3. The density line's known limit is unchanged: a density statement leaves an exceptional set that can hold a divergent orbit or a cycle. The next task is an actual integer implication with a named escape step, not another equivalent criterion.
 
 ## Research map
 
