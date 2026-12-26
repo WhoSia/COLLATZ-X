@@ -1,0 +1,38 @@
+COLLATZ-X direction router receipt, 2026-12-27 (Asia/Seoul)
+base commit: a2d6638682e2a393801b3fcd438fe524bbc0183d
+command: python3 -I PYTHON/direction_router.py --self-test
+PASS: 24 direction-router controls; no proof status evaluated.
+command: python3 -I PYTHON/test_direction_router.py
+Ran 16 tests in 0.007s
+
+OK
+command: python3 -I PYTHON/direction_router.py --candidates STRATEGY/direction_candidates_2026-12-27.json --format json
+summary: T1=3 T2=2 T3=3 T4=14 total= 22
+goals: {"divergence": "OPEN", "nontrivial_cycles": "OPEN"}
+rank=1 tier=1 layer=1 id=CYCLE_BW_MOD_D gates=PASS vector=[1, 1, 1, 1, 1]
+rank=2 tier=1 layer=1 id=CYCLE_INTEGER_M_LOWER gates=PASS vector=[1, 1, 1, 1, 1]
+rank=3 tier=1 layer=1 id=DIVERGENCE_Q_UPPER gates=PASS vector=[1, 1, 1, 1, 1]
+rank=4 tier=2 layer=2 id=DENSITY_FOURIER_THRESHOLD gates=PASS vector=[0.5, 0, 1, 0.5, 0.5]
+rank=5 tier=2 layer=2 id=DIVERGENCE_SAME_ORBIT_COUPLING gates=PASS vector=[1, 1, 0.5, 1, 1]
+rank=6 tier=3 layer=2 id=FIVE_SEVEN_IMPLICATION gates=PASS vector=[1, 0.5, 1, 0.5, 0]
+rank=7 tier=3 layer=3 id=MODIFIED_MAP_REPAIR gates=PASS vector=[1, 0, 0.5, 0.5, 0.5]
+rank=8 tier=3 layer=4 id=TRIPLING_PROPAGATION gates=PASS vector=[1, 0, 0.5, 0.5, 0]
+auto_demoted: 14 ids: ALL_SHIFT_COPRIME_ROUTE, CARD_A_INTEGER_WINDOWS, CARD_B_PRIME_REUSE, CARD_C_RESTRICTED_CYCLES, CARD_D_DISTRIBUTION_INVERSE, CARD_E_AUTOMATA, CARD_F_DIOPHANTINE, CARD_G_MODEL_CONTROLS, DISCREPANCY_TEST, ENGINE_FIXED_WEIGHT_REFINEMENT, FIXED_SCALE_DYADIC_CATALOGUE, OCCUPATION_DECOMPOSITION_Q, PINNING_RATIO_2_3D_REFUTED, SHADOW17_BOUNDED_EXCESS_TRANSFER
+E99 regression: tier= 4 failures= BARRIER_REAL_MAP_AGNOSTIC, REFUTED, NO_FALSIFIABLE_NEXT_TEST
+command: python3 ../../anti_slop_writing_harness_20261225/harness/slop_gate.py --mode paper --strict EVIDENCE/direction_ranking_2026-12-27.md
+PASS · errors=0 warnings=0 · chars=20713 words=1534 sentences=5 paragraphs=5
+위반 0 — 통과
+command: python3 ../tooling/code-rigor/gates/code_rigor.py check PYTHON/direction_router.py PYTHON/test_direction_router.py --strict
+code-rigor v0.2.0: 0 error(s), 0 warning(s) in 2 file(s)
+command: python3 -I PYTHON/research_gate.py --self-test && python3 -I PYTHON/research_gate.py --links && python3 -I PYTHON/research_gate.py
+PASS: 22 structural controls; no mathematical proof evaluated.
+PASS: 0 tracked files with private Drive/Notion links
+PASS: structural freshness only; universal obligations remain OPEN.
+--- sha256 ---
+0872da8fa3c35444153a249732cfba463ec6c95552bee345509fa32211d558ea  PYTHON/direction_router.py
+40e24557f8afddb1e8bface16547021229f6a16ad9c5d22146edcc65bf046dba  PYTHON/test_direction_router.py
+64a359e7760f9348bfa444ab19f099a8f40ceeae331b0461633b88ef8aeb3213  STRATEGY/direction_rubric.json
+82157ef971502fc4d07e5a1f9535d624d739ce10467189bc79c8af944ce59218  STRATEGY/direction_candidates_2026-12-27.json
+549ed88b39df78032d877485ef05b4f5784c862a5b908f6f5a60739abc5d35bb  EVIDENCE/direction_ranking_2026-12-27.json
+5d52caa0be9ef40cee6e9248465b1066fdbadb3e1a1b482242e7658479e3c3ab  EVIDENCE/direction_ranking_2026-12-27.md
+note: CI does not run direction_router self-test because .github/workflows is unchanged; local receipt only
