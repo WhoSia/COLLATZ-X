@@ -1,0 +1,1163 @@
+{
+  "tool": "direction_router",
+  "schema_version": 1,
+  "as_of": "2026-12-27",
+  "base_commit": "a2d6638682e2a393801b3fcd438fe524bbc0183d",
+  "dataset_id": "COLLATZ-X_DIRECTION_CANDIDATES",
+  "rubric_id": "COLLATZ-X_DIRECTION_RUBRIC",
+  "rubric_sha256": "745e40172fe3fc0ca1ce1ceb10f5a60d35c442305f6a1a9581694abb1a92f38c",
+  "aggregation": "pareto_nondominated_sort",
+  "axis_order": [
+    "integrality",
+    "escape",
+    "falsifiability",
+    "model_test",
+    "leverage"
+  ],
+  "scale": [
+    0,
+    0.5,
+    1
+  ],
+  "hard_gates": [
+    "OBLIGATION_TARGET",
+    "USES_INTEGRALITY",
+    "NOT_REFUTED",
+    "NOT_EXHAUSTED_BARRIER",
+    "HAS_FALSIFIABLE_NEXT_TEST"
+  ],
+  "goals_from_frontier": {
+    "divergence": "OPEN",
+    "nontrivial_cycles": "OPEN"
+  },
+  "candidates_total": 22,
+  "tier_counts": {
+    "1": 3,
+    "2": 2,
+    "3": 3,
+    "4": 14
+  },
+  "tier_labels": {
+    "1": "RUN_NOW",
+    "2": "NEAR_FRONTIER",
+    "3": "WEAK_OR_EQUIVALENT",
+    "4": "BLOCKED"
+  },
+  "ranking": [
+    {
+      "id": "CYCLE_BW_MOD_D",
+      "title": "Cancellation estimate for B(w) mod D over bounded-discrepancy families",
+      "obligation": "nontrivial_cycles",
+      "line": "Cycle exclusion",
+      "tier": 1,
+      "tier_label": "RUN_NOW",
+      "pareto_layer": 1,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 1,
+        "falsifiability": 1,
+        "model_test": 1,
+        "leverage": 1
+      },
+      "dominated_by": [],
+      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
+      "why": "Direct arithmetic use of D | B(w), equivalent to the missing integer-only lower bound on m.",
+      "falsifier": "An exact integer cycle word (B(w) = 0 mod D) inside a bounded-discrepancy family, or an exact finite-n count showing the claimed cancellation inequality fails over the named family.",
+      "stop_rule": "Stop if the estimate is only a heuristic equidistribution claim without a quantitative saving over the family size, or if it also fits rational cycle points.",
+      "preregisterable": true,
+      "next_command": "python3 -I PYTHON/rotation_localization.py",
+      "claim_status": {
+        "BOUNDED_DISC_SCALE_PINNING": "PROVED (unrefereed derivation)",
+        "ROT_LOCALIZATION": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, heuristic and verdict)",
+        "BARRIERS/E99.md (Scope and next)",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test)"
+      ],
+      "rank": 1
+    },
+    {
+      "id": "CYCLE_INTEGER_M_LOWER",
+      "title": "Integer-only lower bound on the least cycle member m (superpolynomial in n)",
+      "obligation": "nontrivial_cycles",
+      "line": "Cycle exclusion",
+      "tier": 1,
+      "tier_label": "RUN_NOW",
+      "pareto_layer": 1,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 1,
+        "falsifiability": 1,
+        "model_test": 1,
+        "leverage": 1
+      },
+      "dominated_by": [],
+      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
+      "why": "Direct cycle bottleneck after E99: an integer-only lower bound on m above the integer-free upper bound m <= u/(3 Lambda).",
+      "falsifier": "A positive integer cycle word family with bounded discrepancy whose least member m lies below the proposed integer-only bound, or an exact 3x+q / 3x-1 control on which the claimed integrality step fails, refutes the bound; an inequality that also holds on rational cycle points is not integer-only (E99).",
+      "stop_rule": "Stop if the bound also holds on rational cycle points, or if it only improves constants without narrowing the gap to the integer-free upper bound m <= u/(3 Lambda).",
+      "preregisterable": true,
+      "next_command": "python3 -I PYTHON/pinning_scope_check.py --self-test",
+      "claim_status": {
+        "BOUNDED_DISC_SCALE_PINNING": "PROVED (unrefereed derivation)",
+        "MIN_CYCLE_PRODUCT": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, consequences 2 and 4)",
+        "BARRIERS/E99.md (Scope and next)",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test)"
+      ],
+      "rank": 2
+    },
+    {
+      "id": "DIVERGENCE_Q_UPPER",
+      "title": "q-uniform coupling of integrality with archimedean size (target Q: O(log x) visits)",
+      "obligation": "divergence",
+      "line": "2-adic dynamics",
+      "tier": 1,
+      "tier_label": "RUN_NOW",
+      "pareto_layer": 1,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 1,
+        "falsifiability": 1,
+        "model_test": 1,
+        "leverage": 1
+      },
+      "dominated_by": [],
+      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
+      "why": "Direct divergence bottleneck: integrality plus archimedean size, uniform in q, past the 2-adic barrier.",
+      "falsifier": "The 2-adic superlinear-occupation word (OCC_POST_UPPER) and the decoupled multiplicative model (LADDER_NESTING_BARRIER) satisfy parity and multiplicative hypotheses while violating the bound; a proposed step that survives those models without coupling the integer value to its own prefix is refuted; an actual positive orbit violating a proposed O(log x) bound refutes that bound.",
+      "stop_rule": "Stop if the step uses only parity residues, multiplicative size and one-orbit nesting, or if it only restates the equivalence OCC_PER_ORBIT_EQUIV.",
+      "preregisterable": true,
+      "next_command": "python3 -I PYTHON/occupation_per_orbit.py",
+      "claim_status": {
+        "OCC_PER_ORBIT_EQUIV": "CONDITIONAL",
+        "OCC_POST_UPPER": "PROVED (unrefereed derivation)",
+        "LADDER_NESTING_BARRIER": "BARRIER"
+      },
+      "sources": [
+        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)",
+        "RESEARCH/ATTACK_CARDS.md (2026-12-23 model routing)"
+      ],
+      "rank": 3
+    },
+    {
+      "id": "DENSITY_FOURIER_THRESHOLD",
+      "title": "Level-one absorption rate gamma > 1 for the unrolled 3-dilation Fourier threshold",
+      "obligation": "divergence",
+      "line": "Density / almost all",
+      "tier": 2,
+      "tier_label": "NEAR_FRONTIER",
+      "pareto_layer": 2,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        0.5,
+        0,
+        1,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 0.5,
+        "escape": 0,
+        "falsifiability": 1,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [
+        "CYCLE_BW_MOD_D",
+        "CYCLE_INTEGER_M_LOWER",
+        "DIVERGENCE_Q_UPPER"
+      ],
+      "reason": "Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by CYCLE_BW_MOD_D, CYCLE_INTEGER_M_LOWER, DIVERGENCE_Q_UPPER).",
+      "why": "Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step.",
+      "falsifier": "The measured level-one tail f_h(0) decays with local exponent about 0.17 between h = 8 and 16 (far slower than h^(-1/2)), so a gamma > 1 rate claim is refuted by measurement if the exponent stays below 1; the boundary x ~ c/N is not reached at any exponent; the dilation route is verbatim for 3x-1 and 3x+q.",
+      "stop_rule": "Stop if the step is equidistribution only (a density statement leaves an exceptional set that can hold a divergent orbit or a cycle) or if a rate is assumed without proof.",
+      "preregisterable": true,
+      "next_command": "python3 -I PYTHON/fourier_threshold_check.py --self-test",
+      "claim_status": {
+        "FOURIER_THRESHOLD": "CONDITIONAL",
+        "AFFINE_ROW_DILATION": "CONDITIONAL",
+        "LEEN_PAIR_ABS": "OPEN"
+      },
+      "sources": [
+        "RESEARCH/OFFSET_ONE_REDUCTION.md (Corollary 5)",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
+      ],
+      "rank": 4
+    },
+    {
+      "id": "DIVERGENCE_SAME_ORBIT_COUPLING",
+      "title": "Distribution of surviving prefixes Pi_s in [0, 2^t) via integer prefix coupling",
+      "obligation": "divergence",
+      "line": "2-adic dynamics",
+      "tier": 2,
+      "tier_label": "NEAR_FRONTIER",
+      "pareto_layer": 2,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        1,
+        0.5,
+        1,
+        1
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 1,
+        "falsifiability": 0.5,
+        "model_test": 1,
+        "leverage": 1
+      },
+      "dominated_by": [
+        "CYCLE_BW_MOD_D",
+        "CYCLE_INTEGER_M_LOWER",
+        "DIVERGENCE_Q_UPPER"
+      ],
+      "reason": "Tier 2: all hard gates PASS; Pareto layer 2 with leverage 1 (dominated by CYCLE_BW_MOD_D, CYCLE_INTEGER_M_LOWER, DIVERGENCE_Q_UPPER).",
+      "why": "The coupling left by LADDER_NESTING_BARRIER as the only possible divergence gain; the next test is not yet a quantitative pre-registerable falsifier.",
+      "falsifier": "Exact survivor counts at t = 20, 24, 28 match the decoupled count |Pi_s| 2^(t-s) to a few percent for s <= 6t; a distributional bound that is also satisfied by the decoupled model (which reaches H(theta)) does not use integrality and is refuted as a step; an actual integer orbit contradicting the proposed bound refutes it.",
+      "stop_rule": "Stop if the argument only adds a finite table or single-point coupling without the integer value-prefix coupling along the orbit.",
+      "preregisterable": false,
+      "next_command": "python3 -I PYTHON/ladder_nesting_barrier.py --self-test",
+      "claim_status": {
+        "STOPPING_SURVIVOR_EQUIDIST": "COMPUTATIONAL",
+        "LADDER_NESTING_BARRIER": "BARRIER"
+      },
+      "sources": [
+        "RESEARCH/STOPPING_SURVIVOR_EQUIDISTRIBUTION.md",
+        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md (LADDER_NESTING_BARRIER)"
+      ],
+      "rank": 5
+    },
+    {
+      "id": "FIVE_SEVEN_IMPLICATION",
+      "title": "Proof step for the 5/7 implication R(5Q)=R(7Q)=1 => R(Q)=1",
+      "obligation": "both",
+      "line": "unlisted (equivalent single-basin criterion)",
+      "tier": 3,
+      "tier_label": "WEAK_OR_EQUIVALENT",
+      "pareto_layer": 2,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        0.5,
+        1,
+        0.5,
+        0
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0.5,
+        "falsifiability": 1,
+        "model_test": 0.5,
+        "leverage": 0
+      },
+      "dominated_by": [
+        "CYCLE_BW_MOD_D",
+        "CYCLE_INTEGER_M_LOWER",
+        "DIVERGENCE_Q_UPPER"
+      ],
+      "reason": "Tier 3: all hard gates PASS; Pareto layer 2 but leverage 0 < 0.5 (dominated by CYCLE_BW_MOD_D, CYCLE_INTEGER_M_LOWER, DIVERGENCE_Q_UPPER).",
+      "why": "Equivalent single-basin criterion (P about 0.2): needs a step that fails for 3x-1; an equivalent reformulation is not progress.",
+      "falsifier": "If the proposed step is also valid in 3x-1 or in a 3x+q model where the conclusion is false (E98: q = 23, 73, 97 coset invariant; near-independent labels in 3x-1), the step is refuted; the cover itself is certificate-level and already replayed (503,738 leaves).",
+      "stop_rule": "Do not extend FIVE_SEVEN_ADAPTIVE or FIVE_SEVEN_DIRECT; stop if the step is only another equivalent reformulation without a 3x-1-failing ingredient.",
+      "preregisterable": true,
+      "next_command": "python3 -I PYTHON/five_seven_si_check.py --self-test",
+      "claim_status": {
+        "FIVE_SEVEN_SI_REPLAY": "PROVED (unrefereed derivation)",
+        "FIVE_SEVEN_QMODEL_BARRIER": "BARRIER",
+        "FIVE_SEVEN_COVER": "OPEN"
+      },
+      "sources": [
+        "RESEARCH/FIVE_SEVEN_ADAPTIVE_COVER.md",
+        "BARRIERS/E98.md",
+        "RESEARCH/FOUR_ARM_COMMON_INVERSE.md"
+      ],
+      "rank": 6
+    },
+    {
+      "id": "MODIFIED_MAP_REPAIR",
+      "title": "Variable-depth repair identities for the Vasilyev modified map (three joint families)",
+      "obligation": "both",
+      "line": "unlisted (modified-map reduction)",
+      "tier": 3,
+      "tier_label": "WEAK_OR_EQUIVALENT",
+      "pareto_layer": 3,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0.5,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [
+        "CYCLE_BW_MOD_D",
+        "CYCLE_INTEGER_M_LOWER",
+        "DIVERGENCE_Q_UPPER",
+        "DIVERGENCE_SAME_ORBIT_COUPLING"
+      ],
+      "reason": "Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, CYCLE_INTEGER_M_LOWER, DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING).",
+      "why": "Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet.",
+      "falsifier": "Fixed-depth expansion is refuted by the negative-shadow obstruction (no meeting in D-5 steps for n = 2^D-7 and related classes); exact affine matches at modulus 65536 (300/4096 and 2/4096 cylinders) are not actual merges; a family with no variable-depth forcing lemma refutes the scan.",
+      "stop_rule": "Stop if no new forcing lemma results; do not increase the modulus or optimize the fixed-depth scan.",
+      "preregisterable": false,
+      "next_command": "python3 -I PYTHON/modified_repair.py",
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/MODIFIED_MAP_REPAIR.md"
+      ],
+      "rank": 7
+    },
+    {
+      "id": "TRIPLING_PROPAGATION",
+      "title": "Actual orbit-specific propagation R(y) => R(6y-1) (equivalently R(z) => R(12z-1), z = 2 mod 3)",
+      "obligation": "both",
+      "line": "unlisted (reduction, TRIPLING_DESCENT)",
+      "tier": 3,
+      "tier_label": "WEAK_OR_EQUIVALENT",
+      "pareto_layer": 4,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        0,
+        0.5,
+        0.5,
+        0
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0.5,
+        "model_test": 0.5,
+        "leverage": 0
+      },
+      "dominated_by": [
+        "CYCLE_BW_MOD_D",
+        "CYCLE_INTEGER_M_LOWER",
+        "DIVERGENCE_Q_UPPER",
+        "DIVERGENCE_SAME_ORBIT_COUPLING",
+        "FIVE_SEVEN_IMPLICATION",
+        "MODIFIED_MAP_REPAIR"
+      ],
+      "reason": "Tier 3: all hard gates PASS; Pareto layer 4 (dominated by CYCLE_BW_MOD_D, CYCLE_INTEGER_M_LOWER, DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING, FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR).",
+      "why": "Reduction of the unresolved propagation obligation; previous fixed-clock and fixed-height routes are barred.",
+      "falsifier": "Fixed-clock and fixed-linear-height shortcuts are refuted by the high-join and clock-defect families (q = (2^h - 1)/3, even h >= 4); a proposed identity is checked by the exact 199999-rank replay and 27779 hypothetical edges in PYTHON/tripling_descent.py; a residue-density reduction alone does not discharge the propagation obligation.",
+      "stop_rule": "Stop if the step is only residue-density reduction, a fixed-depth search, or another equivalent reduction; do not build a new engine.",
+      "preregisterable": false,
+      "next_command": "python3 -I PYTHON/single_class.py",
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/TRIPLING_DESCENT.md",
+        "RESEARCH/SINGLE_CLASS_TRIPLING.md"
+      ],
+      "rank": 8
+    },
+    {
+      "id": "ALL_SHIFT_COPRIME_ROUTE",
+      "title": "All-shift cycle rigidity / coprime-shift balance route",
+      "obligation": "nontrivial_cycles",
+      "line": "Cycle exclusion",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Route stopped 2026-12-23: unit shift needs an upper bound m = O(log n) on local minima, coprime shifts have no balance bound.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "ALL_SHIFT_CYCLE": "CONDITIONAL",
+        "LOWDISC_ALLSHIFT_BARRIER": "PROVED (unrefereed derivation)",
+        "COPRIME_BALANCE_BARRIER": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
+        "RESEARCH/ACTIVE_FRONTIER.json (ALL_SHIFT_CYCLE scope)"
+      ],
+      "rank": 9
+    },
+    {
+      "id": "CARD_A_INTEGER_WINDOWS",
+      "title": "Card A - Integer windows and word complexity",
+      "obligation": "divergence",
+      "line": "unlisted (attack card A)",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0.5,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 0.5,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Active card, but its next column is an open question without a falsifier or stop rule; blocked pending a sharpened test.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row A)"
+      ],
+      "rank": 10
+    },
+    {
+      "id": "CARD_B_PRIME_REUSE",
+      "title": "Card B - Prime reuse / S-units",
+      "obligation": "divergence",
+      "line": "unlisted (attack card B)",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Active card, but the fixed-rank assumption has neither a falsifier nor a named forcing step; blocked pending a sharpened test.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row B)"
+      ],
+      "rank": 11
+    },
+    {
+      "id": "CARD_C_RESTRICTED_CYCLES",
+      "title": "Card C - Restricted rotation and Christoffel family extensions",
+      "obligation": "nontrivial_cycles",
+      "line": "Cycle exclusion",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 1,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Restricted family extensions (E77-E82, Christoffel k <= n/(29 log2 n)) are retired by the stop rule: reject further restricted-family exclusions unless they change the integer mechanism.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "NEAR_CHRISTOFFEL_K2": "CONDITIONAL",
+        "NEAR_CHRISTOFFEL_GROWING": "CONDITIONAL",
+        "BOUNDED_DISC_SCALE_PINNING": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row C; E81-E82 stops)",
+        "RESEARCH/ROTATION_LOCALIZATION.md (stop verdict)",
+        "BARRIERS/E99.md"
+      ],
+      "rank": 12
+    },
+    {
+      "id": "CARD_D_DISTRIBUTION_INVERSE",
+      "title": "Card D - Distribution and inverse trees",
+      "obligation": "divergence",
+      "line": "Density / almost all",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0.5,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 0.5,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Active card, but blocked pending a sharpened falsifiable next test; its live quantitative descendant is DENSITY_FOURIER_THRESHOLD.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row D)"
+      ],
+      "rank": 13
+    },
+    {
+      "id": "CARD_E_AUTOMATA",
+      "title": "Card E - Automata / formal languages",
+      "obligation": "divergence",
+      "line": "Rewriting / SAT",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "BARRIER_REAL_MAP_AGNOSTIC",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "FAIL:BARRIER_REAL_MAP_AGNOSTIC",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0.5
+      ],
+      "axes": {
+        "integrality": 0,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Word-regularity card with no integrality use named and no falsifiable next test.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row E)"
+      ],
+      "rank": 14
+    },
+    {
+      "id": "CARD_F_DIOPHANTINE",
+      "title": "Card F - Rational base / Diophantine approximation",
+      "obligation": "divergence",
+      "line": "unlisted (attack card F)",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Active card with height and valuation constraints, but blocked pending a concrete falsifiable next test.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row F)"
+      ],
+      "rank": 15
+    },
+    {
+      "id": "CARD_G_MODEL_CONTROLS",
+      "title": "Card G - Generalized maps / barrier controls",
+      "obligation": "control",
+      "line": "Generalized maps / undecidability",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "OBLIGATION_TARGET_MISSING",
+        "BARRIER_REAL_MAP_AGNOSTIC",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "FAIL:OBLIGATION_TARGET_MISSING",
+        "USES_INTEGRALITY": "FAIL:BARRIER_REAL_MAP_AGNOSTIC",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0,
+        0,
+        0,
+        0.5,
+        0
+      ],
+      "axes": {
+        "integrality": 0,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): OBLIGATION_TARGET_MISSING, BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Methodology card (countermodels) with no direct obligation target and no falsifiable next test.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (card table, row G)"
+      ],
+      "rank": 16
+    },
+    {
+      "id": "DISCREPANCY_TEST",
+      "title": "Bounded-discrepancy cycle word exclusion (d = o(n))",
+      "obligation": "nontrivial_cycles",
+      "line": "Cycle exclusion",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "BARRIER_REAL_MAP_AGNOSTIC",
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "FAIL:BARRIER_REAL_MAP_AGNOSTIC",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "axes": {
+        "integrality": 0,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0,
+        "leverage": 0
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): BARRIER_REAL_MAP_AGNOSTIC, EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Stopped: the discrepancy restriction is integer-free and the 3x+q model shows random-walk scale; an integrality mechanism was never named.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "ROT_LOCALIZATION": "PROVED (unrefereed derivation)",
+        "BOUNDED_DISC_SHORT_RUN_BARRIER": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/ROTATION_LOCALIZATION.md (Discrepancy test: stopped)",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
+      ],
+      "rank": 17
+    },
+    {
+      "id": "ENGINE_FIXED_WEIGHT_REFINEMENT",
+      "title": "Modulus refinement inside the fixed projected weight family (ENGINE)",
+      "obligation": "both",
+      "line": "unlisted (research engine)",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Paper proof: no refinement in this fixed projected weight family can improve the bound at any 3^j; stop rule.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (Research engine - explicit stop for fixed weights)",
+        "ENGINE/README.md"
+      ],
+      "rank": 18
+    },
+    {
+      "id": "FIXED_SCALE_DYADIC_CATALOGUE",
+      "title": "Fixed-scale and mixed-scale dyadic merger catalogue",
+      "obligation": "both",
+      "line": "unlisted (fixed-scale dyadic decision)",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Stop treating fixed-rate integer periodic rescaling and its finite catalogue as a universal solution.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "FIXED_SCALE": "PROVED (unrefereed derivation)",
+        "MIXED_SCALE": "PROVED (unrefereed derivation)",
+        "DYADIC": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/FIXED_SCALE_DYADIC_DECISION.md",
+        "RESEARCH/MIXED_SCALE_PHASE_DESCENT.md",
+        "RESEARCH/ATTACK_CARDS.md (2026-12-11 continuation)"
+      ],
+      "rank": 19
+    },
+    {
+      "id": "OCCUPATION_DECOMPOSITION_Q",
+      "title": "Post-floor occupation decomposition branch for Q",
+      "obligation": "divergence",
+      "line": "2-adic dynamics",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Stops the decomposition branch: an equivalence with the target, and 2-adic superlinear-occupation words defeat residue-only bounds.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "OCC_PER_ORBIT_EQUIV": "CONDITIONAL",
+        "OCC_POST_UPPER": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md"
+      ],
+      "rank": 20
+    },
+    {
+      "id": "PINNING_RATIO_2_3D_REFUTED",
+      "title": "Pinning ratio clause M/m <= 2*3^d for rational real-map cycles (2026-12-23 proposition)",
+      "obligation": "nontrivial_cycles",
+      "line": "Cycle exclusion",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "BARRIER_REAL_MAP_AGNOSTIC",
+        "REFUTED",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "FAIL:BARRIER_REAL_MAP_AGNOSTIC",
+        "NOT_REFUTED": "FAIL:REFUTED",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "axes": {
+        "integrality": 0,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0,
+        "leverage": 0
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): BARRIER_REAL_MAP_AGNOSTIC, REFUTED, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Refuted by E99 (w = 0001; 56,318 of 112,892 words with n <= 16 violate it); rational real-map statement with no integer-only content.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": "python3 -I PYTHON/pinning_scope_check.py --self-test",
+      "claim_status": {
+        "PINNING_RATIONAL_COUNTEREXAMPLE": "BARRIER",
+        "BOUNDED_DISC_SCALE_PINNING": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "BARRIERS/E99.md",
+        "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning)",
+        "PYTHON/pinning_scope_check.py"
+      ],
+      "rank": 21
+    },
+    {
+      "id": "SHADOW17_BOUNDED_EXCESS_TRANSFER",
+      "title": "Bounded-excess or fixed-phase transfer inside the -17 shadow window",
+      "obligation": "both",
+      "line": "unlisted (Shadow17 transfer)",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        0.5,
+        0
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "Retire bounded-excess or fixed-phase transfer and the d <= 13 cover table enlargement.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "SHADOW17_UNIFORM_EXCESS": "PROVED (unrefereed derivation)",
+        "SHADOW17_TRANSFER": "PROVED (unrefereed derivation)"
+      },
+      "sources": [
+        "RESEARCH/ATTACK_CARDS.md (2026-12-24 shadow excess closed)",
+        "RESEARCH/SHADOW17_TRANSFER.md"
+      ],
+      "rank": 22
+    }
+  ],
+  "auto_demoted": [
+    "ALL_SHIFT_COPRIME_ROUTE",
+    "CARD_A_INTEGER_WINDOWS",
+    "CARD_B_PRIME_REUSE",
+    "CARD_C_RESTRICTED_CYCLES",
+    "CARD_D_DISTRIBUTION_INVERSE",
+    "CARD_E_AUTOMATA",
+    "CARD_F_DIOPHANTINE",
+    "CARD_G_MODEL_CONTROLS",
+    "DISCREPANCY_TEST",
+    "ENGINE_FIXED_WEIGHT_REFINEMENT",
+    "FIXED_SCALE_DYADIC_CATALOGUE",
+    "OCCUPATION_DECOMPOSITION_Q",
+    "PINNING_RATIO_2_3D_REFUTED",
+    "SHADOW17_BOUNDED_EXCESS_TRANSFER"
+  ]
+}
