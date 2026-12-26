@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "rubric_id": "COLLATZ-X_DIRECTION_RUBRIC",
+  "as_of": "2026-12-27",
+  "base_commit": "a2d6638682e2a393801b3fcd438fe524bbc0183d",
+  "purpose": "Deterministic direction and priority routing for COLLATZ-X attack candidates: non-compensating hard gates first, then Pareto non-dominated sorting on five ordinal axes, then Tier 1-4. No compensatory score is computed and no proof status is changed.",
+  "aggregation": {
+    "method": "pareto_nondominated_sort",
+    "compensatory": false,
+    "scale": [0, 0.5, 1],
+    "dominance": "A dominates B iff A >= B on every axis and A > B on at least one axis; equal vectors share a layer.",
+    "layers": "Repeatedly remove the non-dominated front. Layer 1 is the Pareto frontier; layer k consists of the non-dominated candidates left after removing layers 1..k-1.",
+    "tie_break": "candidate id (code-unit order)",
+    "ordinal_note": "Axis values are ordinal judgements anchored below, not probabilities and not additive."
+  },
+  "obligations_allowed": ["divergence", "nontrivial_cycles", "both"],
+  "hard_gates": [
+    {
+      "id": "OBLIGATION_TARGET",
+      "fail_code": "OBLIGATION_TARGET_MISSING",
+      "rule": "obligation must be divergence, nontrivial_cycles, or both; a methodology or control candidate with no direct obligation is blocked."
+    },
+    {
+      "id": "USES_INTEGRALITY",
+      "fail_code": "BARRIER_REAL_MAP_AGNOSTIC",
+      "rule": "uses_integrality must be true. A route that only holds on the real map, on rational cycle points, or on parity residues cannot exclude an integer orbit or cycle (E99; ATTACK_CARDS 2026-12-23)."
+    },
+    {
+      "id": "NOT_REFUTED",
+      "fail_code": "REFUTED",
+      "rule": "refuted must be false and status must not be REFUTED."
+    },
+    {
+      "id": "NOT_EXHAUSTED_BARRIER",
+      "fail_code": "EXHAUSTED_BARRIER",
+      "rule": "barrier_state must not be exhausted and status must not be EXHAUSTED_BARRIER; a route closed by a recorded stop rule is not reopened without a new named mechanism."
+    },
+    {
+      "id": "HAS_FALSIFIABLE_NEXT_TEST",
+      "fail_code": "NO_FALSIFIABLE_NEXT_TEST",
+      "rule": "next_test must carry non-empty test, falsifier and stop_rule strings. A question without a falsifier is blocked until sharpened."
+    }
+  ],
+  "axis_order": ["integrality", "escape", "falsifiability", "model_test", "leverage"],
+  "axes": {
+    "integrality": {
+      "label": "Integer use (Z)",
+      "anchors": {
+        "0": "Holds on the real map, on rational cycle points, or on parity residues alone (integer-free).",
+        "0.5": "Uses integer quantities somewhere, but the decisive step does not couple integrality with the conclusion.",
+        "1": "The decisive step uses the integer value, divisibility or sign (D | B(w), 2^n - 3^u > 0, exact height); the step fails on the rational real map, the 2-adic model, or a 3x+q model where the conclusion is false."
+      }
+    },
+    "escape": {
+      "label": "Named escape step past the STRATEGY_MAP limit",
+      "anchors": {
+        "0": "No escape step named: a refinement of the same line.",
+        "0.5": "Partial or conditional escape: a restricted class, an external OPEN input, or a step not yet formulated.",
+        "1": "Names the specific step meant to get past the known limit of its STRATEGY_MAP line."
+      }
+    },
+    "falsifiability": {
+      "label": "Pre-registerable falsifiable next test",
+      "anchors": {
+        "0": "No falsifiable next test.",
+        "0.5": "A test question exists, but the falsifier or quantitative threshold is not yet specified.",
+        "1": "A concrete next test with an explicit falsifier and stop rule, executable or pre-registerable now."
+      }
+    },
+    "model_test": {
+      "label": "Solve-first model test survival",
+      "anchors": {
+        "0": "A model counterexample already refutes the step (real-map agnostic, 3x+q/3x-1 violation, parity-only 2-adic word).",
+        "0.5": "Model test partial, informal, or not yet performed for every relevant model.",
+        "1": "Passes the required solve-first model test: the proof step is named to fail exactly in the model where the conclusion is false (3x-1 sign step for cycle or single-basin targets; integrality plus archimedean size, q-uniform, for divergence)."
+      }
+    },
+    "leverage": {
+      "label": "Direct leverage on an OPEN obligation",
+      "anchors": {
+        "0": "Equivalent reformulation, diagnostic, finite catalogue, or local result that cannot change either obligation's status.",
+        "0.5": "Conditional or partial leverage: needs an external OPEN input, or covers only a restricted subclass.",
+        "1": "Directly addresses a live unclosed step of one obligation and could close or refute it."
+      }
+    }
+  },
+  "tiers": {
+    "1": {
+      "label": "RUN_NOW",
+      "rule": "All five hard gates PASS and the candidate is on the Pareto frontier (layer 1)."
+    },
+    "2": {
+      "label": "NEAR_FRONTIER",
+      "rule": "All five hard gates PASS, the candidate is in Pareto layer 2, and leverage >= 0.5 (a live step, not an equivalent reformulation)."
+    },
+    "3": {
+      "label": "WEAK_OR_EQUIVALENT",
+      "rule": "All five hard gates PASS but the candidate is in Pareto layer 3 or deeper, or is in layer 2 with leverage < 0.5 (equivalent reformulation or conditional step)."
+    },
+    "4": {
+      "label": "BLOCKED",
+      "rule": "At least one non-compensating hard gate FAILED. Axis values never compensate and never lift a blocked candidate."
+    }
+  },
+  "direction_principles": [
+    {
+      "id": "P1_INTEGER_USE_FIRST",
+      "text": "Route first: a path that only needs the real map, rational cycle points, or parity residues cannot exclude an integer orbit or cycle. E99 refuted the integer-free pinning ratio clause M/m <= 2*3^d on the rational real-map cycle w = 0001, and ROTATION_LOCALIZATION records that the missing ingredient is an integer-only lower bound on m superpolynomial in n, or a cancellation estimate for B(w) mod D over bounded-discrepancy families. A divergence proof must couple integrality with archimedean size and be uniform in q.",
+      "sources": ["BARRIERS/E99.md", "RESEARCH/ROTATION_LOCALIZATION.md", "RESEARCH/ATTACK_CARDS.md"]
+    },
+    {
+      "id": "P2_STOP_REFUTED_AND_STALE_LOOPS",
+      "text": "A refuted statement or a branch with a recorded stop rule is blocked, not recycled. A route with no named escape step past the known limit of its STRATEGY_MAP line is a refinement of that line and is scored as such. Stop or switch when an attempt only reformulates the conjecture, extends a finite catalogue, improves a constant without closing an implication, or relies on unproved independence.",
+      "sources": ["RESEARCH/STRATEGY_MAP.md", "RESEARCH/ACTIVE_FRONTIER.json", "DOCTRINE.md"]
+    },
+    {
+      "id": "P3_MODEL_TEST",
+      "text": "Apply the solve-first model tests before extrapolation: cycle exclusion must be sign-sensitive and name the step that fails for 3x-1; divergence exclusion is conjectured for every 3x+q and must survive the 2-adic and mixed models (E72, OCC_POST_UPPER).",
+      "sources": ["DOCTRINE.md", "RESEARCH/ATTACK_CARDS.md"]
+    },
+    {
+      "id": "P4_FALSIFIABLE_NEXT_TEST",
+      "text": "An eligible candidate carries a next test with an explicit falsifier and stop rule, registered before execution. Finite evidence is computational evidence, not a universal theorem.",
+      "sources": ["DOCTRINE.md", "BARRIERS/E99.md"]
+    },
+    {
+      "id": "P5_DENSITY_LIMIT_AND_FOURIER_THRESHOLD",
+      "text": "The density line is equidistribution only: a density statement leaves an exceptional set that can contain a divergent orbit or a cycle. Corollary 5 closes frequencies x >= N^(-1+o(1)) only under a level-one tail exponent gamma > 1, which the measured tails at h <= 16 do not support, and the boundary x ~ c/N stays open at every exponent.",
+      "sources": ["RESEARCH/OFFSET_ONE_REDUCTION.md", "README.md"]
+    },
+    {
+      "id": "P6_SOLVE_NOT_NOVELTY",
+      "text": "Novelty is not a selection axis. The goal is to close or refute a proof step for the two OPEN obligations, divergence and nontrivial_cycles.",
+      "sources": ["DOCTRINE.md", "RESEARCH/ACTIVE_FRONTIER.json"]
+    }
+  ],
+  "outputs": {
+    "candidate_dataset": "STRATEGY/direction_candidates_2026-12-27.json",
+    "ranking_json": "EVIDENCE/direction_ranking_2026-12-27.json",
+    "ranking_md": "EVIDENCE/direction_ranking_2026-12-27.md",
+    "router": "PYTHON/direction_router.py"
+  }
+}
