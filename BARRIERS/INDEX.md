@@ -136,3 +136,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E97 — Equal-clock collision endpoint constraints](E97.md)
 
 - [E98 — The 5/7 implication has no local coupling in the 3x+q models](E98.md)
+
+- [E99 — Rational-cycle pinning bound refuted (w = 0001); corrected Lambda-term bound](E99.md)
