@@ -1,0 +1,49 @@
+Finite controls: PYTHON/fourier_threshold_check.py (2026-12-26, Claude, workspace container).
+Corresponds to RESEARCH/OFFSET_ONE_REDUCTION.md Corollary 5 (Lemma 5.1, Theorem 5.2, Corollary 5.3).
+Python: Python 3.12.16. Standard library only. Not edited into any CI workflow; run locally.
+Source SHA-256: 3f5a5638bcb649f278e5368a981e51b0670b72113e94003915413188a5718ddc
+RESEARCH/OFFSET_ONE_REDUCTION.md SHA-256: bb274f37965e5fc28a7765629507a14150ef79cc841fc5f6b0a157cbbe97aae0
+PYTHON/fourier_threshold_check.py git blob: a903cb085ad55ca68a18c4a7b742c72dc62ad5ab
+
+Command: python3 -I PYTHON/fourier_threshold_check.py --self-test
+SELF-TEST PASS: tails to h=8 (f_8=0.8750,0.4844,0.5000), unrolled k=5 (resid 2.8e-14), threshold sums, 40 mixed dilates (min 0.9840), negative control, malformed input rejected
+
+Command: python3 -I PYTHON/fourier_threshold_check.py
+E1 level-one pair tails f_h(c) = P(T^h(n) != T^h(3n+c)), exactly over n mod 2^h:
+    h= 2  f_h(0)=0.75000  f_h(1)=0.50000  f_h(2)=0.75000  F_h=0.75000
+    h= 3  f_h(0)=0.87500  f_h(1)=0.50000  f_h(2)=0.62500  F_h=0.87500
+    h= 4  f_h(0)=0.93750  f_h(1)=0.50000  f_h(2)=0.56250  F_h=0.93750
+    h= 5  f_h(0)=0.93750  f_h(1)=0.50000  f_h(2)=0.53125  F_h=0.93750
+    h= 6  f_h(0)=0.92188  f_h(1)=0.50000  f_h(2)=0.51562  F_h=0.92188
+    h= 7  f_h(0)=0.89844  f_h(1)=0.49219  f_h(2)=0.50781  F_h=0.89844
+    h= 8  f_h(0)=0.87500  f_h(1)=0.48438  f_h(2)=0.50000  F_h=0.87500
+    h= 9  f_h(0)=0.85547  f_h(1)=0.47852  f_h(2)=0.49219  F_h=0.85547
+    h=10  f_h(0)=0.83887  f_h(1)=0.47168  f_h(2)=0.48535  F_h=0.83887
+    h=11  f_h(0)=0.82422  f_h(1)=0.46729  f_h(2)=0.47852  F_h=0.82422
+    h=12  f_h(0)=0.81177  f_h(1)=0.46338  f_h(2)=0.47314  F_h=0.81177
+    h=13  f_h(0)=0.80127  f_h(1)=0.45947  f_h(2)=0.46838  F_h=0.80127
+    h=14  f_h(0)=0.79211  f_h(1)=0.45618  f_h(2)=0.46399  F_h=0.79211
+    h=15  f_h(0)=0.78397  f_h(1)=0.45306  f_h(2)=0.46017  F_h=0.78397
+    h=16  f_h(0)=0.77664  f_h(1)=0.45018  f_h(2)=0.45668  F_h=0.77664
+    local exponent of f_h(0) at h=8->16: 0.172 (no rate is inferred; f_h(0) decays slower than h^(-1/2) on this range)
+E2 unrolled dilation bound on the parity label (R0=1000), prefix windows:
+    N=  3888 tau=1 k=6 y=0.1875 n_k=  5 |S|/N=0.00238 main 0.0733<=0.1301 err 0.0753<=13.7816 resid 3.1e-13 least level slack 11.8 at M=5
+    N=  3888 tau=2 k=6 y=0.3750 n_k=  5 |S|/N=0.00303 main 0.1470<=0.3142 err 0.1450<=13.7816 resid 1.2e-12 least level slack 10.6 at M=5
+    N=  3888 tau=3 k=5 y=0.1875 n_k= 16 |S|/N=0.00242 main 0.0000<=0.0000 err 0.0024<=9.6975 resid 8.9e-16 least level slack 24.0 at M=16
+    N= 34992 tau=1 k=8 y=0.1875 n_k=  5 |S|/N=0.00167 main 0.0733<=0.1301 err 0.0726<=16.9953 resid 1.4e-13 least level slack 11.8 at M=5
+    N= 34992 tau=2 k=8 y=0.3750 n_k=  5 |S|/N=0.00141 main 0.1470<=0.3142 err 0.1457<=16.9953 resid 1.8e-12 least level slack 10.6 at M=5
+    N= 34992 tau=3 k=7 y=0.1875 n_k= 16 |S|/N=0.00047 main 0.0000<=0.0000 err 0.0005<=12.9113 resid 3.5e-14 least level slack 24.0 at M=16
+    N=104976 tau=1 k=9 y=0.1875 n_k=  5 |S|/N=0.00183 main 0.0733<=0.1301 err 0.0750<=18.3520 resid 2.1e-12 least level slack 11.8 at M=5
+    N=104976 tau=2 k=9 y=0.3750 n_k=  5 |S|/N=0.00083 main 0.1470<=0.3142 err 0.1479<=18.3520 resid 5.1e-13 least level slack 10.6 at M=5
+    N=104976 tau=3 k=8 y=0.1875 n_k= 16 |S|/N=0.00048 main 0.0000<=0.0000 err 0.0005<=14.2679 resid 2.4e-14 least level slack 24.0 at M=16
+    9 cases: telescoping residual < 1e-8, per-level |E_l| <= b(M_l)+8, main and error bounds hold
+E3 threshold sums Sigma(k,gamma,tau), log2 tau = 4: bounded iff gamma > 1
+    gamma=0.50  k=10: 3.2434 (int 3.0982)  k=100: 13.7806 (int 13.5617)  k=1000: 48.0219 (int 47.7763)  k=10000: 156.6127 (int 156.3585)
+    gamma=0.75  k=10: 1.8896 (int 1.7579)  k=100: 5.6159 (int 5.4415)  k=1000: 12.5482 (int 12.3647)  k=10000: 24.9347 (int 24.7496)
+    gamma=1.00  k=10: 1.1183 (int 1.0107)  k=100: 2.4672 (int 2.3372)  k=1000: 3.9086 (int 3.7758)  k=10000: 5.3603 (int 5.2272)
+    gamma=1.25  k=10: 0.6723 (int 1.9613)  k=100: 1.1724 (int 1.9613)  k=1000: 1.4803 (int 1.9613)  k=10000: 1.6552 (int 1.9613)
+    gamma=1.50  k=10: 0.4105 (int 0.7559)  k=100: 0.6003 (int 0.7559)  k=1000: 0.6678 (int 0.7559)  k=10000: 0.6895 (int 0.7559)
+    gamma=2.00  k=10: 0.1599 (int 0.2202)  k=100: 0.1891 (int 0.2202)  k=1000: 0.1926 (int 0.2202)  k=10000: 0.1930 (int 0.2202)
+E4 mixed (2,3)-dilates at x=c/N: 177 factors with q x <= 0.1, minimum deflated factor 0.98403 (no contraction; self-similar)
+E5 negative control label n mod 2: b(M)/M=1.000, |S_M(1/2)|/M=0.5000 (no decay)
+TOTAL PASS: threshold controls E1-E5; the corollary is a derivation in the note, not a computation
