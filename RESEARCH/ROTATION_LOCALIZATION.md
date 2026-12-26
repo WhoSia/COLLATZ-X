@@ -52,7 +52,7 @@ Let a nontrivial positive integer cycle have minimum m and maximum M. Then:
 
       g_h <= log2 M + d log2 3 + 4,   so   s(h) >= n/(g_h+1).
 
-- Along the cycle, log2(M/m) <= d log2 3 + 1.
+- Along the cycle, log2(M/m) <= d log2 3 + 2 Lambda/ln 2 (the ratio step is corrected 2026-12-27; E99). The E49 bound Lambda/ln 2 <= u/(3*2^71*ln 2) makes the +1 form follow for every u <= 3*2^71 ln 2/2 (about 2.4549e21); the same bound on u is what the line 'E49 gives 3^u >= 2^(n-1)' needs (u <= 3*2^71 ln 2).
 
 So if log2 m = O(log n) (a Baker-type premise, not verified here) and d=O(log n), every shift would have s(h) >= n/O(log n). That is far above the O(log n) floor of 218v3 Theorem 1. This is conditional and does not exclude any cycle.
 
@@ -212,17 +212,20 @@ Negative controls: the Christoffel word itself has g_h = n - 2 at h = u^(-1) mod
 
 Test. For cycles of bounded discrepancy d, use D | B(w) arithmetically to bound m above in terms of n.
 
-**Proposition (pinning, PROVED (unrefereed derivation)).** Let Lambda = n ln 2 - u ln 3 and K = 2*3^d. Every positive cycle of the real maps x -> (3x+1)/2, x -> x/2 with parity word w satisfies
+**Proposition (pinning with the Lambda term; corrected 2026-12-27, E99).** Let Lambda = n ln 2 - u ln 3 and K = 3^d e^{2 Lambda}. Every positive cycle of the real maps x -> (3x+1)/2, x -> x/2 with parity word w satisfies
 
-    u ln(1 + 1/(3M)) <= Lambda <= u/(3m),   M/m <= K,
+    u ln(1 + 1/(3M)) <= Lambda <= u/(3m),
+    log2(M/m) <= d log2 3 + 2 Lambda/ln 2,    i.e.    M/m <= K,
 
-so u/(3K Lambda) (1 - O(Lambda)) <= m <= u/(3 Lambda). Proof: the product identity 2^n/3^u = prod over odd elements of (1 + 1/(3x)) and Corollary C, neither of which uses integrality. ∎
+so 1/(3(e^{Lambda/u} - 1) K) <= m <= u/(3 Lambda). Proof: the product identity 2^n/3^u = prod over odd elements of (1 + 1/(3x)) gives the first display. For the ratio put S(i) = sum_{j<i} w_j and E_i = sum_{j<i, w_j=1} log2(1 + 1/(3x_j)); one step gives log2 x_(i+1) - log2 x_i = w_i log2 3 - 1 + w_i log2(1 + 1/(3x_i)), so log2 x_i = log2 x_0 + log2 3 (S(i) - i u/n) + E_i - i Lambda/(n ln 2) with 0 <= E_i <= Lambda/ln 2. The first deviation has range at most d log2 3 and the second at most 2 Lambda/ln 2. ∎
+
+The earlier form M/m <= 2*3^d (2026-12-23, credited to Corollary C as integer-free) is false on rational real-map cycles: w = 0001 has the positive cycle (8, 4, 2, 1)/13, d = 3/4, M/m = 8 > 2*3^(3/4) = 4.559014..., and 56,318 of the 112,892 admissible words of length n <= 16 violate it (E99; PYTHON/pinning_scope_check.py). On integer cycles E49 gives m > 2^71, hence Lambda/ln 2 <= u/(3*2^71*ln 2) and 2 Lambda/ln 2 <= 1 for every u <= 3*2^71 ln 2/2 (about 2.4549e21); the +1 form holds only in that range, and the line 'E49 gives 3^u >= 2^(n-1)' needs u <= 3*2^71 ln 2 (about 4.9099e21). The corrected inequality is q-free and also holds on the small 3x+q integer cycles.
 
 Consequences.
 1. m is pinned to the scale u/(3 Lambda) within a factor K. With E49 (m > 2^71) a bounded-discrepancy cycle needs Lambda < u/(3*2^71), the classical Eliahou-type condition, which holds for every cycle.
 2. Integer-free upper bounds on m depend only on Lambda, and the rational cycle points B(rot_j w)/D of every word satisfy them. Any upper bound on m that comes only from the size of Lambda, of rotation differences or of agreement runs therefore cannot separate integer cycles from rational ones. A contradiction needs an integer-only lower bound on m.
 3. Integer-only facts in hand are weak:
-   - x >= 1 and distinctness give m >= 2(u-1)/(K-1), hence Lambda <= (K-1)u/(6(u-1)). This is non-vacuous only for d < 1.214 (K < 1 + 6 ln 3).
+   - x >= 1 and distinctness give m >= 2(u-1)/(K-1) with the corrected K = 3^d e^{2 Lambda} (K <= 2*3^d for an integer cycle in the E49 range), hence Lambda <= (K-1)u/(6(u-1)). This is non-vacuous only for d < 1.214 when K is bounded by 2*3^d (K < 1 + 6 ln 3).
    - Window distinctness is the all-shift agreement bound, which the barrier words of the previous section pass.
    - The mod-3 restriction removes a constant factor.
 4. Under premise R, every cycle has m <= u/(3 Lambda) = O(n^14.3). An integer-only lower bound m >= C K n^(14.3+epsilon) for bounded-d cycles would therefore exclude them for large n. No such bound is known outside computation. Barina's 2^71 is a constant, not a function of n.
@@ -235,4 +238,10 @@ Heuristic only, not a proof: the words of length n=2003 with u=1263 whose scaled
 - S3: the distinctness range d < 1.214.
 - H1: the exact band counts.
 
-Verdict: the test fails at a specific point. Upper bounds on m for bounded-d cycles are integer-blind, and the missing ingredient is an integer-only lower bound on m superpolynomial in n, or equivalently a cancellation estimate for B(w) mod D over bounded-discrepancy families. Stop this test. It reopens only with such an estimate, even a finite-n one, that is not satisfied by rational points. Both universal goals remain OPEN. Assessment: L 0.8, P 0.1, G 0.5, V 0.6.
+Verdict: the test fails at a specific point. Upper bounds on m for bounded-d cycles are integer-blind, and the missing ingredient is an integer-only lower bound on m superpolynomial in n, or equivalently a cancellation estimate for B(w) mod D over bounded-discrepancy families. Stop this test. It reopens only with such an estimate, even a finite-n one, that is not satisfied by rational points. Both universal goals remain OPEN. Assessment: L 0.8, P 0.1, G 0.5, V 0.6. Correction 2026-12-27: the comparison factor is K = 3^d e^{2 Lambda} (E99); the upper bound m <= u/(3 Lambda) and this verdict are unchanged.
+
+## 2026-12-27 — pinning scope gate: counterexample w = 0001 (E99)
+
+Pre-registered gate PINNING-SCOPE (work/collatz_x_wave2_20261227/PREREGISTRATION.md) tested the displayed ratio clause M/m <= 2*3^d for every rational real-map cycle. It is REFUTED. The smallest counterexample is w = 0001: cycle (8, 4, 2, 1)/13, d = 3/4, M/m = 8 > 2*3^(3/4) = 4.559014..., and log2(M/m) = 3 > d log2 3 + 1 = 2.188722.... The corrected inequality log2(M/m) <= d log2 3 + 2 Lambda/ln 2 is proved in the proposition above and holds on the whole census. On integer cycles the old +1 form is recovered from E49 only for u <= 3*2^71 ln 2/2 (about 2.4549e21), and the line 'E49 gives 3^u >= 2^(n-1)' needs u <= 3*2^71 ln 2 (about 4.9099e21).
+
+`python3 -I PYTHON/pinning_scope_check.py` (standard library, about 6 s; `--self-test` about 1 s; SHA-256 32c4d2411711458e4f92923dfbe708939d84a2225e3f693346a8f9e8a432edd2): E1 the 0001 witness and its four rotations; E2/E3 exhaustive exact census of all words with u >= 1 and 2^n > 3^u for n <= 16 (112,892 words: 56,318 old-bound violations, 26,202 of them with d < 2, 56,153 primitive; 0 corrected-bound failures; largest observed (log2(M/m) - d log2 3)/(Lambda/ln 2) is 0.9375 at 0^15 1); E4 the integer-scope constants; E5 the q-control (44 small primitive 3x+q cycles: 5 violate the unweakened old clause, e.g. q=11 (1,7,16,8,4,2) and q=13 (1,8,4,2); 0 violate the corrected one); E6 negative controls. Receipt `EVIDENCE/pinning_scope_2026-12-27.txt`; see `BARRIERS/E99.md`. Finite controls only; cycle and divergence obligations stay OPEN.
