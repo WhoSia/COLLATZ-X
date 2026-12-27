@@ -6,25 +6,25 @@ Aggregation is Pareto non-dominated sorting on five ordinal axes (integrality, e
 
 Frontier goals after routing remain unchanged at divergence=OPEN, nontrivial_cycles=OPEN.
 
-Summary: Tier 1 RUN_NOW: 1 | Tier 2 NEAR_FRONTIER: 2 | Tier 3 WEAK_OR_EQUIVALENT: 4 | Tier 4 BLOCKED: 15 | total: 22
+Summary: Tier 1 RUN_NOW: 2 | Tier 2 NEAR_FRONTIER: 2 | Tier 3 WEAK_OR_EQUIVALENT: 2 | Tier 4 BLOCKED: 16 | total: 22
 
 | Rank | Tier | ID | Obligation | Gates | Vector | Layer | Why this tier |
 |---:|---:|---|---|---|---|---:|---|
-| 1 | 1 | `CYCLE_BW_MOD_D` | nontrivial_cycles | PASS | 1/1/1/1/1 | 1 | Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated). Only live lever on the cycle branch after E100: global D \| B(w) over d<2 band families, requiring the saving D^(-0.3522) below D at n=2003 (E101). |
-| 2 | 2 | `DIVERGENCE_Q_UPPER` | divergence | PASS | 1/0.5/1/1/1 | 2 | Tier 2: all hard gates PASS; Pareto layer 2 with leverage 1 (dominated by CYCLE_BW_MOD_D). Direct divergence bottleneck after E102: a multi-prefix along-orbit integrality coupling for visits below x (target Q), past the 2-adic barrier and the factor-e single-point census. |
-| 3 | 2 | `DIVERGENCE_SAME_ORBIT_COUPLING` | divergence | PASS | 1/1/0.5/1/1 | 2 | Tier 2: all hard gates PASS; Pareto layer 2 with leverage 1 (dominated by CYCLE_BW_MOD_D). The coupling left by LADDER_NESTING_BARRIER as the only possible divergence gain; the next test is not yet a quantitative pre-registerable falsifier. |
-| 4 | 3 | `DENSITY_FOURIER_THRESHOLD` | divergence | PASS | 0.5/0/1/0.5/0.5 | 3 | Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER). Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step. |
-| 5 | 3 | `FIVE_SEVEN_IMPLICATION` | both | PASS | 1/0.5/1/0.5/0 | 3 | Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER). Equivalent single-basin criterion (P about 0.2): needs a step that fails for 3x-1; an equivalent reformulation is not progress. |
-| 6 | 3 | `MODIFIED_MAP_REPAIR` | both | PASS | 1/0/0.5/0.5/0.5 | 3 | Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING). Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet. |
-| 7 | 3 | `TRIPLING_PROPAGATION` | both | PASS | 1/0/0.5/0.5/0 | 4 | Tier 3: all hard gates PASS; Pareto layer 4 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING, FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR). Reduction of the unresolved propagation obligation; previous fixed-clock and fixed-height routes are barred. |
-| 8 | 4 | `ALL_SHIFT_COPRIME_ROUTE` | nontrivial_cycles | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST Route stopped 2026-12-23: unit shift needs an upper bound m = O(log n) on local minima, coprime shifts have no balance bound. |
-| 9 | 4 | `CARD_A_INTEGER_WINDOWS` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 0.5/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card, but its next column is an open question without a falsifier or stop rule; blocked pending a sharpened test. |
-| 10 | 4 | `CARD_B_PRIME_REUSE` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card, but the fixed-rank assumption has neither a falsifier nor a named forcing step; blocked pending a sharpened test. |
-| 11 | 4 | `CARD_C_RESTRICTED_CYCLES` | nontrivial_cycles | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/1/0.5 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST Restricted family extensions (E77-E82, Christoffel k <= n/(29 log2 n)) are retired by the stop rule: reject further restricted-family exclusions unless they change the integer mechanism. |
-| 12 | 4 | `CARD_D_DISTRIBUTION_INVERSE` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 0.5/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card, but blocked pending a sharpened falsifiable next test; its live quantitative descendant is DENSITY_FOURIER_THRESHOLD. |
-| 13 | 4 | `CARD_E_AUTOMATA` | divergence | FAIL: BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST | 0/0/0/0/0.5 | - | BLOCKED by non-compensating hard gate(s): BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST Word-regularity card with no integrality use named and no falsifiable next test. |
-| 14 | 4 | `CARD_F_DIOPHANTINE` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card with height and valuation constraints, but blocked pending a concrete falsifiable next test. |
-| 15 | 4 | `CARD_G_MODEL_CONTROLS` | control | FAIL: OBLIGATION_TARGET_MISSING, BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST | 0/0/0/0.5/0 | - | BLOCKED by non-compensating hard gate(s): OBLIGATION_TARGET_MISSING, BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST Methodology card (countermodels) with no direct obligation target and no falsifiable next test. |
+| 1 | 1 | `DIVERGENCE_Q_UPPER` | divergence | PASS | 1/0.5/1/1/1 | 1 | Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated). Direct divergence bottleneck after E102: a multi-prefix along-orbit integrality coupling for visits below x (target Q), past the 2-adic barrier and the factor-e single-point census. |
+| 2 | 1 | `DIVERGENCE_SAME_ORBIT_COUPLING` | divergence | PASS | 1/1/0.5/1/1 | 1 | Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated). The coupling left by LADDER_NESTING_BARRIER as the only possible divergence gain; the next test is not yet a quantitative pre-registerable falsifier. |
+| 3 | 2 | `DENSITY_FOURIER_THRESHOLD` | divergence | PASS | 0.5/0/1/0.5/0.5 | 2 | Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by DIVERGENCE_Q_UPPER). Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step. |
+| 4 | 2 | `MODIFIED_MAP_REPAIR` | both | PASS | 1/0/0.5/0.5/0.5 | 2 | Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING). Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet. |
+| 5 | 3 | `FIVE_SEVEN_IMPLICATION` | both | PASS | 1/0.5/1/0.5/0 | 2 | Tier 3: all hard gates PASS; Pareto layer 2 but leverage 0 < 0.5 (dominated by DIVERGENCE_Q_UPPER). Equivalent single-basin criterion (P about 0.2): needs a step that fails for 3x-1; an equivalent reformulation is not progress. |
+| 6 | 3 | `TRIPLING_PROPAGATION` | both | PASS | 1/0/0.5/0.5/0 | 3 | Tier 3: all hard gates PASS; Pareto layer 3 (dominated by DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING, FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR). Reduction of the unresolved propagation obligation; previous fixed-clock and fixed-height routes are barred. |
+| 7 | 4 | `ALL_SHIFT_COPRIME_ROUTE` | nontrivial_cycles | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST Route stopped 2026-12-23: unit shift needs an upper bound m = O(log n) on local minima, coprime shifts have no balance bound. |
+| 8 | 4 | `CARD_A_INTEGER_WINDOWS` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 0.5/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card, but its next column is an open question without a falsifier or stop rule; blocked pending a sharpened test. |
+| 9 | 4 | `CARD_B_PRIME_REUSE` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card, but the fixed-rank assumption has neither a falsifier nor a named forcing step; blocked pending a sharpened test. |
+| 10 | 4 | `CARD_C_RESTRICTED_CYCLES` | nontrivial_cycles | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/1/0.5 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST Restricted family extensions (E77-E82, Christoffel k <= n/(29 log2 n)) are retired by the stop rule: reject further restricted-family exclusions unless they change the integer mechanism. |
+| 11 | 4 | `CARD_D_DISTRIBUTION_INVERSE` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 0.5/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card, but blocked pending a sharpened falsifiable next test; its live quantitative descendant is DENSITY_FOURIER_THRESHOLD. |
+| 12 | 4 | `CARD_E_AUTOMATA` | divergence | FAIL: BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST | 0/0/0/0/0.5 | - | BLOCKED by non-compensating hard gate(s): BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST Word-regularity card with no integrality use named and no falsifiable next test. |
+| 13 | 4 | `CARD_F_DIOPHANTINE` | divergence | FAIL: NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0.5 | - | BLOCKED by non-compensating hard gate(s): NO_FALSIFIABLE_NEXT_TEST Active card with height and valuation constraints, but blocked pending a concrete falsifiable next test. |
+| 14 | 4 | `CARD_G_MODEL_CONTROLS` | control | FAIL: OBLIGATION_TARGET_MISSING, BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST | 0/0/0/0.5/0 | - | BLOCKED by non-compensating hard gate(s): OBLIGATION_TARGET_MISSING, BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST Methodology card (countermodels) with no direct obligation target and no falsifiable next test. |
+| 15 | 4 | `CYCLE_BW_MOD_D` | nontrivial_cycles | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/1/0.5 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST E103: Parseval gives max_{a!=0}\|S(a)\| >= sqrt(N(D-N)/(D-1)), so uniform and L1 completion bounds are >= 1 in any (n,u) family; at n=2003 the registered N D^(-0.35) estimate is false (compatible only for theta<=0.3235, sufficient only for theta>=0.643). A surviving route must use phase or Diophantine information beyond coefficient bounds (linear forms in logarithms line). |
 | 16 | 4 | `CYCLE_INTEGER_M_LOWER` | nontrivial_cycles | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/1/0.5 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST E100 caps the residue-class bound at 16 n/(K-1) and the agreement-run bound at 4096 n^6/(K-1) on d<2 words (barrier words), both below the n^14.3 target; the only remaining lever is the global divisibility D \| B(w), which is CYCLE_BW_MOD_D. |
 | 17 | 4 | `DISCREPANCY_TEST` | nontrivial_cycles | FAIL: BARRIER_REAL_MAP_AGNOSTIC, EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 0/0/0/0/0 | - | BLOCKED by non-compensating hard gate(s): BARRIER_REAL_MAP_AGNOSTIC, EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST Stopped: the discrepancy restriction is integer-free and the 3x+q model shows random-walk scale; an integrality mechanism was never named. |
 | 18 | 4 | `ENGINE_FIXED_WEIGHT_REFINEMENT` | both | FAIL: EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | 1/0/0/0.5/0 | - | BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST Paper proof: no refinement in this fixed projected weight family can improve the bound at any 3^j; stop rule. |
@@ -35,23 +35,11 @@ Summary: Tier 1 RUN_NOW: 1 | Tier 2 NEAR_FRONTIER: 2 | Tier 3 WEAK_OR_EQUIVALENT
 
 ## Tier 1 - RUN_NOW
 
-### CYCLE_BW_MOD_D - Cancellation estimate for B(w) mod D over bounded-discrepancy families
-- Line: Cycle exclusion
-- Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=1, escape=1, falsifiability=1, model_test=1, leverage=1 -> Pareto layer 1
-- Why this tier: Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).
-- Why: Only live lever on the cycle branch after E100: global D | B(w) over d<2 band families, requiring the saving D^(-0.3522) below D at n=2003 (E101).
-- Falsifier: An exact primitive band word with D \| B(w) for some n <= 36 (none in the E101 census), a proven counterexample to the saving estimate, or an estimate that also holds for rational cycle points and so does not use integrality (E99).
-- Stop rule: Stop if the estimate is only a heuristic equidistribution claim without a quantitative saving over the family size (E101 stop verdict), or if it also fits rational cycle points.
-- Next command: `python3 -I PYTHON/rotation_localization.py`
-
-## Tier 2 - NEAR_FRONTIER
-
 ### DIVERGENCE_Q_UPPER - q-uniform coupling of integrality with archimedean size (target Q: O(log x) visits)
 - Line: 2-adic dynamics
 - Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=1, escape=0.5, falsifiability=1, model_test=1, leverage=1 -> Pareto layer 2
-- Why this tier: Tier 2: all hard gates PASS; Pareto layer 2 with leverage 1 (dominated by CYCLE_BW_MOD_D).
+- Axes: integrality=1, escape=0.5, falsifiability=1, model_test=1, leverage=1 -> Pareto layer 1
+- Why this tier: Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).
 - Why: Direct divergence bottleneck after E102: a multi-prefix along-orbit integrality coupling for visits below x (target Q), past the 2-adic barrier and the factor-e single-point census.
 - Falsifier: The 2-adic superlinear-occupation word (OCC_POST_UPPER) and the decoupled multiplicative model (LADDER_NESTING_BARRIER) satisfy parity and multiplicative hypotheses while violating the bound; the E102 census refutes any step whose only integer input is the single-point residue bijection; an actual positive orbit violating a proposed O(log x) bound refutes that bound.
 - Stop rule: Stop if the step uses only parity residues, multiplicative size and one-orbit nesting, or if it only restates the equivalence OCC_PER_ORBIT_EQUIV or the single-point residue map (E102).
@@ -60,50 +48,52 @@ Summary: Tier 1 RUN_NOW: 1 | Tier 2 NEAR_FRONTIER: 2 | Tier 3 WEAK_OR_EQUIVALENT
 ### DIVERGENCE_SAME_ORBIT_COUPLING - Distribution of surviving prefixes Pi_s in [0, 2^t) via integer prefix coupling
 - Line: 2-adic dynamics
 - Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=1, escape=1, falsifiability=0.5, model_test=1, leverage=1 -> Pareto layer 2
-- Why this tier: Tier 2: all hard gates PASS; Pareto layer 2 with leverage 1 (dominated by CYCLE_BW_MOD_D).
+- Axes: integrality=1, escape=1, falsifiability=0.5, model_test=1, leverage=1 -> Pareto layer 1
+- Why this tier: Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).
 - Why: The coupling left by LADDER_NESTING_BARRIER as the only possible divergence gain; the next test is not yet a quantitative pre-registerable falsifier.
 - Falsifier: Exact survivor counts at t = 20, 24, 28 match the decoupled count \|Pi_s\| 2^(t-s) to a few percent for s <= 6t; a distributional bound that is also satisfied by the decoupled model (which reaches H(theta)) does not use integrality and is refuted as a step; an actual integer orbit contradicting the proposed bound refutes it.
 - Stop rule: Stop if the argument only adds a finite table or single-point coupling without the integer value-prefix coupling along the orbit.
 - Next command: `python3 -I PYTHON/ladder_nesting_barrier.py --self-test`
 
-## Tier 3 - WEAK_OR_EQUIVALENT
+## Tier 2 - NEAR_FRONTIER
 
 ### DENSITY_FOURIER_THRESHOLD - Level-one absorption rate gamma > 1 for the unrolled 3-dilation Fourier threshold
 - Line: Density / almost all
 - Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=0.5, escape=0, falsifiability=1, model_test=0.5, leverage=0.5 -> Pareto layer 3
-- Why this tier: Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER).
+- Axes: integrality=0.5, escape=0, falsifiability=1, model_test=0.5, leverage=0.5 -> Pareto layer 2
+- Why this tier: Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by DIVERGENCE_Q_UPPER).
 - Why: Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step.
 - Falsifier: The measured level-one tail f_h(0) decays with local exponent about 0.17 between h = 8 and 16 (far slower than h^(-1/2)), so a gamma > 1 rate claim is refuted by measurement if the exponent stays below 1; the boundary x ~ c/N is not reached at any exponent; the dilation route is verbatim for 3x-1 and 3x+q.
 - Stop rule: Stop if the step is equidistribution only (a density statement leaves an exceptional set that can hold a divergent orbit or a cycle) or if a rate is assumed without proof.
 - Next command: `python3 -I PYTHON/fourier_threshold_check.py --self-test`
 
-### FIVE_SEVEN_IMPLICATION - Proof step for the 5/7 implication R(5Q)=R(7Q)=1 => R(Q)=1
-- Line: unlisted (equivalent single-basin criterion)
-- Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=1, escape=0.5, falsifiability=1, model_test=0.5, leverage=0 -> Pareto layer 3
-- Why this tier: Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER).
-- Why: Equivalent single-basin criterion (P about 0.2): needs a step that fails for 3x-1; an equivalent reformulation is not progress.
-- Falsifier: If the proposed step is also valid in 3x-1 or in a 3x+q model where the conclusion is false (E98: q = 23, 73, 97 coset invariant; near-independent labels in 3x-1), the step is refuted; the cover itself is certificate-level and already replayed (503,738 leaves).
-- Stop rule: Do not extend FIVE_SEVEN_ADAPTIVE or FIVE_SEVEN_DIRECT; stop if the step is only another equivalent reformulation without a 3x-1-failing ingredient.
-- Next command: `python3 -I PYTHON/five_seven_si_check.py --self-test`
-
 ### MODIFIED_MAP_REPAIR - Variable-depth repair identities for the Vasilyev modified map (three joint families)
 - Line: unlisted (modified-map reduction)
 - Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=1, escape=0, falsifiability=0.5, model_test=0.5, leverage=0.5 -> Pareto layer 3
-- Why this tier: Tier 3: all hard gates PASS; Pareto layer 3 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING).
+- Axes: integrality=1, escape=0, falsifiability=0.5, model_test=0.5, leverage=0.5 -> Pareto layer 2
+- Why this tier: Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING).
 - Why: Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet.
 - Falsifier: Fixed-depth expansion is refuted by the negative-shadow obstruction (no meeting in D-5 steps for n = 2^D-7 and related classes); exact affine matches at modulus 65536 (300/4096 and 2/4096 cylinders) are not actual merges; a family with no variable-depth forcing lemma refutes the scan.
 - Stop rule: Stop if no new forcing lemma results; do not increase the modulus or optimize the fixed-depth scan.
 - Next command: `python3 -I PYTHON/modified_repair.py`
 
+## Tier 3 - WEAK_OR_EQUIVALENT
+
+### FIVE_SEVEN_IMPLICATION - Proof step for the 5/7 implication R(5Q)=R(7Q)=1 => R(Q)=1
+- Line: unlisted (equivalent single-basin criterion)
+- Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
+- Axes: integrality=1, escape=0.5, falsifiability=1, model_test=0.5, leverage=0 -> Pareto layer 2
+- Why this tier: Tier 3: all hard gates PASS; Pareto layer 2 but leverage 0 < 0.5 (dominated by DIVERGENCE_Q_UPPER).
+- Why: Equivalent single-basin criterion (P about 0.2): needs a step that fails for 3x-1; an equivalent reformulation is not progress.
+- Falsifier: If the proposed step is also valid in 3x-1 or in a 3x+q model where the conclusion is false (E98: q = 23, 73, 97 coset invariant; near-independent labels in 3x-1), the step is refuted; the cover itself is certificate-level and already replayed (503,738 leaves).
+- Stop rule: Do not extend FIVE_SEVEN_ADAPTIVE or FIVE_SEVEN_DIRECT; stop if the step is only another equivalent reformulation without a 3x-1-failing ingredient.
+- Next command: `python3 -I PYTHON/five_seven_si_check.py --self-test`
+
 ### TRIPLING_PROPAGATION - Actual orbit-specific propagation R(y) => R(6y-1) (equivalently R(z) => R(12z-1), z = 2 mod 3)
 - Line: unlisted (reduction, TRIPLING_DESCENT)
 - Gates: OBLIGATION_TARGET=PASS, USES_INTEGRALITY=PASS, NOT_REFUTED=PASS, NOT_EXHAUSTED_BARRIER=PASS, HAS_FALSIFIABLE_NEXT_TEST=PASS
-- Axes: integrality=1, escape=0, falsifiability=0.5, model_test=0.5, leverage=0 -> Pareto layer 4
-- Why this tier: Tier 3: all hard gates PASS; Pareto layer 4 (dominated by CYCLE_BW_MOD_D, DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING, FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR).
+- Axes: integrality=1, escape=0, falsifiability=0.5, model_test=0.5, leverage=0 -> Pareto layer 3
+- Why this tier: Tier 3: all hard gates PASS; Pareto layer 3 (dominated by DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING, FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR).
 - Why: Reduction of the unresolved propagation obligation; previous fixed-clock and fixed-height routes are barred.
 - Falsifier: Fixed-clock and fixed-linear-height shortcuts are refuted by the high-join and clock-defect families (q = (2^h - 1)/3, even h >= 4); a proposed identity is checked by the exact 199999-rank replay and 27779 hypothetical edges in PYTHON/tripling_descent.py; a residue-density reduction alone does not discharge the propagation obligation.
 - Stop rule: Stop if the step is only residue-density reduction, a fixed-depth search, or another equivalent reduction; do not build a new engine.
@@ -121,6 +111,7 @@ Summary: Tier 1 RUN_NOW: 1 | Tier 2 NEAR_FRONTIER: 2 | Tier 3 WEAK_OR_EQUIVALENT
 | `CARD_E_AUTOMATA` | divergence | BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST | Word-regularity card with no integrality use named and no falsifiable next test. |
 | `CARD_F_DIOPHANTINE` | divergence | NO_FALSIFIABLE_NEXT_TEST | Active card with height and valuation constraints, but blocked pending a concrete falsifiable next test. |
 | `CARD_G_MODEL_CONTROLS` | control | OBLIGATION_TARGET_MISSING, BARRIER_REAL_MAP_AGNOSTIC, NO_FALSIFIABLE_NEXT_TEST | Methodology card (countermodels) with no direct obligation target and no falsifiable next test. |
+| `CYCLE_BW_MOD_D` | nontrivial_cycles | EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | E103: Parseval gives max_{a!=0}\|S(a)\| >= sqrt(N(D-N)/(D-1)), so uniform and L1 completion bounds are >= 1 in any (n,u) family; at n=2003 the registered N D^(-0.35) estimate is false (compatible only for theta<=0.3235, sufficient only for theta>=0.643). A surviving route must use phase or Diophantine information beyond coefficient bounds (linear forms in logarithms line). |
 | `CYCLE_INTEGER_M_LOWER` | nontrivial_cycles | EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | E100 caps the residue-class bound at 16 n/(K-1) and the agreement-run bound at 4096 n^6/(K-1) on d<2 words (barrier words), both below the n^14.3 target; the only remaining lever is the global divisibility D \| B(w), which is CYCLE_BW_MOD_D. |
 | `DISCREPANCY_TEST` | nontrivial_cycles | BARRIER_REAL_MAP_AGNOSTIC, EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | Stopped: the discrepancy restriction is integer-free and the 3x+q model shows random-walk scale; an integrality mechanism was never named. |
 | `ENGINE_FIXED_WEIGHT_REFINEMENT` | both | EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST | Paper proof: no refinement in this fixed projected weight family can improve the bound at any 3^j; stop rule. |

@@ -42,35 +42,32 @@
       "obligation": "nontrivial_cycles",
       "line": "Cycle exclusion",
       "source": [
+        "BARRIERS/E103.md",
         "BARRIERS/E101.md",
         "BARRIERS/E99.md",
         "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, heuristic and verdict)"
       ],
       "claim_ids": [
+        "FOURIER_COMPLETION_BARRIER",
         "CYCLE_BW_MOD_D_CENSUS",
         "BOUNDED_DISC_SCALE_PINNING",
         "ROT_LOCALIZATION"
       ],
       "uses_integrality": true,
       "integrality_note": "D | B(w) is exact integer divisibility; E101 census n<=36 (d<2) and n<=52 (d<1.214): zero primitive solutions; at n=2003 the band family has size D^0.6475 and the saving below D is D^0.3522, not satisfied by rational cycle points.",
-      "status": "OPEN",
+      "status": "EXHAUSTED_BARRIER",
       "refuted": false,
-      "barrier_state": "none",
+      "barrier_state": "exhausted",
       "axes": {
         "integrality": 1,
-        "escape": 1,
-        "falsifiability": 1,
+        "escape": 0,
+        "falsifiability": 0,
         "model_test": 1,
-        "leverage": 1
+        "leverage": 0.5
       },
-      "next_test": {
-        "test": "After E101 (finite census complete: 0 primitive solutions for d<2 n<=36, random expectation log2 E=-14.02 at n=36) prove or refute a power-saving exponential-sum estimate over the band family: |sum_{w in band(n,u)} exp(2 pi i a B(w)/D)| <= |band| D^(-0.35) uniformly in a not 0 mod D, which at n=2003 (|band| = D^0.6475) would leave at most the trivial solutions.",
-        "falsifier": "An exact primitive band word with D | B(w) for some n <= 36 (none in the E101 census), a proven counterexample to the saving estimate, or an estimate that also holds for rational cycle points and so does not use integrality (E99).",
-        "stop_rule": "Stop if the estimate is only a heuristic equidistribution claim without a quantitative saving over the family size (E101 stop verdict), or if it also fits rational cycle points.",
-        "preregisterable": true
-      },
-      "next_command": "python3 -I PYTHON/rotation_localization.py",
-      "why": "Only live lever on the cycle branch after E100: global D | B(w) over d<2 band families, requiring the saving D^(-0.3522) below D at n=2003 (E101)."
+      "next_test": null,
+      "next_command": null,
+      "why": "E103: Parseval gives max_{a!=0}|S(a)| >= sqrt(N(D-N)/(D-1)), so uniform and L1 completion bounds are >= 1 in any (n,u) family; at n=2003 the registered N D^(-0.35) estimate is false (compatible only for theta<=0.3235, sufficient only for theta>=0.643). A surviving route must use phase or Diophantine information beyond coefficient bounds (linear forms in logarithms line)."
     },
     {
       "id": "DIVERGENCE_Q_UPPER",

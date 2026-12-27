@@ -19,6 +19,8 @@ if str(HERE) not in sys.path:
 import direction_router as dr  # noqa: E402
 
 CAND_PATH = ROOT / "STRATEGY" / "direction_candidates_2026-12-27.json"
+TOP5 = ["DIVERGENCE_Q_UPPER", "DIVERGENCE_SAME_ORBIT_COUPLING", "DENSITY_FOURIER_THRESHOLD",
+        "MODIFIED_MAP_REPAIR", "FIVE_SEVEN_IMPLICATION"]  # after E103 (2026-12-28)
 RUBRIC_PATH = ROOT / "STRATEGY" / "direction_rubric.json"
 FRONTIER_PATH = ROOT / "RESEARCH" / "ACTIVE_FRONTIER.json"
 
@@ -72,8 +74,13 @@ class DirectionRouterTests(unittest.TestCase):
 
     def test_top5_follows_pareto_order(self) -> None:
         top5 = [e["id"] for e in self.result["ranking"][:5]]
-        self.assertEqual(top5, ["CYCLE_BW_MOD_D", "DIVERGENCE_Q_UPPER", "DIVERGENCE_SAME_ORBIT_COUPLING",
-                                "DENSITY_FOURIER_THRESHOLD", "FIVE_SEVEN_IMPLICATION"])
+        self.assertEqual(top5, TOP5)
+
+    def test_e103_cycle_bw_mod_d_exhausted(self) -> None:
+        entry = self.by_id["CYCLE_BW_MOD_D"]
+        self.assertEqual(entry["tier"], 4)
+        self.assertIn("EXHAUSTED_BARRIER", entry["gate_failures"])
+        self.assertIn("CYCLE_BW_MOD_D", self.result["auto_demoted"])
 
     def test_e100_cycle_integer_m_lower_exhausted(self) -> None:
         entry = self.by_id["CYCLE_INTEGER_M_LOWER"]

@@ -1,0 +1,12 @@
+COLLATZ-X direction router receipt after E103, 2026-12-28 (Asia/Seoul)
+base commit: 2ca4c1fe1d741914fedc4d4669c6d23cd348bb75
+change: CYCLE_BW_MOD_D stopped by E103 (barrier_state exhausted, escape 0, falsifiability 0, leverage 0.5, next_test null).
+command: python3 -I PYTHON/direction_router.py --self-test
+PASS: 24 direction-router controls; no proof status evaluated.
+command: python3 -I PYTHON/test_direction_router.py
+Ran 18 tests in 0.008s
+
+OK
+summary: {'1': 2, '2': 2, '3': 2, '4': 16} total 22
+top5: ['DIVERGENCE_Q_UPPER', 'DIVERGENCE_SAME_ORBIT_COUPLING', 'DENSITY_FOURIER_THRESHOLD', 'MODIFIED_MAP_REPAIR', 'FIVE_SEVEN_IMPLICATION']
+goals: {"divergence": "OPEN", "nontrivial_cycles": "OPEN"}
