@@ -1,0 +1,12 @@
+LEAN/FourierCompletion.lean hosted kernel receipt (2026-12-28 KST)
+Workflow: Verify mathematical lemmas, run 52154587297, Lean job 161273191652 (success), Rust job 161273192054 (success)
+Tested commit: 176c5ee1663aecedea6580b8da7c4a4a8e29a154
+Toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release); Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Source SHA-256 (hosted sha256sum line and local file agree): ac999b82b059d73456bf82896a5dceb90c3d66a45c1f0b98206114a7d83275ff
+Command: lake env lean FourierCompletion.lean (full import Mathlib)
+Output:
+'CollatzX.FourierCompletion.completion_barrier_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzX.FourierCompletion.sum_sq_le_card_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzX.FourierCompletion.completion_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+No sorryAx; the workflow's sorry guard passed.
+Scope: E103 part 2 from the Parseval hypothesis hpars (N(D-N) <= sum over D-1 nonzero frequencies of S^2). Parseval over ZMod D and the collision bound C >= N are not formalized. No independent checker (lean4checker, nanoda) was run. Statement-to-claim review: self-review (Claude) only.

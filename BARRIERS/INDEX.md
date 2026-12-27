@@ -144,3 +144,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E101 — B(w) mod D over bounded-discrepancy words: exact census n ≤ 36 and the saving exponent D^0.352](E101.md)
 
 - [E102 — Divergence Q: one-point value–prefix coupling removes only a factor e from the ladder count](E102.md)
+
+- [E103 — Parseval barrier: uniform exponential-sum bounds cannot exclude cycle words in one (n, u) family](E103.md)
