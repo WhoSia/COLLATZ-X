@@ -1,0 +1,15 @@
+COLLATZ-X level-one pair-chain tail receipt, 2026-12-28 (Claude, cloud workspace)
+source: PYTHON/fourier_threshold_check.py sha256 f0085c4db4fc09846385f4b851f8d8025aae3b7b99e627816b38c308fe7264b8
+env: Python 3.13.18, standard library only
+command: python3 -I PYTHON/fourier_threshold_check.py --self-test
+SELF-TEST PASS: tails to h=8 (f_8=0.8750,0.4844,0.5000), unrolled k=5 (resid 2.8e-14), threshold sums, 40 mixed dilates (min 0.9840), negative control, chain walk bound to h=10 (f_10(1)=0.4727), malformed input rejected
+command: python3 -I PYTHON/fourier_threshold_check.py   (about 3.4 s; E6 lines below, E1-E5 unchanged)
+E6 canonical pair chain from (1,c), exact integer DP; f_h(c) and #states:
+    c=0: h=4: 1.00000  h=8: 0.87891  h=12: 0.81274  h=16: 0.77684  h=20: 0.75326  h=24: 0.73559  h=28: 0.72117  (#states at h=28: 480428; local exponent h=14->28: 0.136; min f/walk 2.000)
+    c=1: h=4: 0.50000  h=8: 0.48438  h=12: 0.46362  h=16: 0.45026  h=20: 0.44011  h=24: 0.43170  h=28: 0.42440  (#states at h=28: 519305; local exponent h=14->28: 0.105; min f/walk 1.000)
+    c=2: h=4: 0.56250  h=8: 0.50000  h=12: 0.47339  h=16: 0.45676  h=20: 0.44507  h=24: 0.43583  h=28: 0.42800  (#states at h=28: 339154; local exponent h=14->28: 0.117; min f/walk 1.500)
+    walk bound binom(h,floor(h/2))/2^h ~ sqrt(2/(pi h)) holds for every row, so F_h <= A h^-gamma is false for gamma > 1/2; negative control (odd-D move toward 0) breaks it at h=1
+sys	0m0.136s
+chain minus residue tail (2^h units, h=1..14): c=0 max 8, c=1 max 4, c=2 max 3; residue <= chain in every row (measured, h<=14).
+negative control: the toward-zero chain (odd-D move always lowers k) drops below the walk bound at h=1.
+scope: exact DP for h<=28 only; the lower bound f_h(c) >= binom(h,floor(h/2))/2^h for all h is the derivation in BARRIERS/E105.md, not this computation.

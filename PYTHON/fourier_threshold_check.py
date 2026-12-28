@@ -43,6 +43,13 @@ Checks:
   E4  mixed (2,3)-dilate deflated factors at x = c/N: no contraction;
   E5  negative control: the non-invariant label n mod 2 has b(M)/M = 1 and
       |S_M(1/2)|/M = 1/2, so the uniformity conclusion fails.
+  E6  (2026-12-28, BARRIERS/E105.md) the canonical pair chain from (1,c) by
+      exact integer-weight DP to h = 28: it dominates the residue tail of E1
+      (h <= 14), and f_h(c) >= binom(h, floor(h/2)) / 2^h (the probability that
+      a simple random walk from 1 avoids 0 for h steps, checked by a ballot DP
+      independent of the binomial formula), so F_h <= A h^-gamma fails for
+      every gamma > 1/2; negative control: a chain whose odd-D move always
+      points to 0 breaks the bound.
 
 Complexity: E1 is O(2^h h) per c (h <= 16); E2 is O(N) per case with N <= 3^8*16;
 E3 is O(k) per gamma (k <= 10^5); E4 is O(96) per c; E5 is O(n_max).  Finite
@@ -364,8 +371,97 @@ def report_unrolled(a, bfun, n_hi):
           f"main and error bounds hold")
 
 
+def chain_step(k, D, toward_zero=False):
+    """Successors of the pair state u = 3^k v + D (v the free side, fair parity).
+
+    k >= 0 is |s| for the signed exponent s of Leen's pair process; at k = 0 the
+    sign of D is irrelevant (swap the roles of u and v), so D is stored as |D|.
+    D even: equal parities, k unchanged.  D odd: parities differ and k moves by
+    one; at k = 0 both branches go to k = 1.  toward_zero=True is the negative
+    control: both odd-D branches move k down (impossible for the real chain).
+    """
+    if D % 2 == 0:
+        succ = [(k, D // 2), (k, (3 * D + 1 - 3 ** k) // 2)]
+    elif k == 0:
+        succ = [(1, (3 * D + 1) // 2), (1, (1 - 3 * D) // 2)]
+    elif toward_zero:
+        succ = [(k - 1, (D - 3 ** (k - 1)) // 2)] * 2
+    else:
+        succ = [(k + 1, (3 * D + 1) // 2), (k - 1, (D - 3 ** (k - 1)) // 2)]
+    return [(kk, abs(DD) if kk == 0 else DD) for kk, DD in succ]
+
+
+def chain_tails(c, h_max, toward_zero=False):
+    """[(h, 2^h f_h(c), #states)] for the chain from (1, c); (0, 0) is absorbing."""
+    states, rows = {(1, c): 1}, []
+    for h in range(1, h_max + 1):
+        new = {}
+        for (k, D), w in states.items():
+            for nxt in chain_step(k, D, toward_zero):
+                if nxt != (0, 0):
+                    new[nxt] = new.get(nxt, 0) + w
+        states = new
+        rows.append((h, sum(states.values()), len(states)))
+    return rows
+
+
+def ballot_count(h):
+    """#{+-1 paths of length h from 1 that never hit 0}, by DP (no binomial formula)."""
+    dist = {1: 1}
+    for _ in range(h):
+        new = {}
+        for pos, w in dist.items():
+            for nxt in (pos - 1, pos + 1):
+                if nxt > 0:
+                    new[nxt] = new.get(nxt, 0) + w
+        dist = new
+    return sum(dist.values())
+
+
+def check_chain_lower_bound(h_max, h_residue):
+    """E6: chain tails, domination of the residue tails, and the walk lower bound."""
+    out = {}
+    for c in (0, 1, 2):
+        rows = chain_tails(c, h_max)
+        for h, cnt, _ in rows:
+            walk = ballot_count(h)
+            if walk != math.comb(h, h // 2):
+                raise AssertionError(("ballot DP disagrees with binomial", h))
+            if cnt < walk:
+                raise AssertionError(("walk lower bound violated", c, h, cnt, walk))
+            if h >= 2 and cnt * cnt * 2 * h < 4 ** h:
+                raise AssertionError(("f_h(c) < 1/sqrt(2h)", c, h))
+            if h <= h_residue:
+                res = round(tail_f(c, h) * (1 << h))
+                if not (res <= cnt <= res + 2 * h + 2):
+                    raise AssertionError(("chain vs residue tail", c, h, cnt, res))
+        out[c] = rows
+    bad = chain_tails(1, 12, toward_zero=True)
+    if all(cnt >= ballot_count(h) for h, cnt, _ in bad):
+        raise AssertionError("negative control: toward-zero chain kept the walk bound")
+    return out, bad
+
+
+def report_chain(out, bad):
+    """Print the E6 receipt."""
+    print("E6 canonical pair chain from (1,c), exact integer DP; f_h(c) and #states:")
+    for c, rows in out.items():
+        f = {h: cnt / 2 ** h for h, cnt, _ in rows}
+        hs = [h for h in f if h % 4 == 0]
+        h_top = max(f)
+        line = "  ".join(f"h={h}: {f[h]:.5f}" for h in hs)
+        ratio = min(f[h] / (math.comb(h, h // 2) / 2 ** h) for h in f)
+        expo = -math.log(f[h_top] / f[h_top // 2]) / math.log(2)
+        print(f"    c={c}: {line}  (#states at h={h_top}: {rows[-1][2]}; "
+              f"local exponent h={h_top // 2}->{h_top}: {expo:.3f}; min f/walk {ratio:.3f})")
+    first = next(h for h, cnt, _ in bad if cnt < ballot_count(h))
+    print(f"    walk bound binom(h,floor(h/2))/2^h ~ sqrt(2/(pi h)) holds for every row, so "
+          f"F_h <= A h^-gamma is false for gamma > 1/2; negative control (odd-D move toward 0) "
+          f"breaks it at h={first}")
+
+
 def main() -> None:
-    """Run E1-E5 in sequence; raise on any failed control, print the receipt."""
+    """Run E1-E6 in sequence; raise on any failed control, print the receipt."""
     rows = check_tails(16)
     report_tails(rows)
     n_hi = 3 ** 8 * 16
@@ -380,7 +476,8 @@ def main() -> None:
           f"minimum deflated factor {worst:.5f} (no contraction; self-similar)")
     ratio, s = check_negative_control()
     print(f"E5 negative control label n mod 2: b(M)/M={ratio:.3f}, |S_M(1/2)|/M={s:.4f} (no decay)")
-    print("TOTAL PASS: threshold controls E1-E5; the corollary is a derivation in the note, "
+    report_chain(*check_chain_lower_bound(28, 14))
+    print("TOTAL PASS: threshold controls E1-E6; the corollary is a derivation in the note, "
           "not a computation")
 
 
@@ -398,6 +495,7 @@ def self_test() -> None:
     check_threshold()
     count, worst = check_mixed_dilates(n_hi)
     check_negative_control()
+    out, _ = check_chain_lower_bound(10, 8)
     rejected = False
     try:
         unroll_case(a, n_hi, 0.75, memo_b(a))
@@ -407,7 +505,8 @@ def self_test() -> None:
         raise AssertionError("frequency 0.75 was not rejected")
     print(f"SELF-TEST PASS: tails to h=8 (f_8={f0:.4f},{f1:.4f},{f2:.4f}), unrolled k={r['k']} "
           f"(resid {r['resid']:.1e}), threshold sums, {count} mixed dilates (min {worst:.4f}), "
-          f"negative control, malformed input rejected")
+          f"negative control, chain walk bound to h=10 (f_10(1)={out[1][-1][1] / 1024:.4f}), "
+          f"malformed input rejected")
 
 
 if __name__ == "__main__":
