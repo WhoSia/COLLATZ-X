@@ -1,0 +1,14 @@
+COLLATZ-X Terras tau/sigma check receipt, 2026-12-28 (Claude, cloud workspace)
+source: PYTHON/terras_stopping_check.py sha256 d6c905cd754a3891acf62ecd2b7c6666aaa898dd0b6ad936f272042409f6594d
+env: Python 3.13.18, numpy 2.5.3
+command: python3 -I PYTHON/terras_stopping_check.py --self-test
+PASS: 25 Terras stopping-time controls
+command: python3 -I PYTHON/terras_stopping_check.py --max-log2 22
+range 2 <= n < 2^22: 4194302 integers
+tau <= sigma everywhere: True
+sigma != tau (violations of Terras Conjecture 2.9 in range): 0
+max sigma = 224 at n = 1126015; max tau = 224
+max rho_tau / S_tau = 0.250000 (derived bound < 1/3; Prop 2.2 as read: <= 1/2)
+rho_tau <= lambda_tau S_tau / 3 everywhere (derived below): True
+negative controls (self-test): a corrupted sigma below tau is rejected; a remainder bound shrunk by 2/3 is rejected.
+scope: sigma=tau is measured on 2<=n<2^22 only; it is Terras' Conjecture 2.9, not a theorem.
