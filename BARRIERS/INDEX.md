@@ -148,3 +148,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E103 — Parseval barrier: uniform exponential-sum bounds cannot exclude cycle words in one (n, u) family](E103.md)
 
 - [E104 — Along-orbit coupling collapses to one bottom-window residue; translation-invariant bounds cannot empty the bottom window](E104.md)
+
+- [E105 — The level-one absorption tail is at least of order h^(-1/2), so the dilation unrolling cannot reach gamma > 1](E105.md)
