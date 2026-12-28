@@ -32,10 +32,10 @@
   },
   "candidates_total": 22,
   "tier_counts": {
-    "1": 2,
-    "2": 2,
-    "3": 2,
-    "4": 16
+    "1": 3,
+    "2": 0,
+    "3": 1,
+    "4": 18
   },
   "tier_labels": {
     "1": "RUN_NOW",
@@ -45,112 +45,13 @@
   },
   "ranking": [
     {
-      "id": "DIVERGENCE_Q_UPPER",
-      "title": "q-uniform coupling of integrality with archimedean size (target Q: O(log x) visits)",
-      "obligation": "divergence",
-      "line": "2-adic dynamics",
-      "tier": 1,
-      "tier_label": "RUN_NOW",
-      "pareto_layer": 1,
-      "gate_pass": true,
-      "gate_failures": [],
-      "hard_gates": {
-        "OBLIGATION_TARGET": "PASS",
-        "USES_INTEGRALITY": "PASS",
-        "NOT_REFUTED": "PASS",
-        "NOT_EXHAUSTED_BARRIER": "PASS",
-        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
-      },
-      "vector": [
-        1,
-        0.5,
-        1,
-        1,
-        1
-      ],
-      "axes": {
-        "integrality": 1,
-        "escape": 0.5,
-        "falsifiability": 1,
-        "model_test": 1,
-        "leverage": 1
-      },
-      "dominated_by": [],
-      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
-      "why": "Direct divergence bottleneck after E102: a multi-prefix along-orbit integrality coupling for visits below x (target Q), past the 2-adic barrier and the factor-e single-point census.",
-      "falsifier": "The 2-adic superlinear-occupation word (OCC_POST_UPPER) and the decoupled multiplicative model (LADDER_NESTING_BARRIER) satisfy parity and multiplicative hypotheses while violating the bound; the E102 census refutes any step whose only integer input is the single-point residue bijection; an actual positive orbit violating a proposed O(log x) bound refutes that bound.",
-      "stop_rule": "Stop if the step uses only parity residues, multiplicative size and one-orbit nesting, or if it only restates the equivalence OCC_PER_ORBIT_EQUIV or the single-point residue map (E102).",
-      "preregisterable": true,
-      "next_command": "python3 -I PYTHON/occupation_per_orbit.py",
-      "claim_status": {
-        "DIVERGENCE_PREFIX_COUPLING_CENSUS": "COMPUTATIONAL",
-        "OCC_PER_ORBIT_EQUIV": "CONDITIONAL",
-        "OCC_POST_UPPER": "PROVED (unrefereed derivation)",
-        "LADDER_NESTING_BARRIER": "BARRIER"
-      },
-      "sources": [
-        "BARRIERS/E102.md",
-        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
-        "RESEARCH/ACTIVE_FRONTIER.json (next_test)"
-      ],
-      "rank": 1
-    },
-    {
-      "id": "DIVERGENCE_SAME_ORBIT_COUPLING",
-      "title": "Distribution of surviving prefixes Pi_s in [0, 2^t) via integer prefix coupling",
-      "obligation": "divergence",
-      "line": "2-adic dynamics",
-      "tier": 1,
-      "tier_label": "RUN_NOW",
-      "pareto_layer": 1,
-      "gate_pass": true,
-      "gate_failures": [],
-      "hard_gates": {
-        "OBLIGATION_TARGET": "PASS",
-        "USES_INTEGRALITY": "PASS",
-        "NOT_REFUTED": "PASS",
-        "NOT_EXHAUSTED_BARRIER": "PASS",
-        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
-      },
-      "vector": [
-        1,
-        1,
-        0.5,
-        1,
-        1
-      ],
-      "axes": {
-        "integrality": 1,
-        "escape": 1,
-        "falsifiability": 0.5,
-        "model_test": 1,
-        "leverage": 1
-      },
-      "dominated_by": [],
-      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
-      "why": "The coupling left by LADDER_NESTING_BARRIER as the only possible divergence gain; the next test is not yet a quantitative pre-registerable falsifier.",
-      "falsifier": "Exact survivor counts at t = 20, 24, 28 match the decoupled count |Pi_s| 2^(t-s) to a few percent for s <= 6t; a distributional bound that is also satisfied by the decoupled model (which reaches H(theta)) does not use integrality and is refuted as a step; an actual integer orbit contradicting the proposed bound refutes it.",
-      "stop_rule": "Stop if the argument only adds a finite table or single-point coupling without the integer value-prefix coupling along the orbit.",
-      "preregisterable": false,
-      "next_command": "python3 -I PYTHON/ladder_nesting_barrier.py --self-test",
-      "claim_status": {
-        "STOPPING_SURVIVOR_EQUIDIST": "COMPUTATIONAL",
-        "LADDER_NESTING_BARRIER": "BARRIER"
-      },
-      "sources": [
-        "RESEARCH/STOPPING_SURVIVOR_EQUIDISTRIBUTION.md",
-        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md (LADDER_NESTING_BARRIER)"
-      ],
-      "rank": 2
-    },
-    {
       "id": "DENSITY_FOURIER_THRESHOLD",
       "title": "Level-one absorption rate gamma > 1 for the unrolled 3-dilation Fourier threshold",
       "obligation": "divergence",
       "line": "Density / almost all",
-      "tier": 2,
-      "tier_label": "NEAR_FRONTIER",
-      "pareto_layer": 2,
+      "tier": 1,
+      "tier_label": "RUN_NOW",
+      "pareto_layer": 1,
       "gate_pass": true,
       "gate_failures": [],
       "hard_gates": {
@@ -174,10 +75,8 @@
         "model_test": 0.5,
         "leverage": 0.5
       },
-      "dominated_by": [
-        "DIVERGENCE_Q_UPPER"
-      ],
-      "reason": "Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by DIVERGENCE_Q_UPPER).",
+      "dominated_by": [],
+      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
       "why": "Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step.",
       "falsifier": "The measured level-one tail f_h(0) decays with local exponent about 0.17 between h = 8 and 16 (far slower than h^(-1/2)), so a gamma > 1 rate claim is refuted by measurement if the exponent stays below 1; the boundary x ~ c/N is not reached at any exponent; the dilation route is verbatim for 3x-1 and 3x+q.",
       "stop_rule": "Stop if the step is equidistribution only (a density statement leaves an exceptional set that can hold a divergent orbit or a cycle) or if a rate is assumed without proof.",
@@ -192,63 +91,16 @@
         "RESEARCH/OFFSET_ONE_REDUCTION.md (Corollary 5)",
         "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
       ],
-      "rank": 3
-    },
-    {
-      "id": "MODIFIED_MAP_REPAIR",
-      "title": "Variable-depth repair identities for the Vasilyev modified map (three joint families)",
-      "obligation": "both",
-      "line": "unlisted (modified-map reduction)",
-      "tier": 2,
-      "tier_label": "NEAR_FRONTIER",
-      "pareto_layer": 2,
-      "gate_pass": true,
-      "gate_failures": [],
-      "hard_gates": {
-        "OBLIGATION_TARGET": "PASS",
-        "USES_INTEGRALITY": "PASS",
-        "NOT_REFUTED": "PASS",
-        "NOT_EXHAUSTED_BARRIER": "PASS",
-        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
-      },
-      "vector": [
-        1,
-        0,
-        0.5,
-        0.5,
-        0.5
-      ],
-      "axes": {
-        "integrality": 1,
-        "escape": 0,
-        "falsifiability": 0.5,
-        "model_test": 0.5,
-        "leverage": 0.5
-      },
-      "dominated_by": [
-        "DIVERGENCE_Q_UPPER",
-        "DIVERGENCE_SAME_ORBIT_COUPLING"
-      ],
-      "reason": "Tier 2: all hard gates PASS; Pareto layer 2 with leverage 0.5 (dominated by DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING).",
-      "why": "Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet.",
-      "falsifier": "Fixed-depth expansion is refuted by the negative-shadow obstruction (no meeting in D-5 steps for n = 2^D-7 and related classes); exact affine matches at modulus 65536 (300/4096 and 2/4096 cylinders) are not actual merges; a family with no variable-depth forcing lemma refutes the scan.",
-      "stop_rule": "Stop if no new forcing lemma results; do not increase the modulus or optimize the fixed-depth scan.",
-      "preregisterable": false,
-      "next_command": "python3 -I PYTHON/modified_repair.py",
-      "claim_status": {},
-      "sources": [
-        "RESEARCH/MODIFIED_MAP_REPAIR.md"
-      ],
-      "rank": 4
+      "rank": 1
     },
     {
       "id": "FIVE_SEVEN_IMPLICATION",
       "title": "Proof step for the 5/7 implication R(5Q)=R(7Q)=1 => R(Q)=1",
       "obligation": "both",
       "line": "unlisted (equivalent single-basin criterion)",
-      "tier": 3,
-      "tier_label": "WEAK_OR_EQUIVALENT",
-      "pareto_layer": 2,
+      "tier": 1,
+      "tier_label": "RUN_NOW",
+      "pareto_layer": 1,
       "gate_pass": true,
       "gate_failures": [],
       "hard_gates": {
@@ -272,10 +124,8 @@
         "model_test": 0.5,
         "leverage": 0
       },
-      "dominated_by": [
-        "DIVERGENCE_Q_UPPER"
-      ],
-      "reason": "Tier 3: all hard gates PASS; Pareto layer 2 but leverage 0 < 0.5 (dominated by DIVERGENCE_Q_UPPER).",
+      "dominated_by": [],
+      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
       "why": "Equivalent single-basin criterion (P about 0.2): needs a step that fails for 3x-1; an equivalent reformulation is not progress.",
       "falsifier": "If the proposed step is also valid in 3x-1 or in a 3x+q model where the conclusion is false (E98: q = 23, 73, 97 coset invariant; near-independent labels in 3x-1), the step is refuted; the cover itself is certificate-level and already replayed (503,738 leaves).",
       "stop_rule": "Do not extend FIVE_SEVEN_ADAPTIVE or FIVE_SEVEN_DIRECT; stop if the step is only another equivalent reformulation without a 3x-1-failing ingredient.",
@@ -291,7 +141,51 @@
         "BARRIERS/E98.md",
         "RESEARCH/FOUR_ARM_COMMON_INVERSE.md"
       ],
-      "rank": 5
+      "rank": 2
+    },
+    {
+      "id": "MODIFIED_MAP_REPAIR",
+      "title": "Variable-depth repair identities for the Vasilyev modified map (three joint families)",
+      "obligation": "both",
+      "line": "unlisted (modified-map reduction)",
+      "tier": 1,
+      "tier_label": "RUN_NOW",
+      "pareto_layer": 1,
+      "gate_pass": true,
+      "gate_failures": [],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "PASS",
+        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
+      },
+      "vector": [
+        1,
+        0,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0.5,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
+      "why": "Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet.",
+      "falsifier": "Fixed-depth expansion is refuted by the negative-shadow obstruction (no meeting in D-5 steps for n = 2^D-7 and related classes); exact affine matches at modulus 65536 (300/4096 and 2/4096 cylinders) are not actual merges; a family with no variable-depth forcing lemma refutes the scan.",
+      "stop_rule": "Stop if no new forcing lemma results; do not increase the modulus or optimize the fixed-depth scan.",
+      "preregisterable": false,
+      "next_command": "python3 -I PYTHON/modified_repair.py",
+      "claim_status": {},
+      "sources": [
+        "RESEARCH/MODIFIED_MAP_REPAIR.md"
+      ],
+      "rank": 3
     },
     {
       "id": "TRIPLING_PROPAGATION",
@@ -300,7 +194,7 @@
       "line": "unlisted (reduction, TRIPLING_DESCENT)",
       "tier": 3,
       "tier_label": "WEAK_OR_EQUIVALENT",
-      "pareto_layer": 3,
+      "pareto_layer": 2,
       "gate_pass": true,
       "gate_failures": [],
       "hard_gates": {
@@ -325,12 +219,10 @@
         "leverage": 0
       },
       "dominated_by": [
-        "DIVERGENCE_Q_UPPER",
-        "DIVERGENCE_SAME_ORBIT_COUPLING",
         "FIVE_SEVEN_IMPLICATION",
         "MODIFIED_MAP_REPAIR"
       ],
-      "reason": "Tier 3: all hard gates PASS; Pareto layer 3 (dominated by DIVERGENCE_Q_UPPER, DIVERGENCE_SAME_ORBIT_COUPLING, FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR).",
+      "reason": "Tier 3: all hard gates PASS; Pareto layer 2 but leverage 0 < 0.5 (dominated by FIVE_SEVEN_IMPLICATION, MODIFIED_MAP_REPAIR).",
       "why": "Reduction of the unresolved propagation obligation; previous fixed-clock and fixed-height routes are barred.",
       "falsifier": "Fixed-clock and fixed-linear-height shortcuts are refuted by the high-join and clock-defect families (q = (2^h - 1)/3, even h >= 4); a proposed identity is checked by the exact 199999-rank replay and 27779 hypothetical edges in PYTHON/tripling_descent.py; a residue-density reduction alone does not discharge the propagation obligation.",
       "stop_rule": "Stop if the step is only residue-density reduction, a fixed-depth search, or another equivalent reduction; do not build a new engine.",
@@ -341,7 +233,7 @@
         "RESEARCH/TRIPLING_DESCENT.md",
         "RESEARCH/SINGLE_CLASS_TRIPLING.md"
       ],
-      "rank": 6
+      "rank": 4
     },
     {
       "id": "ALL_SHIFT_COPRIME_ROUTE",
@@ -393,7 +285,7 @@
         "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
         "RESEARCH/ACTIVE_FRONTIER.json (ALL_SHIFT_CYCLE scope)"
       ],
-      "rank": 7
+      "rank": 5
     },
     {
       "id": "CARD_A_INTEGER_WINDOWS",
@@ -439,7 +331,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row A)"
       ],
-      "rank": 8
+      "rank": 6
     },
     {
       "id": "CARD_B_PRIME_REUSE",
@@ -485,7 +377,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row B)"
       ],
-      "rank": 9
+      "rank": 7
     },
     {
       "id": "CARD_C_RESTRICTED_CYCLES",
@@ -538,7 +430,7 @@
         "RESEARCH/ROTATION_LOCALIZATION.md (stop verdict)",
         "BARRIERS/E99.md"
       ],
-      "rank": 10
+      "rank": 8
     },
     {
       "id": "CARD_D_DISTRIBUTION_INVERSE",
@@ -584,7 +476,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row D)"
       ],
-      "rank": 11
+      "rank": 9
     },
     {
       "id": "CARD_E_AUTOMATA",
@@ -631,7 +523,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row E)"
       ],
-      "rank": 12
+      "rank": 10
     },
     {
       "id": "CARD_F_DIOPHANTINE",
@@ -677,7 +569,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row F)"
       ],
-      "rank": 13
+      "rank": 11
     },
     {
       "id": "CARD_G_MODEL_CONTROLS",
@@ -725,7 +617,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row G)"
       ],
-      "rank": 14
+      "rank": 12
     },
     {
       "id": "CYCLE_BW_MOD_D",
@@ -780,7 +672,7 @@
         "BARRIERS/E99.md",
         "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, heuristic and verdict)"
       ],
-      "rank": 15
+      "rank": 13
     },
     {
       "id": "CYCLE_INTEGER_M_LOWER",
@@ -833,7 +725,7 @@
         "BARRIERS/E99.md",
         "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, consequences 2 and 4)"
       ],
-      "rank": 16
+      "rank": 14
     },
     {
       "id": "DISCREPANCY_TEST",
@@ -884,6 +776,115 @@
       "sources": [
         "RESEARCH/ROTATION_LOCALIZATION.md (Discrepancy test: stopped)",
         "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
+      ],
+      "rank": 15
+    },
+    {
+      "id": "DIVERGENCE_Q_UPPER",
+      "title": "q-uniform coupling of integrality with archimedean size (target Q: O(log x) visits)",
+      "obligation": "divergence",
+      "line": "2-adic dynamics",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 1,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "E104 Lemma A: every multi-prefix along-orbit coupling of records n_1<...<n_N<2^t is a condition on the single residue r(w) of the full-length word w of n_1 lying in an interval inside [0,2^t); the escape step is not a separate mechanism and the card merges into DIVERGENCE_SAME_ORBIT_COUPLING. Q stays OPEN.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "ALONG_ORBIT_COLLAPSE_TRANSLATION_BARRIER": "BARRIER",
+        "DIVERGENCE_PREFIX_COUPLING_CENSUS": "COMPUTATIONAL",
+        "OCC_PER_ORBIT_EQUIV": "CONDITIONAL",
+        "OCC_POST_UPPER": "PROVED (unrefereed derivation)",
+        "LADDER_NESTING_BARRIER": "BARRIER"
+      },
+      "sources": [
+        "BARRIERS/E104.md",
+        "BARRIERS/E102.md",
+        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test)"
+      ],
+      "rank": 16
+    },
+    {
+      "id": "DIVERGENCE_SAME_ORBIT_COUPLING",
+      "title": "Distribution of surviving prefixes Pi_s in [0, 2^t) via integer prefix coupling",
+      "obligation": "divergence",
+      "line": "2-adic dynamics",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        1,
+        0,
+        0,
+        1,
+        0.5
+      ],
+      "axes": {
+        "integrality": 1,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 1,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "E104 Proposition B: any bound valid for every translate of the window (all completion bounds through |S(a)| or |J_I(a)|, any discrepancy statement uniform over windows) is >= max_x #(R_L cap (I+x)) >= 1; rows L<=22 have an empty bottom window [0,16) with a translate holding 3 points. The remaining bottom-specific target sigma(n) <= C log2 n for n>=2 is at least as strong as the conjecture. Reopen only with a named bottom-specific mechanism that fails for 5x+1.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "ALONG_ORBIT_COLLAPSE_TRANSLATION_BARRIER": "BARRIER",
+        "STOPPING_SURVIVOR_EQUIDIST": "COMPUTATIONAL",
+        "LADDER_NESTING_BARRIER": "BARRIER"
+      },
+      "sources": [
+        "BARRIERS/E104.md",
+        "RESEARCH/STOPPING_SURVIVOR_EQUIDISTRIBUTION.md",
+        "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md (LADDER_NESTING_BARRIER)"
       ],
       "rank": 17
     },
@@ -1155,6 +1156,8 @@
     "CYCLE_BW_MOD_D",
     "CYCLE_INTEGER_M_LOWER",
     "DISCREPANCY_TEST",
+    "DIVERGENCE_Q_UPPER",
+    "DIVERGENCE_SAME_ORBIT_COUPLING",
     "ENGINE_FIXED_WEIGHT_REFINEMENT",
     "FIXED_SCALE_DYADIC_CATALOGUE",
     "OCCUPATION_DECOMPOSITION_Q",

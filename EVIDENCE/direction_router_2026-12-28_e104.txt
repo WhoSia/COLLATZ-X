@@ -1,0 +1,12 @@
+COLLATZ-X direction router receipt after E104, 2026-12-28
+base commit: 343b98091cb9bbe55f0149ae74f9707f625d12da
+change: DIVERGENCE_Q_UPPER and DIVERGENCE_SAME_ORBIT_COUPLING stopped by E104 (barrier_state exhausted, escape 0, falsifiability 0, leverage 0.5, next_test null).
+command: python3 -I PYTHON/direction_router.py --self-test
+PASS: 24 direction-router controls; no proof status evaluated.
+command: python3 -I PYTHON/test_direction_router.py
+Ran 19 tests in 0.007s
+
+OK
+summary: {'1': 3, '2': 0, '3': 1, '4': 18} total 22
+top5: ['DENSITY_FOURIER_THRESHOLD', 'FIVE_SEVEN_IMPLICATION', 'MODIFIED_MAP_REPAIR', 'TRIPLING_PROPAGATION', 'ALL_SHIFT_COPRIME_ROUTE']
+goals: {"divergence": "OPEN", "nontrivial_cycles": "OPEN"}

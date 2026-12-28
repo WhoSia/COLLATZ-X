@@ -3,7 +3,7 @@
   "dataset_id": "COLLATZ-X_DIRECTION_CANDIDATES",
   "as_of": "2026-12-27",
   "base_commit": "5ebc90410d6afc199b52cc122e935a10e7fc5f46",
-  "note": "Snapshot of active attack cards and live candidates at base_commit, plus recently refuted or stopped routes kept for automatic demotion. Axis values are ordinal judgements (0, 0.5, 1) anchored in STRATEGY/direction_rubric.json, not probabilities. Sources are repository paths, claim ids and frontiers at base_commit. Tier 1 assault 2026-12-27: CYCLE_INTEGER_M_LOWER stopped at Tier 4 per E100; CYCLE_BW_MOD_D and DIVERGENCE_Q_UPPER text and sources updated per E101 and E102.",
+  "note": "Snapshot of active attack cards and live candidates at base_commit, plus recently refuted or stopped routes kept for automatic demotion. Axis values are ordinal judgements (0, 0.5, 1) anchored in STRATEGY/direction_rubric.json, not probabilities. Sources are repository paths, claim ids and frontiers at base_commit. Tier 1 assault 2026-12-27: CYCLE_INTEGER_M_LOWER stopped at Tier 4 per E100; CYCLE_BW_MOD_D and DIVERGENCE_Q_UPPER text and sources updated per E101 and E102. 2026-12-28 E104: DIVERGENCE_Q_UPPER and DIVERGENCE_SAME_ORBIT_COUPLING stopped (along-orbit collapse and translation barrier).",
   "candidates": [
     {
       "id": "CYCLE_INTEGER_M_LOWER",
@@ -75,11 +75,13 @@
       "obligation": "divergence",
       "line": "2-adic dynamics",
       "source": [
+        "BARRIERS/E104.md",
         "BARRIERS/E102.md",
         "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md",
         "RESEARCH/ACTIVE_FRONTIER.json (next_test)"
       ],
       "claim_ids": [
+        "ALONG_ORBIT_COLLAPSE_TRANSLATION_BARRIER",
         "DIVERGENCE_PREFIX_COUPLING_CENSUS",
         "OCC_PER_ORBIT_EQUIV",
         "OCC_POST_UPPER",
@@ -87,24 +89,19 @@
       ],
       "uses_integrality": true,
       "integrality_note": "E102: the Terras residue census of Pi_t (t<=30) shows the one-point integer value-prefix coupling removes only a factor e from the ladder count (largest ratio-e window fraction 0.6321 = 1-1/e); a proof of Q must couple the integer value with its own prefix across visits along the orbit, uniform in q.",
-      "status": "OPEN",
+      "status": "EXHAUSTED_BARRIER",
       "refuted": false,
-      "barrier_state": "none",
+      "barrier_state": "exhausted",
       "axes": {
         "integrality": 1,
-        "escape": 0.5,
-        "falsifiability": 1,
+        "escape": 0,
+        "falsifiability": 0,
         "model_test": 1,
-        "leverage": 1
+        "leverage": 0.5
       },
-      "next_test": {
-        "test": "After E102 (single-point value-prefix coupling gives only the factor e; exponent H(1/log2 3)=0.94996 unchanged) propose and falsify a q-uniform inequality that couples the integer value of a point with its own forward prefix across successive visits along one orbit (multi-prefix coupling) so that a divergent orbit has O(log x) visits below x (target Q).",
-        "falsifier": "The 2-adic superlinear-occupation word (OCC_POST_UPPER) and the decoupled multiplicative model (LADDER_NESTING_BARRIER) satisfy parity and multiplicative hypotheses while violating the bound; the E102 census refutes any step whose only integer input is the single-point residue bijection; an actual positive orbit violating a proposed O(log x) bound refutes that bound.",
-        "stop_rule": "Stop if the step uses only parity residues, multiplicative size and one-orbit nesting, or if it only restates the equivalence OCC_PER_ORBIT_EQUIV or the single-point residue map (E102).",
-        "preregisterable": true
-      },
-      "next_command": "python3 -I PYTHON/occupation_per_orbit.py",
-      "why": "Direct divergence bottleneck after E102: a multi-prefix along-orbit integrality coupling for visits below x (target Q), past the 2-adic barrier and the factor-e single-point census."
+      "next_test": null,
+      "next_command": null,
+      "why": "E104 Lemma A: every multi-prefix along-orbit coupling of records n_1<...<n_N<2^t is a condition on the single residue r(w) of the full-length word w of n_1 lying in an interval inside [0,2^t); the escape step is not a separate mechanism and the card merges into DIVERGENCE_SAME_ORBIT_COUPLING. Q stays OPEN."
     },
     {
       "id": "DIVERGENCE_SAME_ORBIT_COUPLING",
@@ -112,33 +109,30 @@
       "obligation": "divergence",
       "line": "2-adic dynamics",
       "source": [
+        "BARRIERS/E104.md",
         "RESEARCH/STOPPING_SURVIVOR_EQUIDISTRIBUTION.md",
         "RESEARCH/OCCUPATION_PER_ORBIT_REDUCTION.md (LADDER_NESTING_BARRIER)"
       ],
       "claim_ids": [
+        "ALONG_ORBIT_COLLAPSE_TRANSLATION_BARRIER",
         "STOPPING_SURVIVOR_EQUIDIST",
         "LADDER_NESTING_BARRIER"
       ],
       "uses_integrality": true,
       "integrality_note": "For actual y < 2^t the first t parity letters determine y itself; a gain must use this coupling together with nesting along the orbit.",
-      "status": "OPEN",
+      "status": "EXHAUSTED_BARRIER",
       "refuted": false,
-      "barrier_state": "none",
+      "barrier_state": "exhausted",
       "axes": {
         "integrality": 1,
-        "escape": 1,
-        "falsifiability": 0.5,
+        "escape": 0,
+        "falsifiability": 0,
         "model_test": 1,
-        "leverage": 1
+        "leverage": 0.5
       },
-      "next_test": {
-        "test": "Test a distributional statement for Pi_s inside [0, 2^t) that remains valid down to survivor counts below 1, using that y < 2^t is determined by its first t parity letters, or give an exact reason it fails.",
-        "falsifier": "Exact survivor counts at t = 20, 24, 28 match the decoupled count |Pi_s| 2^(t-s) to a few percent for s <= 6t; a distributional bound that is also satisfied by the decoupled model (which reaches H(theta)) does not use integrality and is refuted as a step; an actual integer orbit contradicting the proposed bound refutes it.",
-        "stop_rule": "Stop if the argument only adds a finite table or single-point coupling without the integer value-prefix coupling along the orbit.",
-        "preregisterable": false
-      },
-      "next_command": "python3 -I PYTHON/ladder_nesting_barrier.py --self-test",
-      "why": "The coupling left by LADDER_NESTING_BARRIER as the only possible divergence gain; the next test is not yet a quantitative pre-registerable falsifier."
+      "next_test": null,
+      "next_command": null,
+      "why": "E104 Proposition B: any bound valid for every translate of the window (all completion bounds through |S(a)| or |J_I(a)|, any discrepancy statement uniform over windows) is >= max_x #(R_L cap (I+x)) >= 1; rows L<=22 have an empty bottom window [0,16) with a translate holding 3 points. The remaining bottom-specific target sigma(n) <= C log2 n for n>=2 is at least as strong as the conjecture. Reopen only with a named bottom-specific mechanism that fails for 5x+1."
     },
     {
       "id": "DENSITY_FOURIER_THRESHOLD",
