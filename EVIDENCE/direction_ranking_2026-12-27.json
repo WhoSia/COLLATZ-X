@@ -32,10 +32,10 @@
   },
   "candidates_total": 22,
   "tier_counts": {
-    "1": 3,
+    "1": 2,
     "2": 0,
     "3": 1,
-    "4": 18
+    "4": 19
   },
   "tier_labels": {
     "1": "RUN_NOW",
@@ -44,55 +44,6 @@
     "4": "BLOCKED"
   },
   "ranking": [
-    {
-      "id": "DENSITY_FOURIER_THRESHOLD",
-      "title": "Level-one absorption rate gamma > 1 for the unrolled 3-dilation Fourier threshold",
-      "obligation": "divergence",
-      "line": "Density / almost all",
-      "tier": 1,
-      "tier_label": "RUN_NOW",
-      "pareto_layer": 1,
-      "gate_pass": true,
-      "gate_failures": [],
-      "hard_gates": {
-        "OBLIGATION_TARGET": "PASS",
-        "USES_INTEGRALITY": "PASS",
-        "NOT_REFUTED": "PASS",
-        "NOT_EXHAUSTED_BARRIER": "PASS",
-        "HAS_FALSIFIABLE_NEXT_TEST": "PASS"
-      },
-      "vector": [
-        0.5,
-        0,
-        1,
-        0.5,
-        0.5
-      ],
-      "axes": {
-        "integrality": 0.5,
-        "escape": 0,
-        "falsifiability": 1,
-        "model_test": 0.5,
-        "leverage": 0.5
-      },
-      "dominated_by": [],
-      "reason": "Tier 1: all hard gates PASS and the five-axis vector is on the Pareto frontier (nondominated).",
-      "why": "Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step.",
-      "falsifier": "The measured level-one tail f_h(0) decays with local exponent about 0.17 between h = 8 and 16 (far slower than h^(-1/2)), so a gamma > 1 rate claim is refuted by measurement if the exponent stays below 1; the boundary x ~ c/N is not reached at any exponent; the dilation route is verbatim for 3x-1 and 3x+q.",
-      "stop_rule": "Stop if the step is equidistribution only (a density statement leaves an exceptional set that can hold a divergent orbit or a cycle) or if a rate is assumed without proof.",
-      "preregisterable": true,
-      "next_command": "python3 -I PYTHON/fourier_threshold_check.py --self-test",
-      "claim_status": {
-        "FOURIER_THRESHOLD": "CONDITIONAL",
-        "AFFINE_ROW_DILATION": "CONDITIONAL",
-        "LEEN_PAIR_ABS": "OPEN"
-      },
-      "sources": [
-        "RESEARCH/OFFSET_ONE_REDUCTION.md (Corollary 5)",
-        "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
-      ],
-      "rank": 1
-    },
     {
       "id": "FIVE_SEVEN_IMPLICATION",
       "title": "Proof step for the 5/7 implication R(5Q)=R(7Q)=1 => R(Q)=1",
@@ -141,7 +92,7 @@
         "BARRIERS/E98.md",
         "RESEARCH/FOUR_ARM_COMMON_INVERSE.md"
       ],
-      "rank": 2
+      "rank": 1
     },
     {
       "id": "MODIFIED_MAP_REPAIR",
@@ -185,7 +136,7 @@
       "sources": [
         "RESEARCH/MODIFIED_MAP_REPAIR.md"
       ],
-      "rank": 3
+      "rank": 2
     },
     {
       "id": "TRIPLING_PROPAGATION",
@@ -233,7 +184,7 @@
         "RESEARCH/TRIPLING_DESCENT.md",
         "RESEARCH/SINGLE_CLASS_TRIPLING.md"
       ],
-      "rank": 4
+      "rank": 3
     },
     {
       "id": "ALL_SHIFT_COPRIME_ROUTE",
@@ -285,7 +236,7 @@
         "RESEARCH/ALL_SHIFT_CYCLE_RIGIDITY.md",
         "RESEARCH/ACTIVE_FRONTIER.json (ALL_SHIFT_CYCLE scope)"
       ],
-      "rank": 5
+      "rank": 4
     },
     {
       "id": "CARD_A_INTEGER_WINDOWS",
@@ -331,7 +282,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row A)"
       ],
-      "rank": 6
+      "rank": 5
     },
     {
       "id": "CARD_B_PRIME_REUSE",
@@ -377,7 +328,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row B)"
       ],
-      "rank": 7
+      "rank": 6
     },
     {
       "id": "CARD_C_RESTRICTED_CYCLES",
@@ -430,7 +381,7 @@
         "RESEARCH/ROTATION_LOCALIZATION.md (stop verdict)",
         "BARRIERS/E99.md"
       ],
-      "rank": 8
+      "rank": 7
     },
     {
       "id": "CARD_D_DISTRIBUTION_INVERSE",
@@ -476,7 +427,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row D)"
       ],
-      "rank": 9
+      "rank": 8
     },
     {
       "id": "CARD_E_AUTOMATA",
@@ -523,7 +474,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row E)"
       ],
-      "rank": 10
+      "rank": 9
     },
     {
       "id": "CARD_F_DIOPHANTINE",
@@ -569,7 +520,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row F)"
       ],
-      "rank": 11
+      "rank": 10
     },
     {
       "id": "CARD_G_MODEL_CONTROLS",
@@ -617,7 +568,7 @@
       "sources": [
         "RESEARCH/ATTACK_CARDS.md (card table, row G)"
       ],
-      "rank": 12
+      "rank": 11
     },
     {
       "id": "CYCLE_BW_MOD_D",
@@ -672,7 +623,7 @@
         "BARRIERS/E99.md",
         "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, heuristic and verdict)"
       ],
-      "rank": 13
+      "rank": 12
     },
     {
       "id": "CYCLE_INTEGER_M_LOWER",
@@ -724,6 +675,60 @@
         "BARRIERS/E100.md",
         "BARRIERS/E99.md",
         "RESEARCH/ROTATION_LOCALIZATION.md (Scale pinning, consequences 2 and 4)"
+      ],
+      "rank": 13
+    },
+    {
+      "id": "DENSITY_FOURIER_THRESHOLD",
+      "title": "Level-one absorption rate gamma > 1 for the unrolled 3-dilation Fourier threshold",
+      "obligation": "divergence",
+      "line": "Density / almost all",
+      "tier": 4,
+      "tier_label": "BLOCKED",
+      "pareto_layer": null,
+      "gate_pass": false,
+      "gate_failures": [
+        "EXHAUSTED_BARRIER",
+        "NO_FALSIFIABLE_NEXT_TEST"
+      ],
+      "hard_gates": {
+        "OBLIGATION_TARGET": "PASS",
+        "USES_INTEGRALITY": "PASS",
+        "NOT_REFUTED": "PASS",
+        "NOT_EXHAUSTED_BARRIER": "FAIL:EXHAUSTED_BARRIER",
+        "HAS_FALSIFIABLE_NEXT_TEST": "FAIL:NO_FALSIFIABLE_NEXT_TEST"
+      },
+      "vector": [
+        0.5,
+        0,
+        0,
+        0.5,
+        0.5
+      ],
+      "axes": {
+        "integrality": 0.5,
+        "escape": 0,
+        "falsifiability": 0,
+        "model_test": 0.5,
+        "leverage": 0.5
+      },
+      "dominated_by": [],
+      "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
+      "why": "E105: s changes by +-1 with a fair direction at each move and absorption needs s=0, so f_h(c) >= binom(h,floor(h/2))/2^h >= 1/sqrt(2h); (R_gamma) is false for gamma > 1/2 and the unrolling through the absorption tail gives no o(1) at x <= N^-delta. Reopen only with a direct bound on label disagreements b_c(M) not derived from pair absorption.",
+      "falsifier": null,
+      "stop_rule": null,
+      "preregisterable": null,
+      "next_command": null,
+      "claim_status": {
+        "LEVEL_ONE_TAIL_WALK_BARRIER": "BARRIER",
+        "FOURIER_THRESHOLD": "CONDITIONAL",
+        "AFFINE_ROW_DILATION": "CONDITIONAL",
+        "LEEN_PAIR_ABS": "OPEN"
+      },
+      "sources": [
+        "BARRIERS/E105.md",
+        "RESEARCH/OFFSET_ONE_REDUCTION.md (Corollary 5)",
+        "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
       ],
       "rank": 14
     },
@@ -871,7 +876,7 @@
       },
       "dominated_by": [],
       "reason": "BLOCKED by non-compensating hard gate(s): EXHAUSTED_BARRIER, NO_FALSIFIABLE_NEXT_TEST",
-      "why": "E104 Proposition B: any bound valid for every translate of the window (all completion bounds through |S(a)| or |J_I(a)|, any discrepancy statement uniform over windows) is >= max_x #(R_L cap (I+x)) >= 1; rows L<=22 have an empty bottom window [0,16) with a translate holding 3 points. The remaining bottom-specific target sigma(n) <= C log2 n for n>=2 is at least as strong as the conjecture. Reopen only with a named bottom-specific mechanism that fails for 5x+1.",
+      "why": "E104 Proposition B: any bound valid for every translate of the window (all completion bounds through |S(a)| or |J_I(a)|, any discrepancy statement uniform over windows) is >= max_x #(R_L cap (I+x)) >= 1; rows L<=22 have an empty bottom window [0,16) with a translate holding 3 points. The remaining bottom-specific target tau(n) <= C log2 n (Terras coefficient stopping time) for n>=2 is at least as strong as the conjecture. Reopen only with a named bottom-specific mechanism that fails for 5x+1.",
       "falsifier": null,
       "stop_rule": null,
       "preregisterable": null,
@@ -1155,6 +1160,7 @@
     "CARD_G_MODEL_CONTROLS",
     "CYCLE_BW_MOD_D",
     "CYCLE_INTEGER_M_LOWER",
+    "DENSITY_FOURIER_THRESHOLD",
     "DISCREPANCY_TEST",
     "DIVERGENCE_Q_UPPER",
     "DIVERGENCE_SAME_ORBIT_COUPLING",

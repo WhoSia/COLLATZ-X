@@ -3,7 +3,7 @@
   "dataset_id": "COLLATZ-X_DIRECTION_CANDIDATES",
   "as_of": "2026-12-27",
   "base_commit": "5ebc90410d6afc199b52cc122e935a10e7fc5f46",
-  "note": "Snapshot of active attack cards and live candidates at base_commit, plus recently refuted or stopped routes kept for automatic demotion. Axis values are ordinal judgements (0, 0.5, 1) anchored in STRATEGY/direction_rubric.json, not probabilities. Sources are repository paths, claim ids and frontiers at base_commit. Tier 1 assault 2026-12-27: CYCLE_INTEGER_M_LOWER stopped at Tier 4 per E100; CYCLE_BW_MOD_D and DIVERGENCE_Q_UPPER text and sources updated per E101 and E102. 2026-12-28 E104: DIVERGENCE_Q_UPPER and DIVERGENCE_SAME_ORBIT_COUPLING stopped (along-orbit collapse and translation barrier).",
+  "note": "Snapshot of active attack cards and live candidates at base_commit, plus recently refuted or stopped routes kept for automatic demotion. Axis values are ordinal judgements (0, 0.5, 1) anchored in STRATEGY/direction_rubric.json, not probabilities. Sources are repository paths, claim ids and frontiers at base_commit. Tier 1 assault 2026-12-27: CYCLE_INTEGER_M_LOWER stopped at Tier 4 per E100; CYCLE_BW_MOD_D and DIVERGENCE_Q_UPPER text and sources updated per E101 and E102. 2026-12-28 E104: DIVERGENCE_Q_UPPER and DIVERGENCE_SAME_ORBIT_COUPLING stopped (along-orbit collapse and translation barrier). 2026-12-28 E105: DENSITY_FOURIER_THRESHOLD stopped (level-one tail >= binom(h,h/2)/2^h forces gamma <= 1/2).",
   "candidates": [
     {
       "id": "CYCLE_INTEGER_M_LOWER",
@@ -140,34 +140,31 @@
       "obligation": "divergence",
       "line": "Density / almost all",
       "source": [
+        "BARRIERS/E105.md",
         "RESEARCH/OFFSET_ONE_REDUCTION.md (Corollary 5)",
         "RESEARCH/ACTIVE_FRONTIER.json (next_test previous text)"
       ],
       "claim_ids": [
+        "LEVEL_ONE_TAIL_WALK_BARRIER",
         "FOURIER_THRESHOLD",
         "AFFINE_ROW_DILATION",
         "LEEN_PAIR_ABS"
       ],
       "uses_integrality": true,
       "integrality_note": "Uses the integer dilation structure a(3n+c) = a(n) and exact affine-row absorption, but no archimedean height or sign coupling; the scope is verbatim for 3x-1 and 3x+q given their own pair absorption.",
-      "status": "OPEN",
+      "status": "EXHAUSTED_BARRIER",
       "refuted": false,
-      "barrier_state": "none",
+      "barrier_state": "exhausted",
       "axes": {
         "integrality": 0.5,
         "escape": 0,
-        "falsifiability": 1,
+        "falsifiability": 0,
         "model_test": 0.5,
         "leverage": 0.5
       },
-      "next_test": {
-        "test": "Measure the level-one pair tail exponent F_h(c) for h beyond 16 (exact residues or a certified DP) and test whether F_h <= A h^(-gamma) holds with gamma > 1; separately test a distinct mechanism at the boundary frequency x ~ c/N, where the bottom window has bounded length.",
-        "falsifier": "The measured level-one tail f_h(0) decays with local exponent about 0.17 between h = 8 and 16 (far slower than h^(-1/2)), so a gamma > 1 rate claim is refuted by measurement if the exponent stays below 1; the boundary x ~ c/N is not reached at any exponent; the dilation route is verbatim for 3x-1 and 3x+q.",
-        "stop_rule": "Stop if the step is equidistribution only (a density statement leaves an exceptional set that can hold a divergent orbit or a cycle) or if a rate is assumed without proof.",
-        "preregisterable": true
-      },
-      "next_command": "python3 -I PYTHON/fourier_threshold_check.py --self-test",
-      "why": "Live density-line threshold with a measurable exponent, but equidistribution only: no exceptional-set removal and no escape step."
+      "next_test": null,
+      "next_command": null,
+      "why": "E105: s changes by +-1 with a fair direction at each move and absorption needs s=0, so f_h(c) >= binom(h,floor(h/2))/2^h >= 1/sqrt(2h); (R_gamma) is false for gamma > 1/2 and the unrolling through the absorption tail gives no o(1) at x <= N^-delta. Reopen only with a direct bound on label disagreements b_c(M) not derived from pair absorption."
     },
     {
       "id": "FIVE_SEVEN_IMPLICATION",

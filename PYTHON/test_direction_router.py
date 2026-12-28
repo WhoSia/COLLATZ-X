@@ -19,8 +19,8 @@ if str(HERE) not in sys.path:
 import direction_router as dr  # noqa: E402
 
 CAND_PATH = ROOT / "STRATEGY" / "direction_candidates_2026-12-27.json"
-TOP5 = ["DENSITY_FOURIER_THRESHOLD", "FIVE_SEVEN_IMPLICATION", "MODIFIED_MAP_REPAIR",
-        "TRIPLING_PROPAGATION", "ALL_SHIFT_COPRIME_ROUTE"]  # after E104 (2026-12-28)
+TOP5 = ["FIVE_SEVEN_IMPLICATION", "MODIFIED_MAP_REPAIR", "TRIPLING_PROPAGATION",
+        "ALL_SHIFT_COPRIME_ROUTE", "CARD_A_INTEGER_WINDOWS"]  # after E105 (2026-12-28)
 RUBRIC_PATH = ROOT / "STRATEGY" / "direction_rubric.json"
 FRONTIER_PATH = ROOT / "RESEARCH" / "ACTIVE_FRONTIER.json"
 
@@ -81,6 +81,12 @@ class DirectionRouterTests(unittest.TestCase):
         self.assertEqual(entry["tier"], 4)
         self.assertIn("EXHAUSTED_BARRIER", entry["gate_failures"])
         self.assertIn("CYCLE_BW_MOD_D", self.result["auto_demoted"])
+
+    def test_e105_density_fourier_threshold_exhausted(self) -> None:
+        entry = self.by_id["DENSITY_FOURIER_THRESHOLD"]
+        self.assertEqual(entry["tier"], 4)
+        self.assertIn("EXHAUSTED_BARRIER", entry["gate_failures"])
+        self.assertIn("DENSITY_FOURIER_THRESHOLD", self.result["auto_demoted"])
 
     def test_e104_divergence_cards_exhausted(self) -> None:
         for cid in ("DIVERGENCE_Q_UPPER", "DIVERGENCE_SAME_ORBIT_COUPLING"):

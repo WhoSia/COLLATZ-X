@@ -1,0 +1,12 @@
+COLLATZ-X direction router receipt after E105, 2026-12-28
+base commit: 290c1cf90a6f0b5519617ce917457e558c2b8fe3
+change: DENSITY_FOURIER_THRESHOLD stopped by E105 (barrier_state exhausted, escape 0, falsifiability 0, next_test null).
+command: python3 -I PYTHON/direction_router.py --self-test
+PASS: 24 direction-router controls; no proof status evaluated.
+command: python3 -I PYTHON/test_direction_router.py
+Ran 20 tests in 0.006s
+
+OK
+summary: {'1': 2, '2': 0, '3': 1, '4': 19} total 22
+top5: ['FIVE_SEVEN_IMPLICATION', 'MODIFIED_MAP_REPAIR', 'TRIPLING_PROPAGATION', 'ALL_SHIFT_COPRIME_ROUTE', 'CARD_A_INTEGER_WINDOWS']
+goals: {"divergence": "OPEN", "nontrivial_cycles": "OPEN"}
