@@ -150,3 +150,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E104 — Along-orbit coupling collapses to one bottom-window residue; translation-invariant bounds cannot empty the bottom window](E104.md)
 
 - [E105 — The level-one absorption tail is at least of order h^(-1/2), so the dilation unrolling cannot reach gamma > 1](E105.md)
+
+- [E106 — The running level-one estimate of Leen's Theorem 7.2 constant is still rising at h = 33, and the move-density lazy-walk ansatz fails](E106.md)
