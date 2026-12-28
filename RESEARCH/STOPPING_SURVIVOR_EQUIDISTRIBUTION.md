@@ -4,7 +4,7 @@ Status: COMPUTATIONAL (finite exact counts, t = 20, 24, 28) on top of a known ex
 
 ## Correction
 
-An earlier chat remark treated the equality #{2 <= n < 2^t : sigma(n) > t} = |Pi_t| as a finite observation. It is Terras' theorem, already used in PYTHON/nonstop_word_entropy.py: for n >= 2, sigma(n) > s iff the length-s parity word of n lies in Pi_s, and n mod 2^s determines that word bijectively. Here sigma(n) is the least k >= 1 with T^k(n) < n for the shortcut map T, and Pi_s is the set of words with 3^a >= 2^j for all j <= s. The brute-force match for t = 8..24 only reconfirms it.
+An earlier chat remark treated the equality #{2 <= n < 2^t : sigma(n) > t} = |Pi_t| as a finite observation. The word-to-residue half is Terras' Theorem 1.2 and Corollary 1.3 (Acta Arith. 30, 1976; scan read, PARTIAL): the length-s parity word of n depends only on n mod 2^s and every word occurs once. The half that identifies survival of the actual stopping time with membership in Pi_s is not a theorem: with tau(n) the least k with 3^(S_k) < 2^k, one has tau(n) <= sigma(n) always, hence word in Pi_s implies sigma(n) > s, but the converse is sigma(n) = tau(n), Terras' Conjecture 2.9. Terras proves it only for n above a threshold m(k) (Corollary 2.3, Theorem 2.10). PYTHON/terras_stopping_check.py measures it with no violation for 2 <= n < 2^22 (max sigma = 224 at n = 1126015); the Rust test checks the identity at t <= 24. So the counts N_t(s) below are exact for the integers they list, and equal to the Pi_s count exactly where Conjecture 2.9 holds, which is checked here only below 2^22.
 
 ## Statement
 

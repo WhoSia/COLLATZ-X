@@ -132,7 +132,7 @@
       },
       "next_test": null,
       "next_command": null,
-      "why": "E104 Proposition B: any bound valid for every translate of the window (all completion bounds through |S(a)| or |J_I(a)|, any discrepancy statement uniform over windows) is >= max_x #(R_L cap (I+x)) >= 1; rows L<=22 have an empty bottom window [0,16) with a translate holding 3 points. The remaining bottom-specific target sigma(n) <= C log2 n for n>=2 is at least as strong as the conjecture. Reopen only with a named bottom-specific mechanism that fails for 5x+1."
+      "why": "E104 Proposition B: any bound valid for every translate of the window (all completion bounds through |S(a)| or |J_I(a)|, any discrepancy statement uniform over windows) is >= max_x #(R_L cap (I+x)) >= 1; rows L<=22 have an empty bottom window [0,16) with a translate holding 3 points. The remaining bottom-specific target tau(n) <= C log2 n (Terras coefficient stopping time) for n>=2 is at least as strong as the conjecture. Reopen only with a named bottom-specific mechanism that fails for 5x+1."
     },
     {
       "id": "DENSITY_FOURIER_THRESHOLD",
