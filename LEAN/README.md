@@ -76,3 +76,6 @@ Hosted run [48379632492](https://github.com/WhoSia/COLLATZ-X/actions/runs/483796
 
 ## E103 — Fourier completion barrier
 `FourierCompletion.lean` checks the order-theoretic core of E103: from the Parseval lower bound `N(D-N) ≤ Σ_{a≠0} S(a)^2` over `D-1` frequencies, any uniform bound `M` gives `D ≤ N + (D-1)M` (`completion_barrier`). Parseval over `ZMod D` is a hypothesis. Hosted run [52154587297](https://github.com/WhoSia/COLLATZ-X/actions/runs/52154587297) passed on commit 176c5ee; standard axioms only. See `../EVIDENCE/lean_fourier_completion_2026-12-28.txt`.
+
+## E104 — Translation window barrier
+`TranslationWindow.lean` checks the averaging step of E104 Proposition B over any finite additive group: summing `#(R ∩ (I + x))` over all translates gives `|R||I|` (`sum_transCount`), so a bound valid for every translate satisfies `|R||I| ≤ |G| B` (`translation_barrier`) and `1 ≤ B` for nonempty `R`, `I` (`translation_barrier_one`). Translation invariance of the completion kernel is a hypothesis. Hosted run [52197226560](https://github.com/WhoSia/COLLATZ-X/actions/runs/52197226560) passed on commit 8d0e57d; standard axioms only. See `../EVIDENCE/lean_translation_window_2026-12-28.txt`.

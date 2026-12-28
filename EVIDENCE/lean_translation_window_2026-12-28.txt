@@ -1,0 +1,13 @@
+LEAN/TranslationWindow.lean hosted kernel receipt (2026-12-28)
+Workflow: Verify mathematical lemmas, run 52197226560, Lean job 161410416926 (success), Rust job 161410417389 (success)
+Tested commit: 8d0e57d79b54c5ef76cc88ae8fed87878c4e3024
+Toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release); Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+Source SHA-256 (hosted sha256sum line and local file agree): 238cfe163e52d7b302a06934c59069b0930b53e5dd1211b3932706830bb6d13c
+Command: lake env lean TranslationWindow.lean (full import Mathlib)
+Output:
+TranslationWindow.lean:59:0: warning: automatically included section variable(s) unused in theorem 'CollatzX.TranslationWindow.translation_barrier_one': [Fintype G] (linter only)
+'CollatzX.TranslationWindow.sum_transCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzX.TranslationWindow.translation_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzX.TranslationWindow.translation_barrier_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+No sorryAx; the workflow's sorry guard passed.
+Scope: E104 Proposition B averaging step over any finite additive group: sum over x of #{r in R : r - x in I} = |R||I|; a bound valid for every translate gives |R||I| <= |G| B and, for nonempty R and I, B >= 1. Translation invariance of |J_I(a)| and the completion identity are not formalized; they enter as the hypothesis that the bound holds for every translate. No independent checker (lean4checker, nanoda) was run. Statement-to-claim review: self-review (Claude) only.
