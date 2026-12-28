@@ -717,6 +717,14 @@
       "status": "BARRIER",
       "scope": "For Leen's canonical pair chain y=3^s x+D started at the level-one state (1,c), any integer c, s changes by exactly +-1 with a fair direction at the steps where D is odd and absorption needs s=0, so f_h(c)=P(tau_c>h) >= binom(h,floor(h/2))/2^h >= 1/sqrt(2h) for h>=2. Hence F_h <= A h^-gamma is false for every gamma>1/2, Corollary 5(a),(b) of OFFSET_ONE_REDUCTION have a false hypothesis, and the dilation unrolling bounded through the absorption tail gives an error sum of order (log2 N)^(1/2) at x <= N^-delta. Verbatim for 3x-1, 3x+q, 5x+1. Method barrier for DENSITY_FOURIER_THRESHOLD; excludes no orbit.",
       "review": "Claude 2026-12-28; PYTHON/fourier_threshold_check.py E6 exact chain DP h<=28 (c=0,1,2), ballot DP vs binomial, chain dominates the residue tail for h<=14, toward-zero negative control rejected; receipt EVIDENCE/level_one_chain_tail_2026-12-28.txt; the order h^-1/2 is Leen, Exact Rates, Theorem 7.2 (sqrt(t) P_z(A_z>t) -> (2/sqrt(pi)) h_cap(z), every nonabsorbed state; held, read PARTIAL 2026-12-28), so the proposition is an explicit non-asymptotic rediscovery of the lower half and the card's test was already decided by held literature; self-review only."
+    },
+    {
+      "id": "LEVEL_ONE_CONSTANT_CALIBRATION",
+      "path": "BARRIERS/E106.md",
+      "blob": "b07b5c2e117be274adc23c995ef652ab9d0b25aa",
+      "status": "OPEN",
+      "scope": "Pre-registered 2026-12-29 (E106): exact integer chain DP of Leen pair chain from (1,c), c=0,1,2, to h=33 tests whether the running estimate hhat_h(c)=(sqrt(pi)/2)sqrt(h)f_h(c) has settled within 1% over h=28..33 (T1) and whether the exact move-density lazy-walk value R_h(c)=sqrt(h)f_h(c)/sqrt(2/(pi p_h(c))) tends to 1 (T2); boundary states (0,D), (s,D) carry shifted ballot bounds (T4); E105 tail values, ballot bound and residue-tail agreement are reproduced (T3). Pending main run.",
+      "review": "E106 pre-registration before the main run; thresholds fixed in BARRIERS/E106.md; self-review only."
     }
   ],
   "external_review_queue": [
