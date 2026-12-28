@@ -1,0 +1,54 @@
+COLLATZ-X E106 level-one constant calibration receipt, 2026-12-29 (Claude, cloud workspace)
+source: PYTHON/level_one_constant_calibration_check.py sha256 3e9720b375c94bd1c17146361b228747f9339c1476d5b0b4a155ccc5f6acca6e
+env: Python 3.12.16, standard library only
+command: python3 -I PYTHON/level_one_constant_calibration_check.py --self-test
+SELF-TEST PASS: chain DP = E105 chain_step for c=0,1,2 to h=10, ballot bound, move density, residue tail h=8, boundary states to h=8 (min ratio 1.00), toward-zero control rejected at h=1, 6 malformed inputs rejected
+command: python3 -I PYTHON/level_one_constant_calibration_check.py   (about 39.3 s; exact integer DP to h = 33; peak about 0.7 GB)
+E106 level-one chain, exact integer DP to h=33 (hhat_h(c) = (sqrt(pi)/2) sqrt(h) f_h(c), p_h = exact move density, R_h = sqrt(h) f_h / sqrt(2/(pi p_h))):
+  c=0:
+    h=16 f=0.77684 sqrt(h)f=3.1074 hhat=2.7538 p=0.4865 R=2.716 #states=2021
+    h=20 f=0.75326 sqrt(h)f=3.3687 hhat=2.9854 p=0.4688 R=2.891 #states=12521
+    h=24 f=0.73559 sqrt(h)f=3.6036 hhat=3.1936 p=0.4547 R=3.046 #states=77356
+    h=28 f=0.72117 sqrt(h)f=3.8161 hhat=3.3819 p=0.4432 R=3.184 #states=480428
+    h=30 f=0.71479 sqrt(h)f=3.9151 hhat=3.4697 p=0.4382 R=3.248 #states=1204188
+    h=31 f=0.71177 sqrt(h)f=3.9630 hhat=3.5121 p=0.4358 R=3.279 #states=1911240
+    h=32 f=0.70884 sqrt(h)f=4.0098 hhat=3.5536 p=0.4335 R=3.309 #states=3034099
+    h=33 f=0.70601 sqrt(h)f=4.0557 hhat=3.5943 p=0.4313 R=3.338 #states=4822704
+    (R_1 undefined: p_1 = 0 for even c, no move at step 0)
+    h=33 deltas: g_33-g_32=0.0459, g_33/g_28=1.0628, hhat_33/hhat_28=1.0628
+  c=1:
+    h=16 f=0.45026 sqrt(h)f=1.8010 hhat=1.5961 p=0.3056 R=1.248 #states=2408
+    h=20 f=0.44011 sqrt(h)f=1.9682 hhat=1.7443 p=0.2904 R=1.329 #states=14270
+    h=24 f=0.43170 sqrt(h)f=2.1149 hhat=1.8743 p=0.2793 R=1.401 #states=85519
+    h=28 f=0.42440 sqrt(h)f=2.2457 hhat=1.9902 p=0.2707 R=1.464 #states=519305
+    h=30 f=0.42108 sqrt(h)f=2.3063 hhat=2.0439 p=0.2670 R=1.494 #states=1289593
+    h=31 f=0.41948 sqrt(h)f=2.3356 hhat=2.0699 p=0.2653 R=1.508 #states=2037245
+    h=32 f=0.41793 sqrt(h)f=2.3642 hhat=2.0952 p=0.2637 R=1.522 #states=3220180
+    h=33 f=0.41642 sqrt(h)f=2.3921 hhat=2.1200 p=0.2622 R=1.535 #states=5097470
+    h=33 deltas: g_33-g_32=0.0280, g_33/g_28=1.0652, hhat_33/hhat_28=1.0652
+  c=2:
+    h=16 f=0.45676 sqrt(h)f=1.8270 hhat=1.6192 p=0.2760 R=1.203 #states=1687
+    h=20 f=0.44507 sqrt(h)f=1.9904 hhat=1.7640 p=0.2676 R=1.290 #states=9605
+    h=24 f=0.43583 sqrt(h)f=2.1351 hhat=1.8922 p=0.2607 R=1.366 #states=56672
+    h=28 f=0.42800 sqrt(h)f=2.2647 hhat=2.0071 p=0.2551 R=1.434 #states=339154
+    h=30 f=0.42446 sqrt(h)f=2.3248 hhat=2.0603 p=0.2526 R=1.464 #states=835765
+    h=31 f=0.42277 sqrt(h)f=2.3539 hhat=2.0861 p=0.2514 R=1.479 #states=1316463
+    h=32 f=0.42112 sqrt(h)f=2.3822 hhat=2.1112 p=0.2503 R=1.494 #states=2076393
+    h=33 f=0.41953 sqrt(h)f=2.4100 hhat=2.1358 p=0.2492 R=1.508 #states=3277254
+    h=33 deltas: g_33-g_32=0.0278, g_33/g_28=1.0641, hhat_33/hhat_28=1.0641
+T1 settled constant |hhat_33/hhat_28 - 1| <= 0.01:
+    c=0: 0.0628 FAIL  c=1: 0.0652 FAIL  c=2: 0.0641 FAIL
+T2 lazy-walk ansatz |R_33 - 1| <= 0.10:
+    c=0: R_33=3.338 FAIL  c=1: R_33=1.535 FAIL  c=2: R_33=1.508 FAIL
+    R_h trend (c=0,1,2): c=0 h=16:2.716, h=24:3.046, h=28:3.184, h=33:3.338 | c=1 h=16:1.248, h=24:1.401, h=28:1.464, h=33:1.535 | c=2 h=16:1.203, h=24:1.366, h=28:1.434, h=33:1.508
+T3 E105 reproduction: f_28(c)=0.72117,0.42440,0.42800 exact at 5 decimals; ballot bound every row h<=33; chain - residue tail (2^h units) h<=14 max 8, 4, 3 (<= 2h+2): PASS
+T4 boundary states to h=24: k=0 D=1..6 and (s,D)=(2,1),(2,2),(3,1); min ratio chain/bound 1.000 at k01 h=1: PASS
+negative control: toward-zero chain below ballot bound at h=1; 6 malformed inputs rejected
+TOTAL: T1 FAIL, T2 FAIL, T3 PASS, T4 PASS
+verdict rule Q1 FAIL: no h_cap value is quoted; hhat_h(c) is still rising at h=33 (see ratios above).
+verdict rule Q2 FAIL: the move density does not determine h_cap; the direction-environment coupling is part of Leen's constant.
+scope: finite exact DP to h=33 only (boundary h=24); the limit h_cap is Leen's Theorem 7.2, not proved or estimated here.
+command: python3 -I PYTHON/fourier_threshold_check.py   (about 4.5 s; existing E1-E6 suite unchanged)
+TOTAL PASS: threshold controls E1-E6; the corollary is a derivation in the note, not a computation
+existing CI self-tests: commit_attribution --self-test PASS; research_gate --self-test PASS (22 controls); research_gate --links PASS (0 files); research_gate PASS; five_seven_si_check --self-test PASS; shadow17_excess_oracle --self-test passed; ladder_nesting_barrier --self-test passed; fourier_label_check --self-test PASS; test_direction_router.py Ran 20 tests OK.
+scope: exact chain DP for h <= 33 (boundary states h <= 24) only. T1 and T2 are FAIL and T3, T4 are PASS as registered in BARRIERS/E106.md; no value of h_cap is certified, no limit theorem is proved here, and both universal obligations remain OPEN.
