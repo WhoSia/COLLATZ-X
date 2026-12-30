@@ -1,0 +1,26 @@
+# repair_merge_clock_census.py 2026-12-30 (Claude)
+sha256 e9c56b17f3e3e436cb32e3cc8804bfe5e08b2b687ad7548cd8cf4aef984bf4be
+python Python 3.13.18
+## python3 -I PYTHON/repair_merge_clock_census.py 100000
+A N< 100000 count 12500 mean ratio 7.288 max ratio 20.000 at (40349, 306, 138, 168, 20)
+  hist floor(ratio): {1: 874, 2: 566, 3: 536, 4: 985, 5: 1392, 6: 1518, 7: 1392, 8: 1375, 9: 1315, 10: 1082, 11: 635, 12: 373, 13: 201, 14: 122, 15: 61, 16: 43, 17: 15, 18: 12, 19: 3}
+B N< 100000 count 49999 mean ratio 9.163 max ratio 37.225 at (3, 59, 1, 58, 5)
+  hist floor(ratio): {1: 279, 2: 971, 3: 1311, 4: 2098, 5: 3626, 6: 5108, 7: 5613, 8: 5824, 9: 5831, 10: 5467, 11: 4448, 12: 3385, 13: 2316, 14: 1531, 15: 915, 16: 555, 17: 316, 18: 207, 19: 105, 20: 51, 21: 22, 22: 10, 23: 4, 24: 4, 25: 1, 37: 1}
+C N< 100000 count 49999 mean ratio 9.754 max ratio 37.225 at (3, 59, 1, 58, 5)
+  hist floor(ratio): {1: 141, 2: 578, 3: 841, 4: 1376, 5: 2696, 6: 4561, 7: 5540, 8: 5722, 9: 5925, 10: 5787, 11: 5035, 12: 4018, 13: 2898, 14: 1907, 15: 1179, 16: 754, 17: 445, 18: 305, 19: 134, 20: 89, 21: 28, 22: 21, 23: 9, 24: 7, 25: 2, 37: 1}
+## python3 -I PYTHON/repair_merge_clock_census.py --controls 100000
+81q-1 frac merge value>=sqrt(q): 0.1781  mean clock/log2q: 9.162
+243q-1 frac merge value>=sqrt(q): 0.1610  mean clock/log2q: 9.751
+81q+1 ctrl frac merge value>=sqrt(q): 0.1897  mean clock/log2q: 9.052
+81q-3 ctrl frac merge value>=sqrt(q): 0.1857  mean clock/log2q: 9.090
+81q+5 ctrl frac merge value>=sqrt(q): 0.1807  mean clock/log2q: 9.123
+243q+1 ctrl frac merge value>=sqrt(q): 0.1536  mean clock/log2q: 9.824
+
+## Reading (Claude, self-review only; COMPUTATIONAL, finite check)
+Scope: odd q in [3,100000) (controls: odd q in [101,100000)), exact integers, merge = first common value of the U-orbits of q and F(q).
+The repair offsets (81q-1, 243q-1) have the same merge-clock statistics as the non-repair controls (81q+1, 81q-3, 81q+5, 243q+1):
+mean clock/log2(q) 9.05-9.82 in all six rows, fraction of merges at value >= sqrt(q) 0.15-0.19 in all six rows.
+So this census shows no variable-depth forcing signal specific to the offset -1: the obligations B and C look, at this scale, like generic
+pairwise coalescence of two positive integers, which is the Collatz conjecture itself. Not a proof of absence of a mechanism, and
+no extrapolation beyond the range. Stop for a larger census of the same statistic; reopen only with a named identity (affine,
+all t) that separates -1 from the controls. Both universal obligations remain OPEN.
