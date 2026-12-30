@@ -13,3 +13,7 @@ The parameterized shortcut coalescence theorem `CollatzX.e45` in LEAN/E45.lean (
 ## 343v1 supplement replay (2026-12-23)
 
 `five_seven_si_replay.rs` replays the rStation 343v1 supporting-information cover for the elementary 5,7 implication. It tests every coarse unit cell by direct family replay and every leaf certificate, and requires that no unit cell modulo 2^8 3^11 is left uncovered. The supplement bytes are kept in project custody, not here. Run `rustc --edition=2021 -O RUST/five_seven_si_replay.rs -o /tmp/si && /tmp/si ARTIFACT_DIR` after gunzipping `c1294_fixed_pair_cover.txt.gz` there. Receipt: EVIDENCE/five_seven_si_replay_2026-12-23.txt.
+
+## E106 chain DP accelerator (2026-12-30)
+
+`level_one_chain_dp.rs` is the exact integer-weight DP of `chain_dp` in `PYTHON/level_one_constant_calibration_check.py` (E106 level-one pair chain), std only. The Python script runs the binary when it is present (`COLLATZ_X_CHAIN_DP_BIN`, `RUST/level_one_chain_dp` or `/tmp/collatz-level-one-chain-dp`) and keeps its own dict DP as the fallback. Run `rustc --edition=2021 -O RUST/level_one_chain_dp.rs -o /tmp/collatz-level-one-chain-dp` and then the check as usual. Usage: `level_one_chain_dp K0 D0 H_MAX [--toward-zero]` prints `h w_h n_states odd_h` for h = 0..=H_MAX. Local receipt: every row for c = 0, 1, 2 to h = 33, the boundary states and the toward-zero control equal the Python DP; `--self-test` passes with and without the binary; the full check is 3.7 s instead of 28.5 s.
