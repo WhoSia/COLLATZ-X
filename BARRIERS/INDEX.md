@@ -152,3 +152,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E105 — The level-one absorption tail is at least of order h^(-1/2), so the dilation unrolling cannot reach gamma > 1](E105.md)
 
 - [E106 — The running level-one estimate of Leen's Theorem 7.2 constant is still rising at h = 33, and the move-density lazy-walk ansatz fails](E106.md)
+
+- [E107 — The repair identity census is Leen's pair chain from (h, -1); identity coverage is blind to sign and misses most positive integers](E107.md)
