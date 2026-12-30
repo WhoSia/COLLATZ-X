@@ -3,7 +3,7 @@
   "dataset_id": "COLLATZ-X_DIRECTION_CANDIDATES",
   "as_of": "2026-12-27",
   "base_commit": "5ebc90410d6afc199b52cc122e935a10e7fc5f46",
-  "note": "Snapshot of active attack cards and live candidates at base_commit, plus recently refuted or stopped routes kept for automatic demotion. Axis values are ordinal judgements (0, 0.5, 1) anchored in STRATEGY/direction_rubric.json, not probabilities. Sources are repository paths, claim ids and frontiers at base_commit. Tier 1 assault 2026-12-27: CYCLE_INTEGER_M_LOWER stopped at Tier 4 per E100; CYCLE_BW_MOD_D and DIVERGENCE_Q_UPPER text and sources updated per E101 and E102. 2026-12-28 E104: DIVERGENCE_Q_UPPER and DIVERGENCE_SAME_ORBIT_COUPLING stopped (along-orbit collapse and translation barrier). 2026-12-28 E105: DENSITY_FOURIER_THRESHOLD stopped (level-one tail >= binom(h,h/2)/2^h forces gamma <= 1/2).",
+  "note": "Snapshot of active attack cards and live candidates at base_commit, plus recently refuted or stopped routes kept for automatic demotion. Axis values are ordinal judgements (0, 0.5, 1) anchored in STRATEGY/direction_rubric.json, not probabilities. Sources are repository paths, claim ids and frontiers at base_commit. Tier 1 assault 2026-12-27: CYCLE_INTEGER_M_LOWER stopped at Tier 4 per E100; CYCLE_BW_MOD_D and DIVERGENCE_Q_UPPER text and sources updated per E101 and E102. 2026-12-28 E104: DIVERGENCE_Q_UPPER and DIVERGENCE_SAME_ORBIT_COUPLING stopped (along-orbit collapse and translation barrier). 2026-12-28 E105: DENSITY_FOURIER_THRESHOLD stopped (level-one tail >= binom(h,h/2)/2^h forces gamma <= 1/2). 2026-12-30 E107: MODIFIED_MAP_REPAIR exhausted (identity census = Leen balanced absorption; sign-blind).",
   "candidates": [
     {
       "id": "CYCLE_INTEGER_M_LOWER",
@@ -239,29 +239,27 @@
       "obligation": "both",
       "line": "unlisted (modified-map reduction)",
       "source": [
-        "RESEARCH/MODIFIED_MAP_REPAIR.md"
+        "RESEARCH/MODIFIED_MAP_REPAIR.md",
+        "BARRIERS/E107.md",
+        "EVIDENCE/variable_depth_identity_census_2026-12-30.txt",
+        "EVIDENCE/repair_merge_clock_2026-12-30.txt"
       ],
       "claim_ids": [],
       "uses_integrality": true,
       "integrality_note": "Repairing the changed edges by actual coalescence is equivalent to settling both obligations; fixed-depth expansion is refuted by negative shadows.",
-      "status": "OPEN",
+      "status": "EXHAUSTED_BARRIER",
       "refuted": false,
-      "barrier_state": "none",
+      "barrier_state": "exhausted",
       "axes": {
         "integrality": 1,
         "escape": 0,
-        "falsifiability": 0.5,
+        "falsifiability": 0,
         "model_test": 0.5,
         "leverage": 0.5
       },
-      "next_test": {
-        "test": "Inspect variable-depth identities for the three explicit joint families (q ~ 3q-1 for q = 5 mod 8; q ~ 81q-1; q ~ 243q-1 for all positive odd q) and audit the tripling literature before claiming novelty.",
-        "falsifier": "Fixed-depth expansion is refuted by the negative-shadow obstruction (no meeting in D-5 steps for n = 2^D-7 and related classes); exact affine matches at modulus 65536 (300/4096 and 2/4096 cylinders) are not actual merges; a family with no variable-depth forcing lemma refutes the scan.",
-        "stop_rule": "Stop if no new forcing lemma results; do not increase the modulus or optimize the fixed-depth scan.",
-        "preregisterable": false
-      },
-      "next_command": "python3 -I PYTHON/modified_repair.py",
-      "why": "Alternative direct attack on both obligations via repair, but fixed-depth expansion is closed and no escape step is named yet."
+      "next_test": null,
+      "next_command": null,
+      "why": "E107: the variable-depth identity census equals Leen's balanced absorption from (h,-1) on all 48 receipt rows, so identity coverage is a Haar statement (tends to 1 conditionally on Leen Theorems 7.2-7.3); it holds on Z_2, where q=-3 (h=1) and q=-1 (h=4,5) violate the repair statements, and misses 84-93% of positive q<2^15, which satisfy them by unbalanced merger. Fixed depth refuted, free-clock merger is the conjecture. Reopen only with a forcing lemma for numeric merger of q and 3^h q-1 that uses positivity and fails at q=-3 or q=-1."
     },
     {
       "id": "CARD_A_INTEGER_WINDOWS",
