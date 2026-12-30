@@ -1,0 +1,56 @@
+python3 -I PYTHON/variable_depth_identity_census.py --self-test
+self-test PASS: counts match modified_repair; 1450 integer replays; negative control 278 != 300
+python3 -I PYTHON/variable_depth_identity_census.py --cls 9 --dmin 10 --dmax 22
+cls=9 d=10 covered=1 of 64 share=0.01562
+cls=9 d=11 covered=3 of 128 share=0.02344
+cls=9 d=12 covered=9 of 256 share=0.03516
+cls=9 d=13 covered=24 of 512 share=0.04688
+cls=9 d=14 covered=58 of 1024 share=0.05664
+cls=9 d=15 covered=134 of 2048 share=0.06543
+cls=9 d=16 covered=300 of 4096 share=0.07324
+cls=9 d=17 covered=659 of 8192 share=0.08044
+cls=9 d=18 covered=1426 of 16384 share=0.08704
+cls=9 d=19 covered=3053 of 32768 share=0.09317
+cls=9 d=20 covered=6487 of 65536 share=0.09898
+cls=9 d=21 covered=13687 of 131072 share=0.10442
+cls=9 d=22 covered=28720 of 262144 share=0.10956
+python3 -I PYTHON/variable_depth_identity_census.py --cls h4 --dmin 14 --dmax 26
+cls=h4 d=14 covered=0 of 512 share=0.00000
+cls=h4 d=15 covered=0 of 1024 share=0.00000
+cls=h4 d=16 covered=2 of 2048 share=0.00098
+cls=h4 d=17 covered=8 of 4096 share=0.00195
+cls=h4 d=18 covered=32 of 8192 share=0.00391
+cls=h4 d=19 covered=96 of 16384 share=0.00586
+cls=h4 d=20 covered=261 of 32768 share=0.00797
+cls=h4 d=21 covered=679 of 65536 share=0.01036
+cls=h4 d=22 covered=1697 of 131072 share=0.01295
+cls=h4 d=23 covered=4098 of 262144 share=0.01563
+cls=h4 d=24 covered=9663 of 524288 share=0.01843
+cls=h4 d=25 covered=22351 of 1048576 share=0.02132
+cls=h4 d=26 covered=50875 of 2097152 share=0.02426
+python3 -I PYTHON/variable_depth_identity_census.py --cls h5 --dmin 14 --dmax 24
+cls=h5 d=14 covered=0 of 256 share=0.00000
+cls=h5 d=15 covered=0 of 512 share=0.00000
+cls=h5 d=16 covered=0 of 1024 share=0.00000
+cls=h5 d=17 covered=1 of 2048 share=0.00049
+cls=h5 d=18 covered=4 of 4096 share=0.00098
+cls=h5 d=19 covered=17 of 8192 share=0.00208
+cls=h5 d=20 covered=50 of 16384 share=0.00305
+cls=h5 d=21 covered=137 of 32768 share=0.00418
+cls=h5 d=22 covered=362 of 65536 share=0.00552
+cls=h5 d=23 covered=916 of 131072 share=0.00699
+cls=h5 d=24 covered=2242 of 262144 share=0.00855
+python3 -I PYTHON/variable_depth_identity_census.py --cls h6 --dmin 14 --dmax 24
+cls=h6 d=14 covered=0 of 256 share=0.00000
+cls=h6 d=15 covered=0 of 512 share=0.00000
+cls=h6 d=16 covered=0 of 1024 share=0.00000
+cls=h6 d=17 covered=0 of 2048 share=0.00000
+cls=h6 d=18 covered=0 of 4096 share=0.00000
+cls=h6 d=19 covered=0 of 8192 share=0.00000
+cls=h6 d=20 covered=1 of 16384 share=0.00006
+cls=h6 d=21 covered=4 of 32768 share=0.00012
+cls=h6 d=22 covered=16 of 65536 share=0.00024
+cls=h6 d=23 covered=51 of 131072 share=0.00039
+cls=h6 d=24 covered=152 of 262144 share=0.00058
+SHA256 8283924222f11c9e93aeaa654e29c5df48cdf035ff1115760313b3d3bb29fcfa
+Python Python 3.13.18. Executed locally, exit 0. Finite census only; no universal claim, no Lean/Rust replay.
