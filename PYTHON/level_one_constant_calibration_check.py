@@ -34,10 +34,9 @@ Registered tests (fixed before the main run, H = 33):
 Cost: h = 33 needs about 4.8M / 5.1M / 3.4M live states at c = 0 / 1 / 2
 (about 13 / 14 / 9 s, peak about 0.7 GB, plain dicts of packed integers);
 the boundary runs are under 0.5 s each; the h <= 14 residue tails about 2 s.
-If the optional Rust binary of RUST/level_one_chain_dp.rs is built and present
-(COLLATZ_X_CHAIN_DP_BIN, RUST/level_one_chain_dp or /tmp/collatz-level-one-chain-dp),
-chain_dp runs the same exact integer DP there (about 1.2 s per c at h = 33)
-and keeps this Python loop as the fallback.
+If COLLATZ_X_CHAIN_DP_BIN names a binary built from RUST/level_one_chain_dp.rs,
+chain_dp runs the same exact integer DP there (about 1.2 s per c at h = 33);
+otherwise this Python loop runs. No binary is picked up from a default path.
 
 Usage: python3 -I PYTHON/level_one_constant_calibration_check.py [--self-test]
 """
@@ -58,17 +57,13 @@ T2_TOL = 0.10
 BOUNDARY_K0 = (1, 2, 3, 4, 5, 6)
 BOUNDARY_S = ((2, 1), (2, 2), (3, 1))
 SQRT_PI_HALF = math.sqrt(math.pi) / 2.0
-RUST_BIN_NAME = "collatz-level-one-chain-dp"
 
 
 def rust_chain_dp_binary():
-    """Executable of the optional Rust chain DP, or None."""
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for path in (os.environ.get("COLLATZ_X_CHAIN_DP_BIN"),
-                 os.path.join(root, "RUST", "level_one_chain_dp"),
-                 os.path.join("/tmp", RUST_BIN_NAME)):
-        if path and os.path.isfile(path) and os.access(path, os.X_OK):
-            return path
+    """Executable named by COLLATZ_X_CHAIN_DP_BIN, or None. No default path is searched."""
+    path = os.environ.get("COLLATZ_X_CHAIN_DP_BIN")
+    if path and os.path.isfile(path) and os.access(path, os.X_OK):
+        return path
     return None
 
 
