@@ -1,0 +1,38 @@
+python3 -I PYTHON/repair_chain_identity_check.py --self-test
+self-test PASS: 48 receipt rows, 28 direct census rows, negative controls 855/2197 differ, 6 malformed inputs rejected, 8 absorbed residues replayed
+python3 -I PYTHON/repair_chain_identity_check.py   (defaults --tmax 33 --qmax 32768)
+# repair_chain_identity_check.py (E107)
+sha256 a87967ce5e1666c0cefe533734e6c7a832a26a3ec179fc6c40d63c22f6df87e0
+python 3.13.18
+T1 PASS: chain == census on all 48 receipt rows and 36 direct census rows (d <= 18)
+controls PASS: offset -3 gives 855, untracked side gives 2197, census 300 (class 9, d=16); 6 malformed inputs rejected
+T2 chain beyond the census (count / 2^(t-p), deficit*sqrt(t)):
+  class 9  h=1 t=10 (census d=11) share=0.02344 deficit*sqrt(t)=3.0882 states=76
+  class 9  h=1 t=15 (census d=16) share=0.07324 deficit*sqrt(t)=3.5893 states=806
+  class 9  h=1 t=20 (census d=21) share=0.10442 deficit*sqrt(t)=4.0051 states=7997
+  class 9  h=1 t=25 (census d=26) share=0.12790 deficit*sqrt(t)=4.3605 states=78298
+  class 9  h=1 t=30 (census d=31) share=0.14705 deficit*sqrt(t)=4.6718 states=771194
+  class 9  h=1 t=33 (census d=34) share=0.15710 deficit*sqrt(t)=4.8421 states=3078735
+  class h4 h=4 t=10 (census d=14) share=0.00000 deficit*sqrt(t)=3.1623 states=261
+  class h4 h=4 t=15 (census d=19) share=0.00586 deficit*sqrt(t)=3.8503 states=2241
+  class h4 h=4 t=20 (census d=24) share=0.01843 deficit*sqrt(t)=4.3897 states=19244
+  class h4 h=4 t=25 (census d=29) share=0.03330 deficit*sqrt(t)=4.8335 states=169281
+  class h4 h=4 t=30 (census d=34) share=0.04823 deficit*sqrt(t)=5.2131 states=1498603
+  class h4 h=4 t=33 (census d=37) share=0.05682 deficit*sqrt(t)=5.4181 states=5586655
+  class h5 h=5 t=10 (census d=15) share=0.00000 deficit*sqrt(t)=3.1623 states=381
+  class h5 h=5 t=15 (census d=20) share=0.00305 deficit*sqrt(t)=3.8612 states=4536
+  class h5 h=5 t=20 (census d=25) share=0.01022 deficit*sqrt(t)=4.4264 states=44129
+  class h5 h=5 t=25 (census d=30) share=0.01956 deficit*sqrt(t)=4.9022 states=400514
+  class h5 h=5 t=30 (census d=35) share=0.02970 deficit*sqrt(t)=5.3146 states=3721911
+  class h5 h=5 t=33 (census d=38) share=0.03584 deficit*sqrt(t)=5.5387 states=14349135
+T3 PASS class 9: post-prefix states [((2, -1, 0), 1)]; least ratio unabsorbed/floor 1.000 at t=3
+T3 PASS class h4: post-prefix states [((3, -14, 0), 1)]; least ratio unabsorbed/floor 1.000 at t=1
+T3 PASS class h5: post-prefix states [((4, -41, 0), 1)]; least ratio unabsorbed/floor 1.000 at t=1
+T4 PASS q=-3 h=1: cycle(q)=[-1], cycle(3^h q-1)=[-10, -7, -5] disjoint; chain path repeats a full state at t=15 without absorption
+T4 PASS q=-1 h=4: cycle(q)=[-1], cycle(3^h q-1)=[-136, -91, -82, -68, -61, -55, -41, -37, -34, -25, -17] disjoint; chain path repeats a full state at t=33 without absorption
+T4 PASS q=-1 h=5: cycle(q)=[-1], cycle(3^h q-1)=[-136, -91, -82, -68, -61, -55, -41, -37, -34, -25, -17] disjoint; chain path repeats a full state at t=24 without absorption
+T5 h=1 (q=5 mod 8) odd q < 32768: 4096 values, all reach 1 with 3^h q - 1; absorbed 667 (latest t=123), certified never absorbed 3429 (0.837), undecided by t=5000 0
+T5 h=4 odd q < 32768: 16384 values, all reach 1 with 3^h q - 1; absorbed 1519 (latest t=120), certified never absorbed 14865 (0.907), undecided by t=5000 0
+T5 h=5 odd q < 32768: 16384 values, all reach 1 with 3^h q - 1; absorbed 1206 (latest t=124), certified never absorbed 15178 (0.926), undecided by t=5000 0
+wall 96.2 s
+Executed locally 2026-12-30, exit 0. Finite exact checks; the identity for every d is the derivation in BARRIERS/E107.md. No Lean, no Rust replay.
