@@ -260,3 +260,88 @@ theorem word_injective (k n m : Nat) (hn : n < 2 ^ k) (hm : m < 2 ^ k)
   rw [Nat.mod_eq_of_lt hn, Nat.mod_eq_of_lt hm] at hc
   exact hc
 
+
+/-- Terras fact (A): a descent `T^k(n) < n` forces `3^{S_k(n)} < 2^k`. -/
+theorem stopping_coeff_lt (k n : Nat) (hn : 0 < n) (h : iterT k n < n) :
+    3 ^ oddCount k n < 2 ^ k := by
+  have hcert := affine_repr k n
+  have h1 : 2 ^ k * iterT k n < 2 ^ k * n :=
+    Nat.mul_lt_mul_of_pos_left h (Nat.pow_pos (by decide))
+  have h3 : 3 ^ oddCount k n * n < 2 ^ k * n := by omega
+  exact (Nat.mul_lt_mul_right hn).mp h3
+
+/-- A predecessor of a multiple of 3 is even, equals `2 m`, and is itself a multiple of 3. -/
+theorem pred_multiple_of_three (x m : Nat) (h : T x = m) (hm : m % 3 = 0) :
+    x % 2 = 0 ∧ x = 2 * m ∧ x % 3 = 0 := by
+  by_cases hx : x % 2 = 0
+  · rw [T_even hx] at h
+    refine ⟨hx, by omega, by omega⟩
+  · have hx1 : x % 2 = 1 := by omega
+    rw [T_odd hx1] at h
+    omega
+
+/-- Iterates commute with the first step: `T^{k+1}(n) = T^k(T n)`. -/
+theorem iterT_succ_left (k n : Nat) : iterT (k + 1) n = iterT k (T n) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [iterT] at ih ⊢
+    rw [ih]
+
+/-- If the first `k` iterates are all even, then `T^k(n) = n / 2^k`. -/
+theorem iterate_halve (k n : Nat) (h : ∀ j, j < k → iterT j n % 2 = 0) :
+    iterT k n = n / 2 ^ k := by
+  induction k generalizing n with
+  | zero => simp [iterT]
+  | succ k ih =>
+    have h0 : n % 2 = 0 := h 0 (by omega)
+    have hsub : ∀ j, j < k → iterT j (T n) % 2 = 0 := by
+      intro j hj
+      rw [← iterT_succ_left j n]
+      exact h (j + 1) (by omega)
+    rw [iterT_succ_left, ih (T n) hsub, T_even h0, Nat.div_div_eq_div_mul, Nat.pow_succ]
+    acn
+
+/-- No periodic orbit of the shortcut map contains a positive multiple of 3. -/
+theorem cycle_no_multiple_of_three (k n : Nat) (hk : 1 ≤ k) (hn : 0 < n)
+    (hcyc : iterT k n = n) (h3 : n % 3 = 0) : False := by
+  have key : ∀ i, i ≤ k →
+      iterT (k - i) n % 3 = 0 ∧ (1 ≤ i → iterT (k - i) n % 2 = 0) := by
+    intro i
+    induction i with
+    | zero =>
+      intro _
+      refine ⟨?_, ?_⟩
+      · have : k - 0 = k := by omega
+        rw [this, hcyc]; exact h3
+      · omega
+    | succ i ih =>
+      intro hi
+      obtain ⟨h3i, _⟩ := ih (by omega)
+      have hstep : iterT (k - i) n = T (iterT (k - (i + 1)) n) := by
+        have heq : k - i = (k - (i + 1)) + 1 := by omega
+        rw [heq]
+        rfl
+      have hp := pred_multiple_of_three _ _ hstep.symm h3i
+      refine ⟨hp.2.2, ?_⟩
+      intro _
+      exact hp.1
+  have hall : ∀ j, j < k → iterT j n % 2 = 0 := by
+    intro j hj
+    have := (key (k - j) (by omega)).2 (by omega)
+    have heq : k - (k - j) = j := by omega
+    rwa [heq] at this
+  have hhalve := iterate_halve k n hall
+  have hlt : n / 2 ^ k < n := by
+    apply Nat.div_lt_self hn
+    have : 2 ^ k ≥ 2 ^ 1 := Nat.pow_le_pow_right (by decide) hk
+    omega
+  omega
+
+#print axioms affine_repr
+#print axioms shift_clock
+#print axioms word_shift
+#print axioms word_eq_congr
+#print axioms word_injective
+#print axioms stopping_coeff_lt
+#print axioms cycle_no_multiple_of_three
