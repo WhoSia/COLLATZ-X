@@ -32,7 +32,7 @@ jobs:
           lake update
           lake exe cache get
           git -C .lake/packages/mathlib rev-parse HEAD
-          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean InverseWords.lean RecordFrontier.lean OptimalPrefix.lean CompetitorEnvelope.lean Return27.lean MixedLadder.lean RotationLocalization.lean Shadow17.lean Shadow17Transport.lean PairKernel.lean OffsetOne.lean FourierCompletion.lean TranslationWindow.lean lean-toolchain lake-manifest.json
+          sha256sum E45.lean BlockLattice.lean CycleClosure.lean VariableClock.lean InverseWords.lean RecordFrontier.lean OptimalPrefix.lean CompetitorEnvelope.lean Return27.lean MixedLadder.lean RotationLocalization.lean Shadow17.lean Shadow17Transport.lean PairKernel.lean OffsetOne.lean FourierCompletion.lean TranslationWindow.lean SignSensitive.lean lean-toolchain lake-manifest.json
           lake env lean E45.lean 2>&1 | tee /tmp/e45-lean.log
           lake env lean BlockLattice.lean 2>&1 | tee /tmp/block-lattice-lean.log
           lake build BlockLattice
@@ -52,7 +52,8 @@ jobs:
           lake env lean OffsetOne.lean 2>&1 | tee /tmp/offset-one-lean.log
           lake env lean FourierCompletion.lean 2>&1 | tee /tmp/fourier-completion-lean.log
           lake env lean TranslationWindow.lean 2>&1 | tee /tmp/translation-window-lean.log
-          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log /tmp/inverse-words-lean.log /tmp/record-frontier-lean.log /tmp/optimal-prefix-lean.log /tmp/competitor-envelope-lean.log /tmp/return27-lean.log /tmp/mixed-ladder-lean.log /tmp/rotation-localization-lean.log /tmp/shadow17-lean.log /tmp/shadow17-transport-lean.log /tmp/pair-kernel-lean.log /tmp/offset-one-lean.log /tmp/fourier-completion-lean.log /tmp/translation-window-lean.log; then exit 1; fi
+          lake env lean SignSensitive.lean 2>&1 | tee /tmp/sign-sensitive-lean.log
+          if grep -Eq 'sorryAx|declaration uses.*sorry' /tmp/e45-lean.log /tmp/block-lattice-lean.log /tmp/cycle-closure-lean.log /tmp/variable-clock-lean.log /tmp/inverse-words-lean.log /tmp/record-frontier-lean.log /tmp/optimal-prefix-lean.log /tmp/competitor-envelope-lean.log /tmp/return27-lean.log /tmp/mixed-ladder-lean.log /tmp/rotation-localization-lean.log /tmp/shadow17-lean.log /tmp/shadow17-transport-lean.log /tmp/pair-kernel-lean.log /tmp/offset-one-lean.log /tmp/fourier-completion-lean.log /tmp/translation-window-lean.log /tmp/sign-sensitive-lean.log; then exit 1; fi
   rust:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -87,3 +88,8 @@ jobs:
           /tmp/ss 24 | tee /tmp/ss.log
           grep -q '^24 286581 286581.000 1.0000$' /tmp/ss.log
           grep -q '^t=24 maxsigma=287$' /tmp/ss.log
+          sha256sum five_seven_sign/main.rs five_seven_sign/orbit.rs five_seven_sign/merge.rs five_seven_sign/selftest.rs
+          rustc --edition=2021 -O five_seven_sign/main.rs -o /tmp/fss
+          /tmp/fss --self-test
+          /tmp/fss -1 10000 1 1000 | tee /tmp/fss.log
+          grep -q '^CENSUS e=-1 N=10000 units=3333 r1=1075 r5=1108 r7=1081 r57=371 cex=224 c5=85 c17=139 unres=0 sum=1214072 first=31 other=0$' /tmp/fss.log
