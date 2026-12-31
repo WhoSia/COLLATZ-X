@@ -377,7 +377,7 @@
     {
       "id": "ROT_LOCALIZATION",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "PROVED (unrefereed derivation)",
       "scope": "If D|B(w), every shift h has D <= |strip(B(rot_(m+h)w)-B(rot_m w))| <= sigma_h 3^d 2^sigma_h (sigma_h = n minus the longest agreement run). Generalizes E77; variant of the classical periodic-factor bound; necessary condition only.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -386,7 +386,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_K2",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "CONDITIONAL",
       "scope": "Christoffel conjugates with at most two disjoint adjacent transpositions are not nontrivial positive integer cycle words, for all n: n>=276 via cited Ellison 1971 Thm 3; n<=275 by exhaustive exact Rust check (43513862 words, only the trivial n=2 hits), no E49 premise. k=3 by this route not proved.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only. 2026-12-23: RUST/near_christoffel_exhaustive.rs (SHA-256 02bf83a6...) local rustc 1.97.0, hits=3 (trivial n=2 only); per-n counts and residue XOR folds match the Python enumeration for n<=30; pinned 1.85.1 CI replay added. Pinned rustc 1.85.1 replay passed in Actions run 51109954849, Rust job 157827372621.",
@@ -397,7 +397,7 @@
     {
       "id": "AGREEMENT_RUN_BOUND",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "CONDITIONAL",
       "scope": "Given E49: every shift has longest agreement run g_h <= log2 M + 1.585 d + 4, so s(h) >= n/(g_h+1); with log2 m=O(log n) and d=O(log n) this would give s(h) >= n/O(log n). No cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rotation_localization.py 379886 exact checks, 0 failures, positive controls on real 3x+q cycles and E78 rational control; self-review only.",
@@ -408,7 +408,7 @@
     {
       "id": "NEAR_CHRISTOFFEL_GROWING",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "CONDITIONAL",
       "scope": "Under Rhin's effective bound (premise R, cited via Simons-de Weger Lemma 12): every shift of a nontrivial positive cycle word has agreement run g_h <= 14.3 log2 n + 1.585 d + 10.28, and a Christoffel conjugate with k disjoint transpositions is excluded once (2k+1)(14.3 log2 n + 17.04) < n (k up to about n/(29 log2 n)). Restricted class; no unrestricted cycle excluded.",
       "review": "Claude derivation 2026-12-23; PYTHON/rhin_localization_threshold.py 8027 checks, 0 failures (premise consistency n<=4000, arc step and direct exclusions at n=601,1009,2003, negative control); self-review only.",
@@ -429,7 +429,7 @@
     {
       "id": "BOUNDED_DISC_SHORT_RUN_BARRIER",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "PROVED (unrefereed derivation)",
       "scope": "For n>=170 and n/2<=u<n log_3 2 there are primitive words of slope u/n with cyclic discrepancy d<2 and g_h<6 log2 n+12 at every shift (random swaps of the isolated 10 pairs of the Christoffel word, union bound). They pass the premise-R agreement-run test, so Lemma A, Corollary C and Rhin cannot exclude bounded-discrepancy words. About the criterion only; no cycle excluded or constructed. The comparison with premise R is informational; the construction itself is unconditional.",
       "review": "Claude derivation 2026-12-23; PYTHON/bounded_discrepancy_short_runs.py 49 exact checks, 0 failures, two negative controls; RUST/bounded_discrepancy_short_runs.rs independent byte-scan replay (local rustc 1.97.0) matches all six cases; self-review only.",
@@ -440,7 +440,7 @@
     {
       "id": "BOUNDED_DISC_SCALE_PINNING",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "PROVED (unrefereed derivation)",
       "scope": "Pinning, corrected 2026-12-27 (E99): every positive real-map cycle (x -> (3x+1)/2 on bit 1, x -> x/2 on bit 0) with parity word w of discrepancy d has u ln(1+1/(3M)) <= Lambda <= u/(3m) and log2(M/m) <= d log2 3 + 2 Lambda/ln 2 (M/m <= 3^d e^{2 Lambda}). The earlier integer-free form M/m <= 2*3^d is REFUTED on rational cycles (w=0001: cycle (8,4,2,1)/13, M/m=8 > 2*3^(3/4)=4.559; 56,318 of 112,892 words n<=16 violate it). On integer cycles E49 (m>2^71) gives 2 Lambda/ln 2 <= 1 for u <= 3*2^71 ln 2/2, recovering log2(M/m) <= d log2 3 + 1. The upper bound m <= u/(3 Lambda) is valid for all real cycles, so integer-free upper bounds on m still cannot separate integer cycles; the distinctness lower bound bites only for d<1.214 with K <= 2*3^d. Barrier for the bound-m-above test; no cycle excluded.",
       "review": "Claude derivation 2026-12-23; corrected 2026-12-27 by the pre-registered gate PINNING-SCOPE. PYTHON/pinning_scope_check.py (SHA-256 32c4d2411711458e4f92923dfbe708939d84a2225e3f693346a8f9e8a432edd2): E1 witness 0001, E2/E3 exact census n<=16 (112,892 words, 56,318 violations, 0 corrected failures), E4 integer scope, E5 q-control, E6 negatives, all pass; receipt EVIDENCE/pinning_scope_2026-12-27.txt; earlier PYTHON/bounded_discrepancy_scale_pinning.py 202 checks remain valid for m <= u/(3 Lambda) and the weakened S2 factor. Self-review only.",
@@ -759,10 +759,10 @@
     {
       "id": "NEAR_CHRISTOFFEL_K3",
       "path": "RESEARCH/ROTATION_LOCALIZATION.md",
-      "blob": "58a3cccaeb522c9efaa5d80f3bd61815c1ce26e4",
+      "blob": "424dfebab9b283f53f6261da53ce149d4b7fc52d",
       "status": "CONDITIONAL",
       "scope": "Christoffel conjugates with at most three disjoint adjacent transpositions are not nontrivial positive integer cycle words for any n: n<=299 by exhaustive Rust (4208162704 words, only trivial n=2 hits), 300<=n<=300000 by an exact fixed-point test (no Diophantine input), n>300000 by LMN 1995 Cor. 2 as quoted from a secondary source (original not held, [UNVERIFIED]). Ellison and Rhin are not used. Restricted class; no unrestricted cycle excluded.",
-      "review": "Claude only; exact test self-checked against big integers (n<=500, k=1..8, mutant differs); Python oracle matches Rust for n<=60; Pickle 2027-01-01 independent Python range check matches Rust per-n XOR rows for n=61..149 (89/89 rows, hits 0), so Python agreement now covers n<=149 while n=150..299 remain Rust-only; EVIDENCE/near_christoffel_k3_2026-12-31.txt, EVIDENCE/near_christoffel_k3_range_2027-01-01.txt.",
+      "review": "Claude only; exact test self-checked against big integers (n<=500, k=1..8, mutant differs); Python oracle matches Rust for n<=60; Pickle 2027-01-01 independent Python range check matches Rust per-n XOR rows for n=61..149 (89/89 rows, hits 0) and Pickle 2027-01-01 second range run for n=150..299 (150/150 rows exact, 4,080,505,639 words, hits 0; Rust optional 4th argument NMIN used for subranges), so Python agreement now covers n<=299; EVIDENCE/near_christoffel_k3_2026-12-31.txt, EVIDENCE/near_christoffel_k3_range_2027-01-01.txt, EVIDENCE/near_christoffel_k3_range_150_299_2027-01-01.txt.",
       "depends": [
         "ROT_LOCALIZATION"
       ]
