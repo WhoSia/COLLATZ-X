@@ -1,0 +1,12 @@
+# k=3 near-Christoffel independent range receipt, 2027-01-01 (finite computation, not a proof)
+Rust source unchanged: RUST/near_christoffel_exhaustive.rs sha256 df183e5696412a6b... (rustc 1.85.1, --edition=2021 -O)
+command: near_christoffel_exhaustive 149 149 3   (XORMAX=149, KMAX=3; 37 s local)
+rust tail: XOR n=149 words=7046790 fold=f0bc7fe149c5eca5
+rust summary: n<=149 words=127657065 incremental_pairs=3624686 hits=3
+rust HIT lines: 3, all n=2 u=1 (k=0, k=1 i=0, k=1 i=1), the trivial cycle
+Python: PYTHON/near_christoffel_k3_range_check.py sha256 6f2315d3cf19d353..., --self-test PASS (fast deltas equal direct B(w) for n=2..12)
+command: python3 -I PYTHON/near_christoffel_k3_range_check.py 61 149   (29 s local; hits_in_range=0)
+diff against Rust per-n XOR rows n=61..149: EXACT, 89/89 rows (words and fold identical), diff empty
+extension check n=2..60: EXACT, 59/59 rows (hits_in_range=3, the n=2 hits)
+registered core range n=61..120 is inside this exact block; it also covers the cutoff BAD n>100 = 101,110,111,116,119,149
+NOT covered: n=150..299 remain Rust-only from E108 (4208162704 words up to 299, hits=3); no independent Python replay there.
