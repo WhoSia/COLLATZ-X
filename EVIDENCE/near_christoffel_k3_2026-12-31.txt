@@ -1,0 +1,27 @@
+# k=3 near-Christoffel receipt, 2026-12-31 (finite computations + one cited bound; not a proof of any universal claim)
+rustc: rustc 1.97.0 (2d8144b78 2026-07-07) (pinned 1.85.1 not installable here); build: rustc --edition=2021 -O RUST/near_christoffel_exhaustive.rs
+sha256 near_christoffel_exhaustive.rs: df183e5696412a6b
+default mode unchanged: nce 275 30 -> n<=275 words=43513862 incremental_pairs=42551454 hits=3
+k=3 command: nce 299 30 3 (4m53s): n<=299 words=4208162704 incremental_pairs=59698536 hits=3
+k=3 HIT lines: 3 (all n=2 u=1, the trivial cycle)
+oracle: PYTHON/near_christoffel_k3_oracle.py 60 == Rust per-n XOR rows n<=60 (diff empty); Rust n=61..299 NOT independently replicated
+sha256 near_christoffel_k3_cutoff.py: 0246efee644cc7b9
+command: python3 -I PYTHON/near_christoffel_k3_cutoff.py 300000 (
+2m36s)
+---- cutoff output (k>=4 bad lists truncated) ----
+SELFCHECK PASS na=500 (exact BAD subset of fixed-point BAD for k=1..8; mutant differs)
+NA=300000 P=65536 Lbits=65536
+k=1 bad_n=40 max_bad=46 bad_above_100=[] lmn_tail_from_NA=True
+k=2 bad_n=72 max_bad=78 bad_above_100=[] lmn_tail_from_NA=True
+k=3 bad_n=105 max_bad=149 bad_above_100=[101, 110, 111, 116, 119, 149] lmn_tail_from_NA=True
+k=4 bad_n=142 max_bad=176 bad_above_100=[101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+k=5 bad_n=175 max_bad=233 bad_above_100=[101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+k=6 bad_n=209 max_bad=241 bad_above_100=[101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+k=7 bad_n=250 max_bad=317 bad_above_100=[101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+k=8 bad_n=286 max_bad=401 bad_above_100=[101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126,
+THRESH k=1 last_failing_n: ellison=69 rhin_R=425 lmn=51111 lmn_margin_bits_at_NA+1=82961
+THRESH k=2 last_failing_n: ellison=275 rhin_R=770 lmn=85190 lmn_margin_bits_at_NA+1=42961
+THRESH k=3 last_failing_n: ellison=599999 rhin_R=1135 lmn=119266 lmn_margin_bits_at_NA+1=25818
+THRESH k=4 last_failing_n: ellison=599999 rhin_R=1512 lmn=153351 lmn_margin_bits_at_NA+1=16294
+THRESH k=5 last_failing_n: ellison=599999 rhin_R=1900 lmn=187429 lmn_margin_bits_at_NA+1=10233
+THRESH k=6 last_failing_n: ellison=599999 rhin_R=2297 lmn=221507 lmn_margin_bits_at_NA+1=6037
