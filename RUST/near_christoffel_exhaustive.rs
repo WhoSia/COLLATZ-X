@@ -10,7 +10,7 @@
 // x >= 1 gives 2^n = 3^u prod(1+1/(3x)) <= 4^u), so smaller u cannot occur.
 // All arithmetic is modulo D with 320-bit fixed limbs; only add, subtract, compare and
 // double-and-add multiplication are used. Independent of PYTHON/rotation_localization.py.
-// Usage: near_christoffel_exhaustive [NMAX] [XORMAX]; XORMAX prints per-n XOR folds of the
+// Usage: near_christoffel_exhaustive [NMAX] [XORMAX] [KMAX=2|3]; XORMAX prints per-n XOR folds of the
 // low 64 bits of B mod D over all enumerated words, for cross-checking with Python.
 
 const L: usize = 5;
@@ -73,7 +73,8 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let nmax: usize = args.get(1).map(|s| s.parse().unwrap()).unwrap_or(275);
     let xormax: usize = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(30);
-    assert!(nmax < 300);
+    let kmax: usize = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(2); // 2 (default) or 3
+    assert!(nmax < 300 && (kmax == 2 || kmax == 3));
     let (mut words, mut hits, mut pairs_tested) = (0u64, 0u64, 0u64);
     for n in 2..=nmax {
         let two_n = pow2(n);
@@ -116,6 +117,14 @@ fn main() {
                     let wij = if i + 1 < n && j + 1 < n { pairs_tested += 1; add_mod(&wi, &term[j], &d) } else {
                         let mut w = c.clone(); transpose(&mut w, i); transpose(&mut w, j); b_mod(&w, &p3, &d) };
                     record(&wij, &format!("k=2 i={} j={}", i, j), &mut xor_n, &mut words_n);
+                    if kmax < 3 { continue; }
+                    for &l in &pos[ai + 1..] {
+                        if l <= j || cyc(i, l) < 2 || cyc(j, l) < 2 { continue; }
+                        let wijl = if i + 1 < n && j + 1 < n && l + 1 < n { add_mod(&wij, &term[l], &d) } else {
+                            let mut w = c.clone(); transpose(&mut w, i); transpose(&mut w, j); transpose(&mut w, l);
+                            b_mod(&w, &p3, &d) };
+                        record(&wijl, &format!("k=3 i={} j={} l={}", i, j, l), &mut xor_n, &mut words_n);
+                    }
                 }
             }
         }
