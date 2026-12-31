@@ -1,0 +1,13 @@
+# E108 Lean receipt, 2026-12-31 (kernel check of finite facts; not a proof about all q)
+toolchain: Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+command: lean LEAN/SignSensitive.lean   (core only, no Mathlib)
+sha256 SignSensitive.lean: 884bca87172acc7b
+sorry/admit occurrences in file: 0
+---- output ----
+'not_reach_31' depends on axioms: [propext, Quot.sound]
+'reach_155' does not depend on any axioms
+'reach_217' does not depend on any axioms
+'neg31_plus_one' depends on axioms: [propext, Quot.sound]
+'T_sign' depends on axioms: [propext, Quot.sound]
+checked: T_sign, iter_sign (sign dictionary), C17/C5 closed finite sets, not_reach_34/5/31, reach_155 (12 steps), reach_217 (22 steps), cycles_disjoint, neg31_plus_one
+not checked: unit-minimality of 31 below 31 (Rust/Python only), any density claim, any statement for all q
