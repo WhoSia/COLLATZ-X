@@ -1,0 +1,57 @@
+[package]
+name = "collatz-x-rust"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+# Each existing standalone verification program is a binary target with its
+# source kept at the RUST/ root, so the rustc invocations in CI and README
+# keep working unchanged. Standard library only: no external dependencies.
+autobins = false
+
+[dependencies]
+
+[[bin]]
+name = "bounded_discrepancy_short_runs"
+path = "bounded_discrepancy_short_runs.rs"
+
+[[bin]]
+name = "cycle_band_census"
+path = "cycle_band_census.rs"
+
+[[bin]]
+name = "e45_independent"
+path = "e45_independent.rs"
+
+[[bin]]
+name = "five_seven_si_replay"
+path = "five_seven_si_replay.rs"
+
+[[bin]]
+name = "level_one_chain_dp"
+path = "level_one_chain_dp.rs"
+
+[[bin]]
+name = "near_christoffel_exhaustive"
+path = "near_christoffel_exhaustive.rs"
+
+[[bin]]
+name = "prefix_residue_clustering"
+path = "prefix_residue_clustering.rs"
+
+[[bin]]
+name = "shadow17"
+path = "shadow17.rs"
+
+[[bin]]
+name = "shadow17_excess"
+path = "shadow17_excess.rs"
+
+[[bin]]
+name = "shadow17_seven"
+path = "shadow17_seven.rs"
+
+[[bin]]
+name = "stopping_survivors"
+path = "stopping_survivors.rs"
