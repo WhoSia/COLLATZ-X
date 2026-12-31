@@ -1,0 +1,26 @@
+# five_seven_sign_oracle.py first run, 2026-12-31 (E108), about 3 min, Python 3.13.18
+# source SHA-256 a63d55e71bb6b91f47f31d82d649c9403887b88bf5541c956e6a6b1c410a1301; git blob 618b209d12dcc99f3be5f1d3c1bd73ebef9044d2
+# command: python3 -I PYTHON/five_seven_sign_oracle.py -1 100 -1 1000 -1 10000 1 100 1 1000 1 10000 -1 100000
+SIGN_DICTIONARY bound=10000 iters=200 True
+CENSUS e=-1 N=100 units=33 cex=1 c5=0 c17=1 unres=0 sum=31 first=31
+MERGE e=-1 N=100 group=cex n=1 m_gt1=1 balanced=0 m_lt_q=0
+MERGE e=-1 N=100 group=ctl n=13 m_gt1=4 balanced=0 m_lt_q=3
+CENSUS e=-1 N=1000 units=333 cex=17 c5=6 c17=11 unres=0 sum=9669 first=31
+MERGE e=-1 N=1000 group=cex n=17 m_gt1=17 balanced=0 m_lt_q=16
+MERGE e=-1 N=1000 group=ctl n=107 m_gt1=47 balanced=0 m_lt_q=45
+CENSUS e=-1 N=10000 units=3333 cex=224 c5=85 c17=139 unres=0 sum=1214072 first=31
+MERGE e=-1 N=10000 group=cex n=224 m_gt1=224 balanced=0 m_lt_q=223
+MERGE e=-1 N=10000 group=ctl n=1075 m_gt1=360 balanced=0 m_lt_q=356
+CENSUS e=1 N=100 units=33 cex=0 c5=0 c17=0 unres=0 sum=0 first=0
+MERGE e=1 N=100 group=cex n=0 m_gt1=0 balanced=0 m_lt_q=0
+MERGE e=1 N=100 group=ctl n=33 m_gt1=33 balanced=0 m_lt_q=14
+CENSUS e=1 N=1000 units=333 cex=0 c5=0 c17=0 unres=0 sum=0 first=0
+MERGE e=1 N=1000 group=cex n=0 m_gt1=0 balanced=0 m_lt_q=0
+MERGE e=1 N=1000 group=ctl n=333 m_gt1=333 balanced=0 m_lt_q=285
+CENSUS e=1 N=10000 units=3333 cex=0 c5=0 c17=0 unres=0 sum=0 first=0
+MERGE e=1 N=10000 group=cex n=0 m_gt1=0 balanced=0 m_lt_q=0
+MERGE e=1 N=10000 group=ctl n=3333 m_gt1=3333 balanced=0 m_lt_q=3284
+CENSUS e=-1 N=100000 units=33333 cex=2291 c5=985 c17=1306 unres=0 sum=115241777 first=31
+MERGE e=-1 N=100000 group=cex n=2291 m_gt1=2291 balanced=0 m_lt_q=2290
+MERGE e=-1 N=100000 group=ctl n=11081 m_gt1=3654 balanced=0 m_lt_q=3650
+# disclosure: the same command before the self-test cap fix (cap 5 -> 3) printed identical output.
