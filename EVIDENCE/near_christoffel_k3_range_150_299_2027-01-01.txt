@@ -1,0 +1,35 @@
+# k=3 near-Christoffel independent cross-check n=150..299, 2027-01-01 (finite computation, not a proof)
+Closes the range left Rust-only by EVIDENCE/near_christoffel_k3_2026-12-31.txt and EVIDENCE/near_christoffel_k3_range_2027-01-01.txt.
+
+Sources:
+- RUST/near_christoffel_exhaustive.rs sha256 86bed9a430f7731987c199c6de773ec70323d64fedfa5edfe2c74d019ff0dd60
+  (E108 file df183e56... plus an optional 4th argument NMIN, default 2; NMIN>2 runs n=NMIN..=NMAX and prints "n=A..=B words=... incremental_pairs=... hits=...").
+- PYTHON/near_christoffel_k3_range_check.py sha256 6f2315d3cf19d3535ab34411a5a4ac1ea7983c55870f6b98dde0fd1fafd92074 (unchanged); --self-test PASS.
+Toolchain: rustc 1.85.1 pinned (rust-toolchain.toml), python3 3.12.16. No cc on this host: compiled with
+rustc +1.85.1 --edition=2021 -O --target x86_64-unknown-linux-musl -C linker=rust-lld (static-pie binary).
+cargo test --offline --target x86_64-unknown-linux-musl: all crate test binaries ok (0 unit tests in each bin).
+NMIN patch regression: default mode `nce 12 12 3` output byte-identical to the pre-patch binary (diff empty);
+`nce 12 12 3 5` rows equal the n=5..12 slice of the n<=12 run (words 316 = 319 - 3); CI default command
+`nce 275 30` prints `n<=275 words=43513862 incremental_pairs=42551454 hits=3` and 3 HIT n=2 u=1 lines.
+
+Runs (shell cap 300 s per command, so 7 ranges; two processes at a time on 4 cores, elapsed includes contention):
+range      n   words          rust_s  py_s   rows_exact  hits(rust/py)
+150-211   62     604,026,224  154.9   139.9      62/62       0/0
+212-239   28     638,068,346  171.0   151.5      28/28       0/0
+240-257   18     603,008,379  177.0   144.3      18/18       0/0
+258-271   14     606,699,641  166.0   147.4      14/14       0/0
+272-283   12     626,168,417  183.1   160.5      12/12       0/0
+284-293   10     612,487,803  190.7   154.4      10/10       0/0
+294-299    6     390,046,829  121.7    99.6       6/6       0/0
+TOTAL    150   4,080,505,639 1164.4   997.6     150/150      0/0
+
+Comparison: all 150 per-n XOR rows (words and low-64-bit fold) identical Rust vs Python, diff empty.
+Words check: 4,080,505,639 = E108 total 4,208,162,704 - n<=149 127,657,065; equals an independent
+combinatorial count of k<=3 disjoint cyclic-distance>=2 transposition subsets. Python hits_in_range=0 in
+all 7 logs; Rust printed no HIT line in 150..299. Only hits for n<=299 remain the 3 trivial n=2 lines.
+Per-n listing sha256 (lines "n words fold" for n=150..299): 0273f96dda5cb826830bfde4134d7dd002b7098ffb2656aaf36408bf01d4cab6
+Sample rows: n=150 1897830 e7fb92a8370cc22e; n=200 8879526 a95daf347ca67895; n=299 100339777 8931d9c7fc93c26c.
+Memory (VmHWM, 0.5 s poll): Python peak 9,648-9,752 kB (max 9,752 kB); Rust peak 388-1,756 kB (min 388 kB).
+Logs: work/q323_collatzx_k3_150_299_20270101/logs/ (private workspace, not in repo).
+Not covered: n>=300 is the fixed-point test plus LMN 1995 route (EVIDENCE/near_christoffel_k3_2026-12-31.txt);
+no proof is claimed and k>=4 is not done.
