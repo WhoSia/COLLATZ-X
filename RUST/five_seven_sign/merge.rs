@@ -28,8 +28,8 @@ pub fn report(e: i128, n: i128, name: &str, grp: &[i128]) {
     let ms: Vec<(Merge, i128)> = grp.iter().map(|&q| (merge(q, e), q)).collect();
     let cnt = |f: &dyn Fn(&Merge, i128) -> bool| ms.iter().filter(|(m, q)| f(m, *q)).count();
     println!("MERGE e={e} N={n} group={name} n={} m_gt1={} m_np2={} balanced={} m_lt_q={}", ms.len(),
-        cnt(&|m, _| m.m.map_or(false, |v| v != 1)), cnt(&|m, _| m.m.map_or(false, |v| !pow2(v))),
-        cnt(&|m, _| m.balanced), cnt(&|m, q| m.m.map_or(false, |v| v < q)));
+        cnt(&|m, _| m.m.is_some_and(|v| v != 1)), cnt(&|m, _| m.m.is_some_and(|v| !pow2(v))),
+        cnt(&|m, _| m.balanced), cnt(&|m, q| m.m.is_some_and(|v| v < q)));
     if name == "cex" && !grp.is_empty() {
         let (mut g5, mut g7, mut top) = (BTreeMap::new(), BTreeMap::new(), BTreeMap::new());
         for (m, q) in &ms {
