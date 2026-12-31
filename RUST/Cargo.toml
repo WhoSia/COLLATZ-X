@@ -29,6 +29,10 @@ name = "fourier_threshold_check"
 path = "fourier_threshold_check/main.rs"
 
 [[bin]]
+name = "five_seven_gate"
+path = "five_seven_gate/main.rs"
+
+[[bin]]
 name = "five_seven_si_replay"
 path = "five_seven_si_replay.rs"
 
