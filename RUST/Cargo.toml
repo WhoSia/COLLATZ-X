@@ -33,6 +33,10 @@ name = "five_seven_si_replay"
 path = "five_seven_si_replay.rs"
 
 [[bin]]
+name = "five_seven_sign"
+path = "five_seven_sign/main.rs"
+
+[[bin]]
 name = "level_one_chain_dp"
 path = "level_one_chain_dp.rs"
 
