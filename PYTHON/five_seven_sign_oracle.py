@@ -27,10 +27,12 @@ def label(n, e):
 
 
 def orbit(n, e):
-    out = [n]
-    while n != 1 and len(out) < CAP:
-        n = step(n, e)
+    """The orbit up to its first repeated value (ends at 1 in the 1-basin)."""
+    out, seen = [], set()
+    while n not in seen and len(out) < CAP:
+        seen.add(n)
         out.append(n)
+        n = step(n, e)
     return out
 
 
