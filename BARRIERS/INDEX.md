@@ -154,3 +154,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E106 — The running level-one estimate of Leen's Theorem 7.2 constant is still rising at h = 33, and the move-density lazy-walk ansatz fails](E106.md)
 
 - [E107 — The repair identity census is Leen's pair chain from (h, -1); identity coverage is blind to sign and misses most positive integers](E107.md)
+- [E108 — 3x-1 breaks the 5/7 implication at q = 31: a sign-sensitive control for FIVE_SEVEN_IMPLICATION](E108.md)
+
