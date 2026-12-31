@@ -18,7 +18,7 @@ For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` f
 - [BARRIERS/INDEX.md](BARRIERS/INDEX.md): permanent E01–E71 research/error notebook and subsequent entries.
 - THEORY/: lemmas and proof obligations.
 - PYTHON/: exact arithmetic experiments.
-- RUST/: independent computation and performance.
+- RUST/: independent computation and performance (independent cross-verification beside the preserved Python originals; `Cargo.toml` registers the binaries).
 - LEAN/: formal proofs (only accepted after checking).
 - EVIDENCE/: reproducible results; RESEARCH/: research decisions; LITERATURE/: citations and provenance.
 
