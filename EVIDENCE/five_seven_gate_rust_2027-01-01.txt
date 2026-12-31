@@ -1,0 +1,77 @@
+# E109 gate census receipt, 2027-01-01 (finite computation, not a proof)
+build: rustc 1.85.1 (4eb161250 2025-03-15), --edition=2021 -O (local target x86_64-unknown-linux-musl -C linker=rust-lld; no cc in container); CI compiles the same source with 1.85.1
+source sha256 (16 hex): main e589fda64332897a orbit bc9850d543ea9198 row 5124e8e61cbe4c4e stats f0ab7ea05a583226 selftest 3ed4089ed0b203dc table ab2025605981758d oracle d6e9a20057ceeaf4
+self-test: five_seven_gate --self-test -> SELF-TEST PASS; python3 -I PYTHON/five_seven_gate_oracle.py --self-test -> SELF-TEST PASS
+oracle diff: CENSUS/GATE/GATES/TOP/EXTREME rows identical (diff empty) at N=100, 1000, 10000, 100000 for e=+1 and e=-1
+E108 overlap: MERGE e=1 group=ctl rows reproduced (n/m_gt1/m_np2/m_lt_q: 33/33/30/14, 333/333/300/285, 3333/3333/2934/3284, 333333/333333/294059/333284); e=-1 CENSUS and GATES/TOPMERGE top-5 rows of EVIDENCE/five_seven_sign_rust_2026-12-31.txt reproduced at N=100..10^6
+T3 identity m_pow2 + g5eqg7 = rows holds in every row below (e.g. 10^8: 3976862+29356471=33333333; e=-1 10^7: 117961+119619=237580)
+negative controls: e=-1 N=100 cex=1 (q=31), e=+1 N=100 cex=0; bad E/N rejected; WITNESS and CYCLE rows identical at every N for e=-1 (shown once)
+command: five_seven_gate 1 100 1 1000 1 10000 1 100000 1 1000000 -1 100 -1 1000 -1 10000 -1 100000 -1 1000000
+---- registered output ----
+SIGN_DICTIONARY bound=10000 iters=200 true
+NEG_WITNESS e=1 q=-31 reach_minus1=false reach_-155=true reach_-217=true
+CENSUS e=1 N=100 units=33 r1=33 r5=33 r7=33 r57=33 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=100 group=all rows=33 m_in1=33 m_pow2=3 m_on_q=21 g5eqg7=30 m_lt_q=14 m_gt1=33
+GATES e=1 N=100 5q=8:31,128:2 7q=8:32,128:1 gm=8:33
+TOP e=1 N=100 20:15,92:5,8:3,5:1,47:1,175:1,205:1,325:1,344:1,395:1
+EXTREME e=1 N=100 maxm=1154:91 maxratio=1154:91 maxsum=103:47:75:28:20 maxlen=76:97
+CYCLE e=1 least=1 n=2 u=1 D=1
+CENSUS e=1 N=1000 units=333 r1=333 r5=333 r7=333 r57=333 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=1000 group=all rows=333 m_in1=333 m_pow2=33 m_on_q=235 g5eqg7=300 m_lt_q=285 m_gt1=333
+GATES e=1 N=1000 5q=8:308,512:17,128:8 7q=8:317,512:11,128:5 gm=8:329,512:4
+TOP e=1 N=1000 20:153,8:33,11:24,92:14,911:12,29:7,182:6,26:5,47:5,137:5
+EXTREME e=1 N=1000 maxm=2429:347 maxratio=1154:91 maxsum=200:821:95:105:20 maxlen=114:871
+CENSUS e=1 N=10000 units=3333 r1=3333 r5=3333 r7=3333 r57=3333 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=10000 group=all rows=3333 m_in1=3333 m_pow2=399 m_on_q=2271 g5eqg7=2934 m_lt_q=3284 m_gt1=3333
+GATES e=1 N=10000 5q=8:3116,512:130,128:83,32768:3,8192:1 7q=8:3120,512:139,128:72,32768:2 gm=8:3311,128:13,512:9
+TOP e=1 N=10000 20:1431,8:386,11:326,182:111,92:75,26:61,35:61,47:58,29:50,38:49
+EXTREME e=1 N=10000 maxm=8930:8345 maxratio=1154:91 maxsum=278:8159:130:148:20 maxlen=165:9257
+CENSUS e=1 N=100000 units=33333 r1=33333 r5=33333 r7=33333 r57=33333 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=100000 group=all rows=33333 m_in1=33333 m_pow2=3837 m_on_q=22473 g5eqg7=29496 m_lt_q=33284 m_gt1=33333
+GATES e=1 N=100000 5q=8:31269,512:1293,128:747,32768:18,8192:5,524288:1 7q=8:31301,512:1243,128:771,32768:13,8192:4,524288:1 gm=8:33154,128:99,512:80
+TOP e=1 N=100000 20:14599,8:3738,11:3325,182:1088,92:631,29:576,47:575,911:567,35:564,17:528
+EXTREME e=1 N=100000 maxm=14762:16133 maxratio=1154:91 maxsum=351:93823:84:267:8 maxlen=214:78791
+CENSUS e=1 N=1000000 units=333333 r1=333333 r5=333333 r7=333333 r57=333333 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=1000000 group=all rows=333333 m_in1=333333 m_pow2=39274 m_on_q=225385 g5eqg7=294059 m_lt_q=333284 m_gt1=333333
+GATES e=1 N=1000000 5q=8:312726,512:12515,128:7898,32768:152,8192:30,524288:11,2097152:1 7q=8:312668,512:12482,128:7983,32768:160,8192:33,524288:7 gm=8:331911,128:865,512:557
+TOP e=1 N=1000000 20:145366,8:38428,11:33285,182:10595,29:6712,911:6081,92:6027,47:5676,35:5429,17:5137
+EXTREME e=1 N=1000000 maxm=239426:807151 maxratio=1154:91 maxsum=512:949897:102:410:20 maxlen=330:837799
+CENSUS e=-1 N=100 units=33 r1=13 r5=13 r7=9 r57=1 cex=1 c5=0 c17=1 unres=0
+GATE e=-1 N=100 group=cex rows=1 m_in1=1 m_pow2=0 m_on_q=0 g5eqg7=1 m_lt_q=0 m_gt1=1
+GATES e=-1 N=100 5q=64:1 7q=64:1 gm=64:1
+TOP e=-1 N=100 43:1
+EXTREME e=-1 N=100 maxm=43:31 maxratio=43:31 maxsum=20:31:5:15:43 maxlen=14:31
+WITNESS q=31 e=-1 m=43 i=5 j=15 g5=64 g7=64 gm=64 m_pow2=false m_on_q=false m_in1=true
+CYCLE e=-1 least=1 n=1 u=1 D=-1
+CYCLE e=-1 least=5 n=3 u=2 D=-1
+CYCLE e=-1 least=17 n=11 u=7 D=-139
+CENSUS e=-1 N=1000 units=333 r1=107 r5=110 r7=103 r57=34 cex=17 c5=6 c17=11 unres=0
+GATE e=-1 N=1000 group=cex rows=17 m_in1=17 m_pow2=7 m_on_q=0 g5eqg7=10 m_lt_q=16 m_gt1=17
+GATES e=-1 N=1000 5q=64:9,16:8 7q=16:9,64:8 gm=16:12,64:5
+TOP e=-1 N=1000 16:7,43:3,88:1,106:1,115:1,118:1,142:1,154:1,169:1
+EXTREME e=-1 N=1000 maxm=169:215 maxratio=43:31 maxsum=109:607:36:73:16 maxlen=63:457
+CENSUS e=-1 N=10000 units=3333 r1=1075 r5=1108 r7=1081 r57=371 cex=224 c5=85 c17=139 unres=0
+GATE e=-1 N=10000 group=cex rows=224 m_in1=224 m_pow2=93 m_on_q=0 g5eqg7=131 m_lt_q=223 m_gt1=224
+GATES e=-1 N=10000 5q=64:138,16:85,4096:1 7q=64:128,16:95,1024:1 gm=16:136,64:88
+TOP e=-1 N=10000 16:92,115:33,43:22,142:12,205:11,88:6,106:6,169:6,547:6,79:5
+EXTREME e=-1 N=10000 maxm=628:9431 maxratio=43:31 maxsum=200:6827:141:59:16 maxlen=143:6929
+CENSUS e=-1 N=100000 units=33333 r1=11081 r5=10893 r7=10852 r57=3497 cex=2291 c5=985 c17=1306 unres=0
+GATE e=-1 N=100000 group=cex rows=2291 m_in1=2291 m_pow2=1063 m_on_q=0 g5eqg7=1228 m_lt_q=2290 m_gt1=2291
+GATES e=-1 N=100000 5q=64:1420,16:835,1024:18,4096:14,65536:2,262144:2 7q=64:1345,16:919,1024:21,4096:3,262144:3 gm=16:1392,64:899
+TOP e=-1 N=100000 16:1030,115:373,43:143,88:85,142:78,97:71,547:60,154:49,79:45,106:43
+EXTREME e=-1 N=100000 maxm=1549:51635 maxratio=43:31 maxsum=284:82663:137:147:115 maxlen=211:85367
+CENSUS e=-1 N=1000000 units=333333 r1=108808 r5=109025 r7=109011 r57=34601 cex=23549 c5=10713 c17=12836 unres=0
+GATE e=-1 N=1000000 group=cex rows=23549 m_in1=23549 m_pow2=11414 m_on_q=0 g5eqg7=12135 m_lt_q=23548 m_gt1=23549
+GATES e=-1 N=1000000 5q=64:14575,16:8540,1024:335,4096:62,65536:26,262144:11 7q=64:13708,16:9534,1024:247,4096:35,65536:14,262144:11 gm=16:14551,64:8998
+TOP e=-1 N=1000000 16:11028,115:3749,43:1516,88:1033,142:695,79:557,97:555,547:537,154:510,64:386
+EXTREME e=-1 N=1000000 maxm=32623:823939 maxratio=43:31 maxsum=405:668779:184:221:16 maxlen=267:821495
+---- exploratory output (CENSUS/GATE/EXTREME) ----
+CENSUS e=1 N=10000000 units=3333333 r1=3333333 r5=3333333 r7=3333333 r57=3333333 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=10000000 group=all rows=3333333 m_in1=3333333 m_pow2=396711 m_on_q=2251403 g5eqg7=2936622 m_lt_q=3333284 m_gt1=3333333
+EXTREME e=1 N=10000000 maxm=239426:807151 maxratio=1154:91 maxsum=593:8960545:427:166:20 maxlen=430:8400511
+CENSUS e=1 N=100000000 units=33333333 r1=33333333 r5=33333333 r7=33333333 r57=33333333 cex=0 c5=0 c17=0 unres=0
+GATE e=1 N=100000000 group=all rows=33333333 m_in1=33333333 m_pow2=3976862 m_on_q=22512344 g5eqg7=29356471 m_lt_q=33333284 m_gt1=33333333
+EXTREME e=1 N=100000000 maxm=638468:22958923 maxratio=1154:91 maxsum=740:69037237:235:505:20 maxlen=592:95592191
+CENSUS e=-1 N=10000000 units=3333333 r1=1090696 r5=1090177 r7=1090277 r57=348002 cex=237580 c5=110795 c17=126785 unres=0
+GATE e=-1 N=10000000 group=cex rows=237580 m_in1=237580 m_pow2=117961 m_on_q=0 g5eqg7=119619 m_lt_q=237579 m_gt1=237580
+EXTREME e=-1 N=10000000 maxm=32623:823939 maxratio=43:31 maxsum=557:9750467:199:358:16 maxlen=380:9032407
