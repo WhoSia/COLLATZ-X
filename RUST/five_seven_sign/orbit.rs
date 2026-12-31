@@ -31,11 +31,15 @@ pub fn classify(n: i128, e: i128, cap: u64) -> Cl {
 /// Odd unit: odd and not divisible by 3 (the domain of FIVE_SEVEN_ADAPTIVE_COVER.md).
 pub fn is_unit(q: i128) -> bool { q > 0 && q % 2 == 1 && q % 3 != 0 }
 
+/// The orbit of n up to its first repeated value (so it ends at 1 in the 1-basin and covers one cycle
+/// elsewhere); None when the cap is exceeded or arithmetic overflows.
 pub fn orbit(n: i128, e: i128, cap: usize) -> Option<Vec<i128>> {
-    let mut v = vec![n];
-    while *v.last().unwrap() != 1 {
+    let mut seen = std::collections::HashSet::new();
+    let (mut v, mut x) = (Vec::new(), n);
+    while seen.insert(x) {
         if v.len() > cap { return None; }
-        v.push(step(*v.last().unwrap(), e)?);
+        v.push(x);
+        x = step(x, e)?;
     }
     Some(v)
 }
