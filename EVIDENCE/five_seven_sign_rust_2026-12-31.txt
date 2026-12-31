@@ -1,0 +1,49 @@
+# E108 Rust census receipt, 2026-12-31 (finite computation, not a proof)
+command: RUST/target/release/five_seven_sign -1 100 -1 1000 -1 10000 1 100 1 1000 1 10000 -1 100000 -1 1000000 1 1000000
+build: cargo build --release --locked --bin five_seven_sign; rustc 1.97.0 (2d8144b78 2026-07-07); pinned 1.85.1 NOT installable here (static.rust-lang.org refused)
+self-test: SELF-TEST PASS
+clippy: 0 warnings (cargo clippy --release --bin five_seven_sign)
+sha256 orbit.rs: d1a45eee43e7d2bc
+sha256 merge.rs: 140f59ecbe730c08
+sha256 main.rs: 635e9f77f8c1598d
+sha256 selftest.rs: 90f2778f2ba43a10
+oracle-diff: PYTHON/five_seven_sign_oracle_merge.py rows N<=10^4 (e=-1,+1) and e=-1 N=10^5 (CENSUS, MERGE, GATES, TOPMERGE) identical to Rust
+---- output ----
+SIGN_DICTIONARY bound=10000 iters=200 true
+CENSUS e=-1 N=100 units=33 r1=13 r5=13 r7=9 r57=1 cex=1 c5=0 c17=1 unres=0 sum=31 first=31 other=0
+MERGE e=-1 N=100 group=cex n=1 m_gt1=1 m_np2=1 balanced=0 m_lt_q=0
+GATES e=-1 N=100 5q=64:1 7q=64:1
+TOPMERGE e=-1 N=100 43:1
+MERGE e=-1 N=100 group=ctl n=13 m_gt1=4 m_np2=4 balanced=0 m_lt_q=3
+CENSUS e=-1 N=1000 units=333 r1=107 r5=110 r7=103 r57=34 cex=17 c5=6 c17=11 unres=0 sum=9669 first=31 other=0
+MERGE e=-1 N=1000 group=cex n=17 m_gt1=17 m_np2=10 balanced=0 m_lt_q=16
+GATES e=-1 N=1000 5q=16:8,64:9 7q=16:9,64:8
+TOPMERGE e=-1 N=1000 16:7,43:3,88:1,106:1,115:1
+MERGE e=-1 N=1000 group=ctl n=107 m_gt1=47 m_np2=37 balanced=0 m_lt_q=45
+CENSUS e=-1 N=10000 units=3333 r1=1075 r5=1108 r7=1081 r57=371 cex=224 c5=85 c17=139 unres=0 sum=1214072 first=31 other=0
+MERGE e=-1 N=10000 group=cex n=224 m_gt1=224 m_np2=131 balanced=0 m_lt_q=223
+GATES e=-1 N=10000 5q=16:85,64:138,4096:1 7q=16:95,64:128,1024:1
+TOPMERGE e=-1 N=10000 16:92,115:33,43:22,142:12,205:11
+MERGE e=-1 N=10000 group=ctl n=1075 m_gt1=360 m_np2=274 balanced=0 m_lt_q=356
+CENSUS e=1 N=100 units=33 r1=33 r5=33 r7=33 r57=33 cex=0 c5=0 c17=0 unres=0 sum=0 first=0 other=0
+MERGE e=1 N=100 group=cex n=0 m_gt1=0 m_np2=0 balanced=0 m_lt_q=0
+MERGE e=1 N=100 group=ctl n=33 m_gt1=33 m_np2=30 balanced=0 m_lt_q=14
+CENSUS e=1 N=1000 units=333 r1=333 r5=333 r7=333 r57=333 cex=0 c5=0 c17=0 unres=0 sum=0 first=0 other=0
+MERGE e=1 N=1000 group=cex n=0 m_gt1=0 m_np2=0 balanced=0 m_lt_q=0
+MERGE e=1 N=1000 group=ctl n=333 m_gt1=333 m_np2=300 balanced=0 m_lt_q=285
+CENSUS e=1 N=10000 units=3333 r1=3333 r5=3333 r7=3333 r57=3333 cex=0 c5=0 c17=0 unres=0 sum=0 first=0 other=0
+MERGE e=1 N=10000 group=cex n=0 m_gt1=0 m_np2=0 balanced=0 m_lt_q=0
+MERGE e=1 N=10000 group=ctl n=3333 m_gt1=3333 m_np2=2934 balanced=0 m_lt_q=3284
+CENSUS e=-1 N=100000 units=33333 r1=11081 r5=10893 r7=10852 r57=3497 cex=2291 c5=985 c17=1306 unres=0 sum=115241777 first=31 other=0
+MERGE e=-1 N=100000 group=cex n=2291 m_gt1=2291 m_np2=1228 balanced=0 m_lt_q=2290
+GATES e=-1 N=100000 5q=16:835,64:1420,1024:18,4096:14,65536:2,262144:2 7q=16:919,64:1345,1024:21,4096:3,262144:3
+TOPMERGE e=-1 N=100000 16:1030,115:373,43:143,88:85,142:78
+MERGE e=-1 N=100000 group=ctl n=11081 m_gt1=3654 m_np2=2999 balanced=0 m_lt_q=3650
+CENSUS e=-1 N=1000000 units=333333 r1=108808 r5=109025 r7=109011 r57=34601 cex=23549 c5=10713 c17=12836 unres=0 sum=11904636911 first=31 other=0
+MERGE e=-1 N=1000000 group=cex n=23549 m_gt1=23549 m_np2=12135 balanced=0 m_lt_q=23548
+GATES e=-1 N=1000000 5q=16:8540,64:14575,1024:335,4096:62,65536:26,262144:11 7q=16:9534,64:13708,1024:247,4096:35,65536:14,262144:11
+TOPMERGE e=-1 N=1000000 16:11028,115:3749,43:1516,88:1033,142:695
+MERGE e=-1 N=1000000 group=ctl n=108808 m_gt1=35849 m_np2=29915 balanced=0 m_lt_q=35845
+CENSUS e=1 N=1000000 units=333333 r1=333333 r5=333333 r7=333333 r57=333333 cex=0 c5=0 c17=0 unres=0 sum=0 first=0 other=0
+MERGE e=1 N=1000000 group=cex n=0 m_gt1=0 m_np2=0 balanced=0 m_lt_q=0
+MERGE e=1 N=1000000 group=ctl n=333333 m_gt1=333333 m_np2=294059 balanced=0 m_lt_q=333284
