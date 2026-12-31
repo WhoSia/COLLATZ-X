@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Independent oracle for E108 (written from the definitions; the Rust programs are not read).
-
-T_e(n) = n/2 (even), (3n+e)/2 (odd). R_e(n)=1 iff the orbit reaches 1. A counterexample for e is an
-odd unit q (odd, 3 does not divide q) with R(5q)=R(7q)=1 and R(q)=0. Classification by a plain
-step cap and known cycle tables (no cycle detection), so it shares no decision logic with Rust.
-Usage: five_seven_sign_oracle.py [--self-test] | [E N ...]   (E = -1 or 1; prints CENSUS and MERGE lines)
+"""Independent oracle for E108, written from the definitions (the Rust programs were not read).
+T_e(n)=n/2 (even), (3n+e)/2 (odd); R_e(n)=1 iff the orbit reaches 1. A counterexample is an odd unit q
+(odd, 3 does not divide q) with R(5q)=R(7q)=1, R(q)=0. Classes come from a step cap and known cycle
+tables (no cycle detection). Usage: --self-test | E N [E N ...]  (E = -1 or 1).
 """
 import sys
 
@@ -36,20 +34,6 @@ def orbit(n, e):
     return out
 
 
-def merge(q, e):
-    a, b = orbit(5 * q, e), orbit(7 * q, e)
-    pos = {}
-    for j, v in enumerate(b):
-        pos.setdefault(v, j)
-    for i, v in enumerate(a):
-        if v in pos:
-            j = pos[v]
-            oi = sum(x % 2 for x in a[:i])
-            oj = sum(x % 2 for x in b[:j])
-            return v, oi == oj
-    return None, False
-
-
 def units(n_max):
     return [q for q in range(1, n_max + 1, 2) if q % 3]
 
@@ -57,24 +41,20 @@ def units(n_max):
 def census(e, n_max):
     if n_max < 1:
         raise ValueError("N must be >= 1")
-    cex, ctl, unres = [], [], 0
+    cex, ctl, unres, r5, r7, r57 = [], [], 0, 0, 0, 0
     for q in units(n_max):
         lq, l5, l7 = label(q, e), label(5 * q, e), label(7 * q, e)
         unres += "U" in (lq, l5, l7)
+        r5, r7, r57 = r5 + (l5 == 1), r7 + (l7 == 1), r57 + (l5 == 1 and l7 == 1)
         if l5 == 1 and l7 == 1 and lq not in (1, "U"):
             cex.append((q, lq))
         elif lq == 1:
             ctl.append(q)
-    c5 = sum(1 for _, c in cex if c == 5)
-    c17 = sum(1 for _, c in cex if c == 17)
     lst = [q for q, _ in cex]
-    print(f"CENSUS e={e} N={n_max} units={len(units(n_max))} cex={len(cex)} c5={c5} c17={c17} "
+    print(f"CENSUS e={e} N={n_max} units={len(units(n_max))} r1={len(ctl)} r5={r5} r7={r7} "
+          f"r57={r57} cex={len(cex)} c5={sum(c == 5 for _, c in cex)} c17={sum(c == 17 for _, c in cex)} "
           f"unres={unres} sum={sum(lst)} first={lst[0] if lst else 0}")
-    for name, grp in (("cex", lst), ("ctl", ctl)):
-        st = [(merge(q, e), q) for q in grp]
-        print(f"MERGE e={e} N={n_max} group={name} n={len(st)} m_gt1={sum(1 for (m, _), _ in st if m not in (None, 1))} "
-              f"balanced={sum(1 for (_, bal), _ in st if bal)} m_lt_q={sum(1 for (m, _), q in st if m is not None and m < q)}")
-    return lst
+    return lst, ctl
 
 
 def sign_dictionary(bound, iters):
@@ -90,14 +70,14 @@ def sign_dictionary(bound, iters):
 def self_test():
     assert [label(n, -1) for n in (31, 155, 217)] == [17, 1, 1]
     assert label(5, -1) == 5 and label(27, -1) == 5 and label(1, 1) == 1
-    assert census(-1, 100) == [31] and census(1, 1000) == []
+    assert census(-1, 100)[0] == [31] and census(1, 1000)[0] == []
     assert sign_dictionary(50, 20) and step(-3, -1) != step(3, 1)  # the sign flip is not the identity
     for bad in (0, -5):
         try:
             census(-1, bad)
+            raise AssertionError("N<1 accepted")
         except ValueError:
-            continue
-        raise AssertionError("N<1 accepted")
+            pass
     global CAP
     CAP = 3
     assert label(31, -1) == "U"          # short cap must report unresolved, never a class
