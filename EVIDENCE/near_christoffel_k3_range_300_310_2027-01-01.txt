@@ -1,0 +1,30 @@
+# Near-Christoffel K3 range 300..310 (2027-01-01)
+
+COMPUTED. Exact finite enumeration, not a general cycle proof.
+
+GitHub Actions run 53138539405, job 164550839406, success, source commit
+7ca7952eb14911a2246e08362cbf570ee5f7acdd. Independent Python and Rust
+implementations. Rust fixed limbs expanded from 320 to 576 bits and nmax
+guard raised from 299 to 500 in 4967ee0. Only n<=310 was tested here.
+Toolchain rustc 1.100.1, Python 3.12.3. Existing Python self-test passed,
+and Rust/Python per-n folds also matched on n=2..12.
+
+Range n=300..310, k<=3:
+Rust 778,614,776 words, 0 hits, real 94.759 s.
+Python 778,614,776 words, 0 hits, real 323.129 s.
+Each of 11 rows agrees in count and low-64-bit XOR fold:
+300 30124338 9acda249bc01902e
+301 96910461 42cee2961a61db3f
+302 57034846 7fa72be112d9f53f
+303 81762452 b04fb0c22d9abdbd
+304 58468698 99adb9669c12d978
+305 97220724 0f1f6b78b635382f
+306 40969656 e64ca9276adf5189
+307 127299140 d4cac7869e6eddaa
+308 48774728 b7e3c38bd3c41735
+309 87438437 8c62c5115ab60c8c
+310 52611296 da1b279ae6ef1e2c
+
+The XOR is a checksum, not a comparison of individual residues.
+311..500 were not enumerated in this run. The previously documented
+fixed-point test and conditional LMN tail are separate arguments.
