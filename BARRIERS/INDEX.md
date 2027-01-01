@@ -165,3 +165,11 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E112 — E111 candidates at unbounded horizon: terminal-phase obstruction and a circular join](E112_VARIABLE_HORIZON_2027-01-02.md)
 
 - [E113 — Independent exact recheck of arXiv:1608.03600v9 (Pratiher, 17 Dec 2026)](E113_PRATIHER_AUTOMATON_CHECK_2027-01-02.md)
+
+- [E114 — Independent exact recheck of arXiv:2612.47507v1 (Sharma, 30 Dec 2026)](E114_SHARMA_SURVIVOR_CHECK_2027-01-02.md)
+
+- [E115 — Independent exact recheck of arXiv:2612.19161v1 (Sharma, 8 Dec 2026)](E115_SHARMA_DENOMINATOR_CHECK_2027-01-02.md)
+
+- [E116 — Finite semantic check of arXiv:2612.47247v1 (Dhiman, 18 Dec 2026)](E116_DHIMAN_DEFINABILITY_CHECK_2027-01-02.md)
+
+- [E117 — Residual Section 5 checks of arXiv:1608.03600v9 (Pratiher, v9)](E117_PRATIHER_COLLISION_MIXING_CHECK_2027-01-02.md)
