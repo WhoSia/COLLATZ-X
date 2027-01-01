@@ -775,6 +775,14 @@
       "scope": "3x+1 gate census for odd units q<=10^8 (registered to 10^6): 0 counterexamples, every 5q/7q merge in the 1-basin (m_in1=units), and m_pow2 + (g5=g7) = rows; 3x-1 counterexamples (23549 at 10^6) also have m_in1=all and m_on_q=0, so the 1-basin gate condition is vacuous for FIVE_SEVEN_IMPLICATION; positivity enters at Q>0 (q=-31 sign flip) and in the sign of D=2^n-3^u (3x+1 +1; the three 3x-1 cycles -1,-1,-139). Control only, not evidence about 3x+1.",
       "review": "Pickle (user's assistant) 2027-01-01; new Rust RUST/five_seven_gate and independent Python oracle agree at N<=10^5; overlaps E108 receipt rows exactly; receipts EVIDENCE/five_seven_gate_rust_2027-01-01.txt; rustc 1.85.1; self-review only.",
       "depends": []
+    },
+    {
+      "id": "RHIN_GATE_DEPENDENCIES",
+      "path": "BARRIERS/RHIN_GATE_DEPENDENCIES_2027-01-01.md",
+      "blob": "35d71450adc7351cd747567767b6ed1d6bdf9b07",
+      "status": "COMPUTATIONAL",
+      "scope": "Rhin original proposition statement and substitution visually checked, proof not audited. First-merge necessity refuted by q=1. Python-only N=300 finite enumeration, no Rust comparison yet.",
+      "review": "Self-review; N=300 exact Python; source p.160 visually inspected."
     }
   ],
   "external_review_queue": [
