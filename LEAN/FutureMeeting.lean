@@ -1,5 +1,6 @@
-/-! Synchronization after an arbitrary deterministic meeting. -/
 import NonFirstMeeting
+
+/-! Synchronization after an arbitrary deterministic meeting. -/
 
 namespace NonFirstMeeting
 def advance {α : Type} (f : α → α) : Nat → α → α
