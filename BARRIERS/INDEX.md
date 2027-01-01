@@ -163,3 +163,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E111 — Finite same-clock residues and asynchronous meeting](E111_SIMULTANEOUS_RESIDUES_2027-01-01.md)
 
 - [E112 — E111 candidates at unbounded horizon: terminal-phase obstruction and a circular join](E112_VARIABLE_HORIZON_2027-01-02.md)
+
+- [E113 — Independent exact recheck of arXiv:1608.03600v9 (Pratiher, 17 Dec 2026)](E113_PRATIHER_AUTOMATON_CHECK_2027-01-02.md)
