@@ -20,4 +20,4 @@ Python 3.12.3 | XOR n=450 words=159968736 fold=dab9246ac3d7e9b1 | hits_in_range=
 samples (500) job=164603028885
 Python 3.12.3 | XOR n=500 words=360594602 fold=d97a9041a245f816 | hits_in_range=0 | real	1m24.092s
 
-No inference is made for the other untested n in this range.
+The other n in 311..500 are Rust-only; no Python cross-check is claimed.
