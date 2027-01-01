@@ -198,3 +198,28 @@ def definability_checks():
             return True
         return any(w == 3 * y or y == 3 * w for w in Eset)
     N = 3 ** 6
+    got = [y for y in range(1, N + 1) if P3(y)]
+    exp = [3 ** n for n in range(0, 10) if 3 ** n <= N]
+    assert got == exp, (got, exp)
+    print(f'y<=729 powers of three: {got} PASS')
+
+
+def self_test():
+    assert OddCore(12, 3) and not OddCore(12, 1)
+    assert Pow2(4) and Pow2(1) and not Pow2(3) and not Pow2(0)
+    assert Val2(12, 4) and not Val2(12, 2) and Val2(0, 1) and not Val2(0, 4)
+    assert V2(12) == 4 and odd(12) == 3 and T(3) == 10 and T(10) == 5
+    assert Candidate(3, 8) and Target(3, 8) and Transient(8)
+    assert Seed(3) and not Candidate(1, 4)
+    print('self-test PASS: E116 Dhiman formula semantics core')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--self-test']:
+        self_test()
+    elif sys.argv[1:2] == ['--report']:
+        report()
+        definability_checks()
+    else:
+        report()
+        definability_checks()
