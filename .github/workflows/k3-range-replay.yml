@@ -1,0 +1,32 @@
+name: K3 range independent comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/k3-range-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify fixed-width extension and compare exact range
+        run: |
+          set -euxo pipefail
+          rustc --version
+          python3 --version
+          rustc --edition=2021 -O RUST/near_christoffel_exhaustive.rs -o /tmp/nce
+          python3 -I PYTHON/near_christoffel_k3_range_check.py --self-test
+          /tmp/nce 12 12 3 > /tmp/rust-small
+          python3 -I PYTHON/near_christoffel_k3_range_check.py 2 12 > /tmp/py-small
+          diff -u <(grep '^XOR ' /tmp/rust-small) <(grep '^XOR ' /tmp/py-small)
+          time /tmp/nce 310 310 3 300 | tee /tmp/rust-range
+          time python3 -I PYTHON/near_christoffel_k3_range_check.py 300 310 | tee /tmp/py-range
+          diff -u <(grep '^XOR ' /tmp/rust-range) <(grep '^XOR ' /tmp/py-range)
+          grep -q 'hits=0$' /tmp/rust-range
+          grep -q '^hits_in_range=0$' /tmp/py-range
+          sha256sum RUST/near_christoffel_exhaustive.rs PYTHON/near_christoffel_k3_range_check.py
