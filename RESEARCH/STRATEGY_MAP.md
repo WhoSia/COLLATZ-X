@@ -13,6 +13,8 @@
 | Generalized maps / undecidability | Conway (1972) encodes Minsky machines in generalized Collatz maps. Kurtz–Simon (TAMC 2007, LNCS 4484): the generalized Collatz problem is Pi^0_2-complete. | An argument that uses no property specific to 3x+1 also covers generalized maps, so it cannot settle the conjecture. | Card G; ATTACK_CARDS q-uniformity and sign-sensitivity notes (3x-1 and 3x+q have cycles; divergence is conjectured absent for every 3x+q). |
 | Formal verification | Several public Lean Collatz libraries (below). July 2026: a "disproof" (CollatzLean, Lean 4.32.1) passed the Lean kernel and the independent checker nanoda through two distinct bugs; the kernel fix was issue #14576. Ordinary Lean code could not trigger it. | A kernel pass checks the stated theorem, not that the statement matches the claim. | LEAN/ (Lean 4.19.0 pin), CI sorryAx guard. |
 
+E110 tests first-drop meeting routes for the 5/7 implication. Both proposed timing conditions fail at q=17. A remaining route must force a noncircular join and pass the 3x-1 control; see [E110](../BARRIERS/E110_NON_FIRST_MEETING_2027-01-01.md).
+
 ## Entry filters for a new route
 
 A new route (attack card, E entry or frontier claim that aims at either obligation) records, before work starts:
