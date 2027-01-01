@@ -98,3 +98,40 @@ def report():
     print('--- ten-bin profile of q_r over theta_r={r kappa}, 6000<=r<12000 ---')
     bins = [[] for _ in range(10)]
     for r in range(6000, 12000):
+        th = (r * KAPPA) % 1.0
+        bins[min(9, int(th * 10))].append(q_of(r, Zs))
+    prof = [round(sum(b) / len(b), 3) for b in bins]
+    assert prof == BINS, (prof, BINS)
+    print('profile', prof)
+    print('printed', BINS, 'PASS')
+    print('--- (14) Sparre Andersen recursion vs DP to r=12000 ---')
+    b_dp = b_from_dp(Zs)
+    b_sa = b_from_sa(R)
+    worst, at = 0.0, 0
+    for r in range(1, R + 1):
+        err = abs(b_sa[r] - b_dp[r]) / b_dp[r]
+        if err > worst:
+            worst, at = err, r
+    assert worst < 1e-10 and max(b_dp) <= 1.0 + 1e-12
+    print(f'max relative error={worst:.3e} at r={at} (paper reports 4.4e-13); max b_r={max(b_dp):.6f} <= 1 PASS')
+
+
+def self_test():
+    Zs = dp_Zs(12)
+    assert Zs[0] == 1.0 and abs(Zs[1] - 0.5) < 1e-15 and abs(Zs[2] - 0.375) < 1e-15
+    assert abs(Zs[3] - 0.25) < 1e-15 and abs(Zs[6] - 0.125) < 1e-15
+    assert abs(Zs[12] - 0.0521240234375) < 1e-16
+    # exact small binomial tails P(H_j>0): j=1,2,3 -> 1/2, 1/2, 5/16
+    def tail(j):
+        M = (3 ** j).bit_length() - 1
+        return F(sum(math.comb(M, k) for k in range(j, M + 1)), 2 ** M)
+    assert [tail(j) for j in (1, 2, 3)] == [F(1, 2), F(1, 2), F(5, 16)]
+    assert abs(math.exp(F1) - 0.9465045768325843) < 1e-15
+    print('self-test PASS: E114 horizon DP small values and exact tails')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--self-test']:
+        self_test()
+    else:
+        report()
