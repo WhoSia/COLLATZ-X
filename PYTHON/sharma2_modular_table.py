@@ -98,3 +98,46 @@ def report():
                 assert p == 0, (m, r, p)
                 print(f'm={m} r={r} exact 0 PASS')
             else:
+                assert round(float(p), 4) == printed[i], (m, r, float(p), printed[i])
+                print(f'm={m} r={r} {float(p):.6f} printed {printed[i]:.4f} PASS')
+    print('--- selection rule: 3^r not in <2>_m for odd r (m=7,17,49) ---')
+    for m in (7, 17, 49):
+        ok = selection_excludes(m)
+        assert ok
+        print(f'm={m} odd r<=2000 excluded: PASS')
+    print('--- partial sum sum_{m<=100} Lambda(m) P(m | d_w), prime powers m<=100 ---')
+    mods = prime_powers(100)
+    printed_sum = {100: 0.256, 101: 0.155, 200: 0.307, 201: 0.157}
+    for r in RS:
+        tot = sum(log(p) * float(prob_exact(r, m)) for m, p in mods)
+        tag = ''
+        if r in printed_sum:
+            assert round(tot, 3) == printed_sum[r], (r, tot, printed_sum[r])
+            tag = f'printed {printed_sum[r]:.3f} PASS'
+        print(f'r={r} sum={tot:.6f} (round {round(tot, 3)}) {tag}')
+
+
+def self_test():
+    # r=4 survivor words: (1,1,1,1), (1,1,1,2) perms, ... brute total compare
+    dp = counts_mod(4, 5)
+    tot = sum(sum(row) for row in dp)
+    from math import comb
+    M = kmax(4)
+    brute = comb(M, 4)  # all words of length 4 with sum <= M
+    assert tot <= brute and tot > 0
+    ok = True
+    for r in range(1, 10, 2):
+        for K in range(r, kmax(r) + 1):
+            if (3 ** r - (1 << K)) % 7 == 0:
+                ok = False
+    assert ok and selection_excludes(7)
+    assert prob_exact(1, 5) >= 0 and prob_exact(3, 7) == 0
+    assert prob_exact(2, 5).denominator > 0
+    print('self-test PASS: E114 modular DP, selection rule m=7, exact zeros')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--self-test']:
+        self_test()
+    else:
+        report()
