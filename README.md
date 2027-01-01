@@ -8,15 +8,17 @@ Two independent obligations remain open: exclude divergent positive orbits, and 
 
 For positive integers use the shortcut map `U(n) = n/2` for even n, `(3n+1)/2` for odd n. The objective is to prove that every positive integer reaches 1, or to produce a rigorously verified counterexample.
 
-## Active frontier — 2027-01-01
+## Active frontier — 2027-01-02
 
 [Active state and dependency pins](RESEARCH/ACTIVE_FRONTIER.json) · [Research entry](AGENTS.md) · [Attack cards](RESEARCH/ATTACK_CARDS.md) · [Strategy map](RESEARCH/STRATEGY_MAP.md). Both obligations — divergent positive orbits and nontrivial positive cycles — remain OPEN. The latest steps are two sign-sensitive controls around FIVE_SEVEN_IMPLICATION. E108 (2026-12-31) shows 3x-1 breaks the 5/7 implication at q = 31 (224 of 3333 odd units at 10^4, 23549 of 333333 at 10^6) while 3x+1 gives 0, with the sign dictionary T_-(-n) = -T_+(n) checked in Lean. E109 (2027-01-01) censuses the 5q/7q merge for 3x+1 up to q <= 10^8: 0 counterexamples, every merge in the 1-basin (the gate is 8 with 99.62% of gm at 10^8), and m_pow2 <=> g5 != g7; but 3x-1 counterexamples also merge in the 1-basin (100%) with m_on_q = 0, so the 1-basin gate condition is vacuous and the discriminating statistic is the q-relative join (m_on_q 67.5% for 3x+1). Positivity enters only at Q > 0 (q = -31) and the sign of D = 2^n - 3^u (+1 for 3x+1, -1/-1/-139 for the three 3x-1 cycles). A universal forcing lemma for this first merge is false: q=1 converges, while the 5q/7q first merge is 5 and is not on the q orbit. Two revised first-descent meeting conditions also fail at q=17, as documented in [E110](BARRIERS/E110_NON_FIRST_MEETING_2027-01-01.md). Any remaining criterion needs a noncircular forcing mechanism. See [dependency audit](BARRIERS/RHIN_GATE_DEPENDENCIES_2027-01-01.md). See [E109](BARRIERS/E109.md) and [E108](BARRIERS/E108.md); earlier [E107](BARRIERS/E107.md).
 
-E111 refutes two fixed-horizon meeting conditions at q=7 and q=11; a noncircular variable-horizon mechanism remains open. [Details](BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md).
+E111 refutes two fixed-horizon meeting conditions at q=7 and q=11; a noncircular variable-horizon mechanism remains open. [Details](BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md). E112 removes the 32-step bound: same-clock mod-8 agreement fails at every horizon for 1009 of 3333 eligible 3x+1 units q<=10^4 (first q=7; terminal 1<->2 phase parity), and the unbounded asynchronous meeting is equivalent to R(q)=1 under the arm premise. [Details](BARRIERS/E112_VARIABLE_HORIZON_2027-01-02.md). E113 independently rechecks finite claims of arXiv:1608.03600v9 (Markov counts k<=3, pi_2=(22,16,11,8,4,2)/63, characteristic polynomial k<=3, Table 5 terminal counts N<=10^6) with exact arithmetic; all match and no proof audit is claimed. [Details](BARRIERS/E113_PRATIHER_AUTOMATON_CHECK_2027-01-02.md).
 
 K3 near-Christoffel finite enumeration has Rust coverage through n=500 with zero nontrivial hits, including 50,092,806,756 words in n=311..500. Independent Rust/Python count and XOR agreement covers n<=310 and the isolated values 311, 350, 400, 450, 500. The n>300000 tail still depends on an unverified LMN citation; see [range evidence](EVIDENCE/near_christoffel_k3_range_311_500_2027-01-01.txt). Rhin's 1987 proposition was visually checked against the primary scan, while its proof remains unaudited.
 
 - [E111](BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md): first failures q=7 and 11 for 3x+1; q=215 and 31 for 3x-1.
+- [E112](BARRIERS/E112_VARIABLE_HORIZON_2027-01-02.md): unbounded-horizon follow-up of E111; q=7 has no common mod-8 clock at any t.
+- [E113](BARRIERS/E113_PRATIHER_AUTOMATON_CHECK_2027-01-02.md): independent exact recheck of arXiv:1608.03600v9 finite claims.
 - [K3 independent checks](EVIDENCE/near_christoffel_k3_spot_checks_2027-01-01.txt): Rust/Python counts and XOR match at n=311, 350, 400, 450, 500; other n in 311..500 are Rust-only.
 - [FutureMeeting.lean](LEAN/FutureMeeting.lean): Lean 4.19.0 compiled, no sorry or axioms; meeting existence remains open.
 
@@ -39,11 +41,11 @@ The repository distinguishes established results, local derivations, computation
 
 ## Map
 
-[`BARRIERS/`](BARRIERS) · [`CPP/`](CPP) · [`ENGINE/`](ENGINE) · [`EVIDENCE/`](EVIDENCE) · [`LEAN/`](LEAN) · [`LITERATURE/`](LITERATURE) · [`PYTHON/`](PYTHON) · [`RESEARCH/`](RESEARCH) · [`RUST/`](RUST) · [`THEORY/`](THEORY)
+[`BARRIERS/`](BARRIERS) · [`CPP/`](CPP) · [`ENGINE/`](ENGINE) · [`EVIDENCE/`](EVIDENCE) · [`LEAN/`](LEAN) · [`LITERATURE/`](LITERATURE) · [`PYTHON/`](PYTHON) · [`RESEARCH/`](RESEARCH) · [`RUST/`](RUST) · [`STRATEGY/`](STRATEGY) · [`THEORY/`](THEORY) · [`docs/`](docs) — see the [architecture map](docs/ARCHITECTURE_MAP.md) for folder roles, dependencies, gates and CI wiring.
 
 ## Start here
 
-[AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [DOCTRINE.md](DOCTRINE.md)
+[AGENTS.md](AGENTS.md) · [CLAUDE.md](CLAUDE.md) · [DOCTRINE.md](DOCTRINE.md) · [Architecture map](docs/ARCHITECTURE_MAP.md)
 
 ## Earlier README
 
