@@ -1,0 +1,100 @@
+E114 evidence — independent exact recheck of arXiv:2612.47507v1 (S. Sharma, 30 Dec 2026)
+Date: 2027-01-02 (Asia/Seoul). Base HEAD: f664db7c38603694baf3280e27d60fd62db92a8b.
+Source: public arXiv PDF v1, 54 pages, 706234 B, sha256 25e9e932323147587117debc75f09bd39fc785fa2736e4989e16f26bb4407644 (matches the intake record).
+Environment: Python 3.12.16; scripts import math/fractions/decimal only, sys, plus numpy in the horizon recursion.
+
+self-test PASS: E114 exact survivor core, SA recursion, U*_4=27/5
+=== 1b. python3 -I PYTHON/sharma2_survivor_exact.py ===
+--- Example 3.6: exact Z_r(1,0) and survivor counts ---
+r=0 count=1 Z=1
+r=1 count=1 Z=1/2
+r=2 count=2 Z=3/8
+r=3 count=3 Z=1/4
+r=4 count=7 Z=13/64
+r=5 count=12 Z=19/128
+r=6 count=30 Z=1/8
+r=7 count=85 Z=113/1024
+r=8 count=173 Z=367/4096
+r=6/9/12 counts 30/476/8045 PASS; Z_12=427/8192=0.0521240234375 PASS
+--- (12) Sparre Andersen recursion vs direct DP, exact up to r=24 ---
+exact Fraction agreement for all r<=24: PASS
+--- Proposition 4.1 tilt constants ---
+kappa=1.5849625 s(kappa)=1.0436328 F(1)=-0.054979 rho=0.946505
+theta*=0.43803 sigma^2=0.44545 lambda0=1.43803 (beta_s) PASS
+--- n=7 worked example (Sec 10.1, Table 1) ---
+H_j, C_j=1,5,19,73,347, B_w(7)=1, G=1805, d=1: PASS
+--- Proposition 8.1 logarithmic-denominator identity, all survivors r<=12 ---
+survivor words checked=12447 max |lhs-rhs|=2.309e-14: PASS
+--- Lemma 10.1 / Remark 10.4: exact U*_r to r=3000 ---
+r=50 U*=1.19e+3 (1185.4) PASS
+r=100 U*=3.33e+3 (3326.7) PASS
+r=200 U*=1.28e+4 (12790.9) PASS
+r=300 U*=2.71e+4 (27071.4) PASS
+r=500 U*=9.97e+4 (99730.0) PASS
+r=1000 U*=3.31e+5 (330587.9) PASS
+r=3000 U*=1.17e+6 (1165905.2) PASS
+A=15 largest r with exp(r/A)<=U*_r: 121 PASS
+A=18.2 largest r with exp(r/A)<=U*_r: 160 PASS
+A=20 largest r with exp(r/A)<=U*_r: 176 PASS
+A=25 largest r with exp(r/A)<=U*_r: 255 PASS
+
+=== 2. python3 -I PYTHON/sharma2_survivor_horizon.py --self-test ===
+self-test PASS: E114 horizon DP small values and exact tails
+=== 2b. python3 -I PYTHON/sharma2_survivor_horizon.py ===
+kappa=1.5849625007 F(1)=-0.0549794728 rho=0.9465045768
+--- Table 2: q_r = r^(3/2) rho^-r Z_r(1,0) ---
+r=500 q_r=10.0373 printed=10.04 PASS
+r=1000 q_r=10.1888 printed=10.19 PASS
+r=2000 q_r=10.3771 printed=10.38 PASS
+r=4000 q_r=10.4866 printed=10.49 PASS
+--- theta-shift check: relative difference q(r+665) vs q(r) ---
+r=600 rel_diff=2.363e-02 printed=2.4e-02 (within 5%)
+r=1000 rel_diff=1.095e-02 printed=1.1e-02 (within 5%)
+r=2000 rel_diff=3.449e-03 printed=3.5e-03 (within 5%)
+r=5000 rel_diff=6.390e-04 printed=6.4e-04 (within 5%)
+r=11000 rel_diff=1.254e-04 printed=1.3e-04 (within 5%)
+--- ten-bin profile of q_r over theta_r={r kappa}, 6000<=r<12000 ---
+profile [10.752, 10.721, 10.723, 10.668, 10.584, 10.541, 10.614, 10.567, 10.511, 10.441]
+printed [10.752, 10.721, 10.723, 10.668, 10.584, 10.541, 10.614, 10.567, 10.511, 10.441] PASS
+--- (14) Sparre Andersen recursion vs DP to r=12000 ---
+max relative error=1.192e-11 at r=9605 (paper reports 4.4e-13); max b_r=1.000000 <= 1 PASS
+
+=== 3. python3 -I PYTHON/sharma2_modular_table.py --self-test ===
+self-test PASS: E114 modular DP, selection rule m=7, exact zeros
+=== 3b. python3 -I PYTHON/sharma2_modular_table.py ===
+--- Table 6: exact P_{mu_r}(m | d_w) ---
+m=5 r=100 0.051095 printed 0.0511 PASS
+m=5 r=101 0.051939 printed 0.0519 PASS
+m=5 r=102 0.043499 printed 0.0435 PASS
+m=5 r=103 0.050887 printed 0.0509 PASS
+m=5 r=200 0.054081 printed 0.0541 PASS
+m=5 r=201 0.045225 printed 0.0452 PASS
+m=7 r=100 0.047796 printed 0.0478 PASS
+m=7 r=101 exact 0 PASS
+m=7 r=102 0.044252 printed 0.0443 PASS
+m=7 r=103 exact 0 PASS
+m=7 r=200 0.050428 printed 0.0504 PASS
+m=7 r=201 exact 0 PASS
+m=17 r=100 0.006652 printed 0.0067 PASS
+m=17 r=101 exact 0 PASS
+m=17 r=102 0.007675 printed 0.0077 PASS
+m=17 r=103 exact 0 PASS
+m=17 r=200 0.008488 printed 0.0085 PASS
+m=17 r=201 exact 0 PASS
+m=49 r=100 0.000278 printed 0.0003 PASS
+m=49 r=101 exact 0 PASS
+m=49 r=102 0.002774 printed 0.0028 PASS
+m=49 r=103 exact 0 PASS
+m=49 r=200 0.002477 printed 0.0025 PASS
+m=49 r=201 exact 0 PASS
+--- selection rule: 3^r not in <2>_m for odd r (m=7,17,49) ---
+m=7 odd r<=2000 excluded: PASS
+m=17 odd r<=2000 excluded: PASS
+m=49 odd r<=2000 excluded: PASS
+--- partial sum sum_{m<=100} Lambda(m) P(m | d_w), prime powers m<=100 ---
+r=100 sum=0.255517 (round 0.256) printed 0.256 PASS
+r=101 sum=0.154613 (round 0.155) printed 0.155 PASS
+r=102 sum=0.283520 (round 0.284) 
+r=103 sum=0.156810 (round 0.157) 
+r=200 sum=0.307131 (round 0.307) printed 0.307 PASS
+r=201 sum=0.157396 (round 0.157) printed 0.157 PASS
