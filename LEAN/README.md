@@ -1,5 +1,7 @@
 # Lean 4 formalization
 
+`FutureMeeting.lean` proves that two trajectories reaching a common point also reach all its future iterates. Lean 4.19.0 Actions run 53155277670 passed with no axioms. Existence of a meeting remains open.
+
 `NonFirstMeeting.lean` proves general reachability transitivity and join-to-target transfer. Lean 4.19.0 job 164557266232 compiled it without sorry or axioms. It does not prove that a join exists.
 
 E45.lean formalizes the parameterized shortcut coalescence identity, not a proof of the full least-counterexample theorem or Collatz. It imports Mathlib and has no intentional sorry or new axiom. The original local environment lacked lean/lake/elan and DNS prevented toolchain retrieval. That local block is superseded for E45 by the successful hosted receipt below.
