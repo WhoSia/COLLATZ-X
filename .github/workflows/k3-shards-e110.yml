@@ -1,0 +1,64 @@
+name: K3 shards and orbit lemma
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/k3-shards-e110.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  k3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { lo: 311, hi: 320 }
+          - { lo: 321, hi: 330 }
+          - { lo: 331, hi: 340 }
+          - { lo: 341, hi: 350 }
+          - { lo: 351, hi: 360 }
+          - { lo: 361, hi: 370 }
+          - { lo: 371, hi: 380 }
+          - { lo: 381, hi: 390 }
+          - { lo: 391, hi: 400 }
+          - { lo: 401, hi: 410 }
+          - { lo: 411, hi: 420 }
+          - { lo: 421, hi: 430 }
+          - { lo: 431, hi: 440 }
+          - { lo: 441, hi: 450 }
+          - { lo: 451, hi: 460 }
+          - { lo: 461, hi: 470 }
+          - { lo: 471, hi: 480 }
+          - { lo: 481, hi: 490 }
+          - { lo: 491, hi: 500 }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Enumerate shard with exact integer arithmetic
+        run: |
+          set -euo pipefail
+          rustc --version
+          sha256sum RUST/near_christoffel_exhaustive.rs
+          rustc --edition=2021 -O RUST/near_christoffel_exhaustive.rs -o /tmp/nce
+          time /tmp/nce ${{ matrix.hi }} ${{ matrix.hi }} 3 ${{ matrix.lo }} | tee /tmp/out
+          test "$(grep -c '^XOR n=' /tmp/out)" = 10
+          grep '^n=.* hits=' /tmp/out
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile standalone lemma
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.19.0
+          "$HOME/.elan/bin/lean" --version
+          sha256sum LEAN/NonFirstMeeting.lean
+          "$HOME/.elan/bin/lean" LEAN/NonFirstMeeting.lean | tee /tmp/lean.log
+          if grep -Ei 'sorryAx|declaration uses.*sorry' /tmp/lean.log; then exit 1; fi
