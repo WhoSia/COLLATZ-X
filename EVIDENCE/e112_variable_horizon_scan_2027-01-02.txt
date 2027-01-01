@@ -1,0 +1,41 @@
+E112 variable-horizon scan receipt (2027-01-02, Asia/Seoul)
+Base commit: aad0eba79dec66603eb019a6a71504f00f132afd (WhoSia/COLLATZ-X main)
+Source: PYTHON/e112_variable_horizon_scan.py
+  sha256 c55b3a297490b8e2532f18f338dc59be693d4c99d2b15fd9164ad533988bd668
+Toolchain: Python 3.12.16 (CPython, stdlib only), exact integers
+Command: python3 -I PYTHON/e112_variable_horizon_scan.py --self-test
+Output: self-test PASS: E112 controls (hA(7)=None, hA(11)=22, hB(11)=(65,20))
+Command: python3 -I PYTHON/e112_variable_horizon_scan.py 10000
+Output:
+sign=+1 limit=10000 eligible=3333 hA_le32=1071 hA_gt32=1253 hA_inf=1009 q_no_one=0
+  hA_max_finite=(133, 9853) phase_same_fin=793 phase_same_inf=0 phase_mix_fin=1531 phase_mix_inf=1009
+  hB_le32=53 hB_max=(194, 8857, (194, 20)) first_gt32=(11, (65, 20))
+  detail q=1 hA=3 hit1=(0, 4, 11) hB=(10, 2)
+  detail q=7 hA=None hit1=(11, 10, 17) hB=(11, 20)
+  detail q=11 hA=22 hit1=(10, 71, 16) hB=(65, 20)
+  detail q=17 hA=None hit1=(9, 8, 23) hB=(20, 8)
+  detail q=31 hA=62 hit1=(67, 55, 19) hB=(54, 92)
+  detail q=215 hA=None hit1=(65, 18, 28) hB=(62, 8)
+sign=-1 limit=10000 eligible=371 hA_le32=110 hA_gt32=208 hA_inf=53 q_no_one=224
+  hA_max_finite=(98, 7169) phase_same_fin=29 phase_same_inf=0 phase_mix_fin=118 phase_mix_inf=0
+  detail q=31 hA=3 hit1=(None, 12, 22) hB=None
+  detail q=215 hA=None hit1=(None, 29, 39) hB=None
+
+Notes.
+- Eligibility: odd q, 3 does not divide q, orbit(5q) and orbit(7q) both reach 1.
+- hA(q): least t >= 0 with T_e^t(q) = T_e^t(5q) = T_e^t(7q) (mod 8); None = no such t.
+- hB(q): (H, x) with least H such that x lies in all three orbit prefixes (first repeat
+  excluded) and its largest index among them is H; only counted for e=+1.
+- E111 overlap reproduced: hA <= 32 passes 1071 (= 3333 - 2262 fails); hB <= 32 passes 53
+  (= 3333 - 3280 fails).
+- e=+1 phase table: (same parity of first hitting times of 1, hA finite): same 793/793
+  finite (0 infinite, max hA 133 at q=9853); mixed 1531 finite (early coincidence) and
+  1009 infinite.
+- e=-1: 224 of 371 eligible have R_-(q)=0 (E108 counterexamples at 10^4); all 147 with
+  R_-(q)=1 have finite hA; hA=inf occurs only among q with R_-(q)=0 (53 of 224).
+- Every case was decided by an exact state-repeat (triple state or single orbit); no
+  step cap was reached (CAP = 200000 unused).
+- Self-test negative controls: sign-1 cycle q=31 has hA=3 but hit_one=None; q=215 has
+  hA=None; q=5 lies in the 3x-1 cycle so hit_one=None.
+Boundary: finite scan q <= 10^4 only. q=7 alone refutes the all-horizon condition A.
+No statement about larger q, asymptotics, or either global obligation.
