@@ -8,13 +8,13 @@
 // B(b::v) = b*3^{u(v)} + 2*B(v). Integrality is rotation invariant, so fixing c covers
 // all Christoffel conjugates. A positive integer cycle has n <= 2u (each odd element
 // x >= 1 gives 2^n = 3^u prod(1+1/(3x)) <= 4^u), so smaller u cannot occur.
-// All arithmetic is modulo D with 320-bit fixed limbs; only add, subtract, compare and
+// All arithmetic is modulo D with 576-bit fixed limbs; only add, subtract, compare and
 // double-and-add multiplication are used. Independent of PYTHON/rotation_localization.py.
 // Usage: near_christoffel_exhaustive [NMAX] [XORMAX] [KMAX=2|3] [NMIN=2]; XORMAX prints per-n XOR folds of the
 // low 64 bits of B mod D over all enumerated words, for cross-checking with Python.
 // NMIN>2 runs only n in NMIN..=NMAX and prints the range summary instead of the n<=NMAX line.
 
-const L: usize = 5;
+const L: usize = 9;
 type N = [u64; L];
 
 fn zero() -> N { [0; L] }
@@ -76,7 +76,7 @@ fn main() {
     let xormax: usize = args.get(2).map(|s| s.parse().unwrap()).unwrap_or(30);
     let kmax: usize = args.get(3).map(|s| s.parse().unwrap()).unwrap_or(2); // 2 (default) or 3
     let nmin: usize = args.get(4).map(|s| s.parse().unwrap()).unwrap_or(2);
-    assert!(nmax < 300 && nmin >= 2 && nmin <= nmax && (kmax == 2 || kmax == 3));
+    assert!(nmax <= 500 && nmin >= 2 && nmin <= nmax && (kmax == 2 || kmax == 3));
     let (mut words, mut hits, mut pairs_tested) = (0u64, 0u64, 0u64);
     for n in nmin..=nmax {
         let two_n = pow2(n);
