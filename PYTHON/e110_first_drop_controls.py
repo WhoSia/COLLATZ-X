@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """E110 finite first-drop controls, using the existing exact orbit library."""
-from five_seven_gate_oracle import orbit, step
+import importlib.util
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location('e109_oracle', Path(__file__).with_name('five_seven_gate_oracle.py'))
+oracle = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(oracle)
+orbit, step = oracle.orbit, oracle.step
 
 def inspect(sign, q):
     oq, o5, o7 = (orbit(k*q, sign) for k in (1, 5, 7))
