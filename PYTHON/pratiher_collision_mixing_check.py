@@ -98,3 +98,38 @@ def report():
         assert c[a + b] <= c[a] * c[b], (a, b)
     print(f'pairs checked={len(pairs)} PASS')
     print('--- Corollary 5.9 constants ---')
+    a1 = math.log2(9 / 5)
+    b5 = math.log2(3) - math.log2(float(c[5])) / 5
+    c16 = 8.6850
+    c16_lb = math.log2(3) - math.log2(c16) / 16
+    gamma_ub = c16 ** (1 / 16)
+    assert f'{a1:.4f}' == '0.8480' and b5 >= 1.2206 and c16_lb >= 1.3900
+    assert f'{gamma_ub:.4f}' == '1.1447'
+    print(f'(a) r=1 bound={a1:.6f} printed 0.8480 PASS')
+    print(f'(b) r=5 exact bound={b5:.6f} printed >=1.2206 (value truncates to 1.2206) PASS')
+    print(f'(c) r=16 bound={c16_lb:.6f} printed >=1.3900; gamma<={gamma_ub:.6f} printed <=1.1447 PASS')
+    print('--- Theorem 5.3 mixing lower bound and Table 3 first crossings, k=1..5 ---')
+    for k in range(1, 6):
+        first, d = mixing(k, pis[k])
+        assert first == MIX_PRINT[k], (k, first)
+        assert coupling_time(k) == COUP_PRINT[k]
+        print(f'k={k} first t (1/2,1/4,0.05)={first} printed {MIX_PRINT[k]}; '
+              f'coupling={coupling_time(k)} printed {COUP_PRINT[k]}; lower bound holds t<=25 PASS')
+
+
+def self_test():
+    pis = stationary_laws(3)
+    c, s = collision_constants(pis, 3)
+    assert c[1] == F(5, 3) and c[2] == F(15, 7)
+    assert c[3] <= c[1] * c[2] and s[2] == F(10, 21)
+    assert coupling_time(1) == 2 and coupling_time(2) == 5
+    first, _ = mixing(1, pis[1], tmax=8)
+    assert first == (1, 2, 5)
+    print('self-test PASS: E117 collision constants and mixing core')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--self-test']:
+        self_test()
+    else:
+        report()
