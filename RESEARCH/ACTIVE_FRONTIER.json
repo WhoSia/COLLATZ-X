@@ -788,7 +788,7 @@
       "id": "E110_FIRST_DROP_CONTROLS",
       "path": "BARRIERS/E110_NON_FIRST_MEETING_2027-01-01.md",
       "blob": "ee43f89d5e8ec2b6e3c66b304cc7fc72a73a6033",
-      "status": "REFUTED (explicit counterexample)",
+      "status": "BARRIER",
       "scope": "Both proposed non-first meeting conditions fail for q=17 in the positive map; q<=1000 exact finite controls. No universal convergence result.",
       "review": "Python exact orbit controls, self-review."
     },
@@ -798,7 +798,8 @@
       "blob": "0f5884b7cb02b3609ef831e97ed26644d9bbdd0d",
       "status": "PROVED (Lean-checked)",
       "scope": "For any deterministic map, reachability is transitive and a reachable join that reaches a target transfers target reachability; join existence remains open.",
-      "review": "Lean 4.19.0 GitHub Actions job 164557266232, no axioms and no sorry."
+      "review": "Lean 4.19.0 GitHub Actions job 164557266232, no axioms and no sorry.",
+      "kernel_receipt": "Hosted GitHub Actions run 53140605034 job 164557266232; Lean 4.19.0 commit 6caaee842e94; lean LEAN/NonFirstMeeting.lean exit 0; source SHA-256 a8ca44acd8d15f7e3397cf2a545fcf237f2f96b41a283d58b79836b6fcbe1234; #print axioms join_transfers_target reports no axioms; no sorry."
     }
   ],
   "external_review_queue": [
