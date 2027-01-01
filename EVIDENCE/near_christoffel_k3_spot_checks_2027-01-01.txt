@@ -1,0 +1,23 @@
+# K3 independent Python spot checks (2027-01-01)
+
+COMPUTED. Five isolated n values, not the complete 311..500 interval.
+GitHub Actions run 53155163111, Python 3.12.3, existing independent
+PYTHON/near_christoffel_k3_range_check.py; its self-test passed. Each
+count and XOR matched the Rust receipt EVIDENCE/
+near_christoffel_k3_range_311_500_2027-01-01.txt. All hits are zero.
+The low-64 XOR is a checksum and does not compare every residue.
+The earlier Lean job in this same run failed because an import followed
+a module doc comment; separate corrected run 53155277670 passed.
+
+samples (311) job=164603028816
+Python 3.12.3 | XOR n=311 words=135045513 fold=f87ce40850eccc12 | hits_in_range=0 | real	0m46.226s
+samples (350) job=164603028642
+Python 3.12.3 | XOR n=350 words=72704328 fold=891f88116698bb88 | hits_in_range=0 | real	0m24.378s
+samples (400) job=164603028887
+Python 3.12.3 | XOR n=400 words=148092650 fold=c6e73b34b940dd5e | hits_in_range=0 | real	1m3.528s
+samples (450) job=164603028872
+Python 3.12.3 | XOR n=450 words=159968736 fold=dab9246ac3d7e9b1 | hits_in_range=0 | real	0m52.967s
+samples (500) job=164603028885
+Python 3.12.3 | XOR n=500 words=360594602 fold=d97a9041a245f816 | hits_in_range=0 | real	1m24.092s
+
+No inference is made for the other untested n in this range.
