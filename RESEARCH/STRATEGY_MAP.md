@@ -15,6 +15,8 @@
 
 E110 tests first-drop meeting routes for the 5/7 implication. Both proposed timing conditions fail at q=17. A remaining route must force a noncircular join and pass the 3x-1 control; see [E110](../BARRIERS/E110_NON_FIRST_MEETING_2027-01-01.md).
 
+E111 excludes a fixed 32-step same-clock mod-8 condition and a 32-step asynchronous meeting condition, with q=7 and q=11 respectively. A variable horizon still needs a noncircular positivity-sensitive forcing step. See [E111](../BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md).
+
 ## Entry filters for a new route
 
 A new route (attack card, E entry or frontier claim that aims at either obligation) records, before work starts:
