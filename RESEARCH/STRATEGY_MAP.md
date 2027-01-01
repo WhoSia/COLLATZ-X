@@ -17,6 +17,8 @@ E110 tests first-drop meeting routes for the 5/7 implication. Both proposed timi
 
 E111 excludes a fixed 32-step same-clock mod-8 condition and a 32-step asynchronous meeting condition, with q=7 and q=11 respectively. A variable horizon still needs a noncircular positivity-sensitive forcing step. See [E111](../BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md).
 
+E112 (2027-01-02) removes the 32-step bound from both: same-clock mod-8 agreement fails at every horizon for 1009 of 3333 eligible 3x+1 units q<=10^4 (first q=7; terminal 1<->2 phase parity), and the unbounded asynchronous meeting is equivalent to R(q)=1 under the arm premise. See [E112](../BARRIERS/E112_VARIABLE_HORIZON_2027-01-02.md).
+
 ## Entry filters for a new route
 
 A new route (attack card, E entry or frontier claim that aims at either obligation) records, before work starts:
