@@ -1,5 +1,7 @@
 # Lean 4 formalization
 
+`NonFirstMeeting.lean` proves general reachability transitivity and join-to-target transfer. Lean 4.19.0 job 164557266232 compiled it without sorry or axioms. It does not prove that a join exists.
+
 E45.lean formalizes the parameterized shortcut coalescence identity, not a proof of the full least-counterexample theorem or Collatz. It imports Mathlib and has no intentional sorry or new axiom. The original local environment lacked lean/lake/elan and DNS prevented toolchain retrieval. That local block is superseded for E45 by the successful hosted receipt below.
 
 In a compatible local Mathlib project, run `lake env lean /absolute/path/to/COLLATZ-X/LEAN/E45.lean`. The final `#print axioms e45` is intended for the dependency audit; capture the toolchain, mathlib revision, source hash, output and exit code. Use `python PYTHON/check_e45.py --lean-file LEAN/E45.lean --mathlib-project /path/to/mathlib/project --rust-file RUST/e45_independent.rs` from the repository root for the fail-closed combined gate. The Python replay alone does not prove the identity.
