@@ -198,3 +198,22 @@ def report():
         tested, bad = guard_check(r)
         assert bad == 0
         print(f'r={r} U*_r={Ustar(r)} tested above U*={tested} mismatches={bad} PASS')
+
+
+def self_test():
+    assert omega(3) == [(1, 1, 1), (1, 1, 2), (1, 2, 1)]
+    assert word_of(7, 5) == ((1, 1, 2, 3, 4), False)
+    assert word_of(7, 4)[0] == (1, 1, 2, 3)
+    assert Ustar(4) == F(27, 5) and Ustar(5) == F(405, 13)
+    q = sum(F(1, 2 ** sum(w)) for w in omega(3))
+    assert q == F(1, 4)
+    assert abs(fval('D', (1, 1, 1)) - 1) == 0
+    F1, bs, tc1, worst = pressure_checks()
+    print('self-test PASS: E115 transfer and pressure core')
+
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['--self-test']:
+        self_test()
+    else:
+        report()
