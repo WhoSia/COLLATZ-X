@@ -121,7 +121,7 @@ Status: NEAR_CHRISTOFFEL_K2 is now CONDITIONAL only on Ellison (1971) for n>=276
 
 ## Corollary B': a growing number of defects, conditional on Rhin (Claude, 2026-12-23)
 
-Premise R (cited; held as an image scan on the private literature shelf since 2026-12-23, not yet read against the scan): Rhin (1987), Proposition p.160, as applied by Simons & de Weger (2005, Lemma 12, read in the held copy):
+Premise R (cited; held as an image scan; proposition (7), p.160, visually checked 2027-01-01; proof and supporting computations not audited): Rhin (1987), Proposition p.160, as applied by Simons & de Weger (2005, Lemma 12, read in the held copy):
 
     Lambda = n ln 2 - u ln 3 > exp(-13.3 (0.46057 + ln H)).
 
@@ -257,6 +257,6 @@ Exact test. D = 2^n - 3^u > 27 s 2^s with s = floor(2kn/(2k+1)) + 3. D is smalle
 
 Comparison, last failing n (k=1,2,3): Ellison 69, 275, none; Rhin premise R 425, 770, 1135; LMN alone 51111, 85190, 119266. Ellison k=3 fails for every n (6/7 > 0.8557). LMN's flat constant e^(-11792) is far weaker than R at n~10^3, so the exact range, not LMN, does the work below 300000; R is not needed. The same pipeline removes Ellison from k=1,2.
 
-Unverified: the LMN constants (secondary source; original not held), Rhin's 13.3 (held only as an image scan, not yet read against it; Rhin 1987 gives nu(1,log2,log3) <= 7.616, an asymptotic exponent without a usable constant). Gouillon (2006, JTNB 18) has a smaller two-log constant; its statement was not read, so it is not used.
+Unverified: the LMN constants (secondary source; original not held), Rhin's 13.3 (primary proposition statement visually checked; proof and supporting computations not audited; 7.616 needs an effective H0). Gouillon (2006, JTNB 18) has a smaller two-log constant; its statement was not read, so it is not used.
 
 Scope. This closes one thin family. k>=4 would need enumeration up to n=176 (k=4), 233, 241, ...; not done. Bounded-discrepancy words with many defects are untouched (see the BARRIER above). `python3 -I PYTHON/near_christoffel_k3_cutoff.py 300000`; receipt EVIDENCE/near_christoffel_k3_2026-12-31.txt. Both universal goals stay OPEN.
