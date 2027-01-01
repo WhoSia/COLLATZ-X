@@ -1,0 +1,65 @@
+E113 Pratiher arXiv:1608.03600v9 independent exact recheck (2027-01-02, Asia/Seoul)
+Base commit: aad0eba79dec66603eb019a6a71504f00f132afd (WhoSia/COLLATZ-X main)
+Source read: arXiv:1608.03600v9 [math.GM], Sawon Pratiher, 17 Dec 2026, CC BY 4.0,
+  https://arxiv.org/html/1608.03600v9 (HTML text fetched 2027-01-02; no author code used)
+Sources:
+  PYTHON/pratiher_automaton_exact.py
+    sha256 239125b370f02a7205cec983a31cc54d1d830613b0dc7726454e75f5e2523fea
+  PYTHON/pratiher_termination_check.py
+    sha256 4267874bdc2fe1f05f453cbf599600ab01d4dc9234fa3861d98e3fe0d4bf618f
+Toolchain: Python 3.12.16 (CPython, stdlib only: fractions, collections)
+Command: python3 -I PYTHON/pratiher_automaton_exact.py --self-test
+Output: self-test PASS: E113 M_1, pi_1=(0,1/3,2/3), Bareiss control
+Command: python3 -I PYTHON/pratiher_automaton_exact.py
+Output (exact):
+--- Theorem 4.1 exact Markov counts: worst |count - prod M| ---
+k=1 j=1 mod=6 patterns=5 worst_diff=0
+k=1 j=2 mod=12 patterns=9 worst_diff=0
+k=1 j=3 mod=24 patterns=15 worst_diff=0
+k=2 j=1 mod=18 patterns=17 worst_diff=0
+k=2 j=2 mod=36 patterns=33 worst_diff=0
+k=2 j=3 mod=72 patterns=62 worst_diff=0
+k=3 j=1 mod=54 patterns=53 worst_diff=0
+k=3 j=2 mod=108 patterns=105 worst_diff=0
+--- Proposition 4.2 stationary law ---
+k=1 solver sum=1 stationary=PASS multiples_of_3_mass=0
+  k=1 residues 0,1,2: ['0', '1/3', '2/3']
+k=2 solver sum=1 stationary=PASS multiples_of_3_mass=0
+  k=2 (a8,c2,b4,d1,e5,f7): ['22/63', '16/63', '11/63', '8/63', '4/63', '2/63']
+k=2 recursion(7) stationary=True support_on_units=True min_unit=2/63
+k=3 recursion(7) stationary=True support_on_units=True min_unit=1598/262143
+k=4 recursion(7) stationary=True support_on_units=True min_unit=32229341141792/18014398509481983
+--- Theorem 5.1 characteristic polynomial (Bareiss at n+1 points) ---
+k=1 n=3 det(yI-M_k)=(y-2)prod(y^(2*3^i)-1): PASS
+k=2 n=9 det(yI-M_k)=(y-2)prod(y^(2*3^i)-1): PASS
+k=3 n=27 det(yI-M_k)=(y-2)prod(y^(2*3^i)-1): PASS
+E113 exact automaton checks PASS; finite k ranges only, no proof of asymptotic claims
+
+Command: python3 -I PYTHON/pratiher_termination_check.py --self-test
+Output: self-test PASS: E113 termination controls (Freq_a(10)=0.7, N_e=14/33)
+Command: python3 -I PYTHON/pratiher_termination_check.py 10000 / 100000 / 1000000
+Output (each run, exact):
+N=10^4: counts a=9739 b=2 c=240 d=3 e=14 f=2; Freq_a=0.973900 Freq_c=0.024000;
+  N_e_formula=14 observed_e=14; paper_table5 exact_match=True;
+  last_odd q=5 share=0.940000, q=85 share=0.023500, q=341 share=0.033700
+N=10^5: counts a=97478 b=3 c=2490 d=3 e=23 f=3; Freq_a=0.974780 Freq_c=0.024900;
+  N_e_formula=23 observed_e=23; paper_table5 exact_match=True;
+  last_odd q=5 share=0.937430, q=85 share=0.024720, q=341 share=0.036910
+N=10^6: counts a=976082 b=3 c=23875 d=4 e=33 f=3; Freq_a=0.976082 Freq_c=0.023875;
+  N_e_formula=33 observed_e=33; paper_table5 exact_match=True;
+  last_odd q=5 share=0.937711, q=85 share=0.023737, q=341 share=0.037911
+non_unit_tau=0 and bad_last_odd=0 at every N.
+
+Notes.
+- Paper statements rechecked: Theorem 4.1 exact Markov property (complete residue
+  systems modulo 2^j 3^k; count = product of M_k entries, M_k = 2 P_k);
+  Proposition 4.2 stationary law pi_1, pi_2 (eq. 8) and recursion (eq. 7);
+  Theorem 5.1 factorisation det(y I - M_k) = (y-2) prod_{i<k}(y^(2*3^i)-1)
+  (equivalent to det(x I - P_k) = (x-1) prod (x^(2*3^i) - 4^(-3^i)));
+  Theorem 6.2 termination classes and Table 5 rows N=10^4, 10^5, 10^6.
+- Not rechecked: mixing-time constants / collision constants c_k (Thm 5.6, Cor 5.9),
+  Winkler atoms (Sec 4.1), qx+1 analogues (Sec 8), octave law (Sec 7), Krasikov-
+  Lagarias certificates (Thm 7.6). No proof of the paper's theorems is audited.
+- No author repository or code was used; scripts derive everything from definitions.
+Boundary: finite k<=4 (stationary), k<=3 (spectrum, Markov counts), N<=10^6
+(termination). No statement about asymptotics, density limits, or Collatz.
