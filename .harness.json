@@ -1,0 +1,18 @@
+{
+  "schema": "harness.pointer/v1",
+  "lab": "COLLATZ-X",
+  "ssot_repo": "WhoSia/dispatch-hub",
+  "ssot_pin_sha": "41414a5ab8c87d97cf040bdbf126f54c98ce9c99",
+  "verify_cmd": [
+    "python -I PYTHON/research_gate.py --self-test",
+    "python -I PYTHON/research_gate.py"
+  ],
+  "lang_policy": "Lean 4 for formal proofs (LEAN/), Rust for independent computation (RUST/), Python 3 stdlib exact arithmetic (PYTHON/, ENGINE/); only the minimal language the task needs",
+  "forbidden": [
+    "force-push",
+    "AI trailers (Co-Authored-By)",
+    "claiming a proof or disproof while the goal is OPEN",
+    "finite-to-infinite extrapolation or invented proof status",
+    "bot commits or automatic releases"
+  ]
+}
