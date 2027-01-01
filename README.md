@@ -16,6 +16,10 @@ E111 refutes two fixed-horizon meeting conditions at q=7 and q=11; a noncircular
 
 K3 near-Christoffel finite enumeration has Rust coverage through n=500 with zero nontrivial hits, including 50,092,806,756 words in n=311..500. Independent Rust/Python count and XOR agreement covers n<=310 and the isolated values 311, 350, 400, 450, 500. The n>300000 tail still depends on an unverified LMN citation; see [range evidence](EVIDENCE/near_christoffel_k3_range_311_500_2027-01-01.txt). Rhin's 1987 proposition was visually checked against the primary scan, while its proof remains unaudited.
 
+- [E111](BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md): first failures q=7 and 11 for 3x+1; q=215 and 31 for 3x-1.
+- [K3 independent checks](EVIDENCE/near_christoffel_k3_spot_checks_2027-01-01.txt): Rust/Python counts and XOR match at n=311, 350, 400, 450, 500; other n in 311..500 are Rust-only.
+- [FutureMeeting.lean](LEAN/FutureMeeting.lean): Lean 4.19.0 compiled, no sorry or axioms; meeting existence remains open.
+
 ## Research map
 
 - [DOCTRINE.md](DOCTRINE.md): continuous commits, evidence and independent verification.
