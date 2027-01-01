@@ -1,0 +1,27 @@
+name: Future meeting Lean kernel
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/future-meeting-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and inspect axioms
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.19.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -o LEAN/NonFirstMeeting.olean LEAN/NonFirstMeeting.lean
+          LEAN_PATH=LEAN "$HOME/.elan/bin/lean" LEAN/FutureMeeting.lean | tee /tmp/result
+          grep -F 'does not depend on any axioms' /tmp/result
+          if grep -Ei 'sorryAx|declaration uses.*sorry' /tmp/result; then exit 1; fi
+          sha256sum LEAN/FutureMeeting.lean LEAN/NonFirstMeeting.lean
