@@ -157,3 +157,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E108 — 3x-1 breaks the 5/7 implication at q = 31: a sign-sensitive control for FIVE_SEVEN_IMPLICATION](E108.md)
 - [E109 — 3x+1 gate census: the 5q/7q merge always enters the 1-basin, and the gate does not separate signs](E109.md)
 
+
+- [E110 — First-drop meeting candidates fail at q=17](E110_NON_FIRST_MEETING_2027-01-01.md)
