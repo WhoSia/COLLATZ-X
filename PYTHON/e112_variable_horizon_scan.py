@@ -79,3 +79,33 @@ def scan(limit):
         res[s] = (st, phase, hb, max_fin, maxB, firstB, detail)
     return res
 
+def self_test():
+    assert (hit_one(1, 1), hit_one(7, 1), hit_one(35, 1), hit_one(49, 1)) == (0, 11, 10, 17)
+    assert hit_one(3, -1) == 3 and hit_one(31, -1) is None and hit_one(5, -1) is None
+    assert hA(7, 1) is None and hA(11, 1) == 22 and hA(31, 1) == 62
+    assert hA(31, -1) == 3 and hA(215, -1) is None
+    assert hB(1, 1) == (10, 2) and hB(7, 1) == (11, 20) and hB(11, 1) == (65, 20)
+    assert step(1, 1) == 2 and step(2, 1) == 1 and step(3, -1) == 4
+    print('self-test PASS: E112 controls (hA(7)=None, hA(11)=22, hB(11)=(65,20))')
+
+def main(argv):
+    if argv[:1] == ['--self-test']:
+        self_test(); return 0
+    limit = int(argv[0]) if argv else 10000
+    res = scan(limit)
+    for s in (1, -1):
+        st, phase, hb, max_fin, maxB, firstB, detail = res[s]
+        print(f'sign={s:+d} limit={limit} eligible={st["eligible"]} hA_le32={st["hA_le32"]} '
+              f'hA_gt32={st["hA_gt32"]} hA_inf={st["hA_inf"]} q_no_one={st["q_no_one"]}')
+        print(f'  hA_max_finite={max_fin} phase_same_fin={phase[(True, False)]} '
+              f'phase_same_inf={phase[(True, True)]} phase_mix_fin={phase[(False, False)]} '
+              f'phase_mix_inf={phase[(False, True)]}')
+        if s == 1:
+            print(f'  hB_le32={sum(v for k, v in hb.items() if k <= 32)} hB_max={maxB} '
+                  f'first_gt32={firstB}')
+        for q in sorted(detail):
+            print(f'  detail q={q} hA={detail[q][0]} hit1={detail[q][1]} hB={detail[q][2]}')
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
