@@ -1,0 +1,50 @@
+E115 evidence — independent exact recheck of arXiv:2612.19161v1 (S. Sharma, 8 Dec 2026, Part I)
+Date: 2027-01-02 (Asia/Seoul). Base HEAD: f664db7c38603694baf3280e27d60fd62db92a8b.
+Source: public arXiv PDF v1, 91 pages, 842034 B, sha256 49725a4eb28f42d380e737978ed5213b3b74493aa828cabdc6b497a898e074cf (matches the intake record).
+Environment: Python 3.12.16; stdlib only (math, fractions, random); exact integer/Fraction arithmetic.
+
+=== 1. python3 -I PYTHON/sharma1_word_census.py --self-test ===
+self-test PASS: E115 word census core
+=== 1b. python3 -I PYTHON/sharma1_word_census.py ===
+--- survivor enumeration sizes ---
+r=6 survivors=30 printed=30 PASS
+r=9 survivors=476 printed=476 PASS
+r=12 survivors=8045 printed=8045 PASS
+r=14 survivors=51033 printed=51033 PASS
+r=16 survivors=312455 printed=312455 PASS
+--- Lemma 2.4 numerator injectivity (r<=10) ---
+words checked=5958 collisions=0 PASS
+--- Lemma 5.2 cyclic denominator invariance (r<=10) ---
+rotations checked=49048 differences=0 PASS
+--- Proposition 2.3 exact cylinder (r<=8) ---
+words checked=953 failures=0 PASS
+--- Proposition 2.3 pullback formula ---
+cases checked=1024 failures=0 PASS
+--- Theorem 5.3 bound (21), all buckets r<=14 ---
+buckets=166 violations=0 max N/rhs (k>1)=0.0095 PASS
+
+=== 2. python3 -I PYTHON/sharma1_transfer_check.py --self-test ===
+self-test PASS: E115 transfer and pressure core
+=== 2b. python3 -I PYTHON/sharma1_transfer_check.py ===
+--- Theorem 5.6 / Sec 5.4 pressure constants ---
+F(1)=-0.0549795 s(kappa)=1.0436328 beta_s=1.4380327 k*(1)=kappa t_c(1)=-0.5808853
+pieces match at beta_s (value and derivative); grid max diff=2.65e-10 PASS
+--- Theorem 13.1 inequality (88), exact Fraction, r=1..8 ---
+r=1 cases=144 worst |dQ|/bound=0.3333 PASS
+r=2 cases=144 worst |dQ|/bound=0.3333 PASS
+r=3 cases=144 worst |dQ|/bound=0.1975 PASS
+r=4 cases=144 worst |dQ|/bound=0.1605 PASS
+r=5 cases=144 worst |dQ|/bound=0.0674 PASS
+r=6 cases=144 worst |dQ|/bound=0.0286 PASS
+r=7 cases=144 worst |dQ|/bound=0.0158 PASS
+r=8 cases=144 worst |dQ|/bound=0.0122 PASS
+total cases=1152 overall worst ratio=0.3333 PASS
+--- guard equivalence (89), odd n<=60001, r=1..8 ---
+r=1 U*_r=1 tested above U*=30000 mismatches=0 PASS
+r=2 U*_r=1 tested above U*=30000 mismatches=0 PASS
+r=3 U*_r=27/5 tested above U*=29998 mismatches=0 PASS
+r=4 U*_r=27/5 tested above U*=29998 mismatches=0 PASS
+r=5 U*_r=405/13 tested above U*=29985 mismatches=0 PASS
+r=6 U*_r=405/13 tested above U*=29985 mismatches=0 PASS
+r=7 U*_r=405/13 tested above U*=29985 mismatches=0 PASS
+r=8 U*_r=405/13 tested above U*=29985 mismatches=0 PASS
