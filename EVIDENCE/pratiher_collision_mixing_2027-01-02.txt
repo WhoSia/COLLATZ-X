@@ -1,0 +1,34 @@
+E117 evidence — residual Sec 5 checks of arXiv:1608.03600v9 (S. Pratiher, v9 17 Dec 2026)
+Date: 2027-01-02 (Asia/Seoul). Base HEAD: f664db7c38603694baf3280e27d60fd62db92a8b.
+Source: public arXiv PDF v9, 25 pages, 469868 B, sha256 c96aa575...5caae599 (same canonical file as E113).
+Environment: Python 3.12.16; fractions exact for pi_k/c_k/s_k; numpy float matrix powers for the mixing distances.
+Reuses PYTHON/pratiher_automaton_exact.py (matrix, pi_from_recursion, solve_stationary, is_stationary).
+
+=== python3 -I PYTHON/pratiher_collision_mixing_check.py --self-test ===
+self-test PASS: E117 collision constants and mixing core
+=== python3 -I PYTHON/pratiher_collision_mixing_check.py ===
+--- exact stationary laws pi_k, k=1..5 (recursion (7) + exact stationarity) ---
+k=1 states=3 sum=1 stationary=PASS
+k=2 states=9 sum=1 stationary=PASS
+k=3 states=27 sum=1 stationary=PASS
+k=4 states=81 sum=1 stationary=PASS
+k=5 states=243 sum=1 stationary=PASS
+--- Table 4: collision constants c_k, s_k, 1/k log2 c_k, 2^k pi_k(-1) ---
+k=1 c_k=1.666667 (1.6667) s_k=0.66667 log2c/k=0.7370 2^k*pi(-1)=1.3333 PASS
+k=2 c_k=2.142857 (2.1429) s_k=0.47619 log2c/k=0.5498 2^k*pi(-1)=1.3968 PASS
+k=3 c_k=2.604432 (2.6044) s_k=0.46157 log2c/k=0.4603 2^k*pi(-1)=1.4212 PASS
+k=4 c_k=3.068646 (3.0686) s_k=0.46421 log2c/k=0.4044 2^k*pi(-1)=1.4358 PASS
+k=5 c_k=3.534161 (3.5342) s_k=0.46551 log2c/k=0.3643 2^k*pi(-1)=1.4456 PASS
+s_k = 3^k sum_y sum_lifts (pi_k(x)-pi_{k-1}(y)/3)^2 = c_k - c_{k-1} >= 0 exact: PASS
+--- Theorem 5.6(ii) submultiplicativity c_(a+b) <= c_a c_b, a+b<=5 ---
+pairs checked=10 PASS
+--- Corollary 5.9 constants ---
+(a) r=1 bound=0.847997 printed 0.8480 PASS
+(b) r=5 exact bound=1.220689 printed >=1.2206 (value truncates to 1.2206) PASS
+(c) r=16 bound=1.390055 printed >=1.3900; gamma<=1.144651 printed <=1.1447 PASS
+--- Theorem 5.3 mixing lower bound and Table 3 first crossings, k=1..5 ---
+k=1 first t (1/2,1/4,0.05)=(1, 2, 5) printed (1, 2, 5); coupling=2 printed 2; lower bound holds t<=25 PASS
+k=2 first t (1/2,1/4,0.05)=(3, 4, 5) printed (3, 4, 5); coupling=5 printed 5; lower bound holds t<=25 PASS
+k=3 first t (1/2,1/4,0.05)=(4, 5, 8) printed (4, 5, 8); coupling=7 printed 7; lower bound holds t<=25 PASS
+k=4 first t (1/2,1/4,0.05)=(6, 7, 9) printed (6, 7, 9); coupling=10 printed 10; lower bound holds t<=25 PASS
+k=5 first t (1/2,1/4,0.05)=(7, 8, 11) printed (7, 8, 11); coupling=12 printed 12; lower bound holds t<=25 PASS
