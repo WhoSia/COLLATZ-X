@@ -13,7 +13,7 @@ This applies to either sign and therefore cannot distinguish the conjecture.
 The condition m_on_q is sufficient for R(q)=1 when m reaches 1, but is
 not necessary. E109 reports 22,512,344 of 33,333,333 positive units q <=
 10^8 satisfy m_on_q, while all 33,333,333 reach 1 in that finite census.
-Thus any proposed universal forcing of this particular first merge fails
+An explicit counterexample is q=1: the first common element of the 5 and\n7 orbits is m=5, while orbit(1)={1,2}. Both arms reach 1.\nThus any proposed universal forcing of this particular first merge fails
 on that recorded finite range. A forcing lemma must allow a later common
 point or restrict and prove its domain. Those later points include 1
 when all three orbits converge, so a noncircular mechanism is needed.
