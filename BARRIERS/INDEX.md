@@ -159,3 +159,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 
 
 - [E110 — First-drop meeting candidates fail at q=17](E110_NON_FIRST_MEETING_2027-01-01.md)
+
+- [E111 — Finite same-clock residues and asynchronous meeting](E111_SIMULTANEOUS_RESIDUES_2027-01-01.md)
