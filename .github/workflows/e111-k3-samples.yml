@@ -1,0 +1,46 @@
+name: E111 kernel and K3 independent samples
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/e111-k3-samples.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  samples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [311, 350, 400, 450, 500]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare Python count and fold to recorded Rust
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -I PYTHON/near_christoffel_k3_range_check.py --self-test
+          time python3 -u -I PYTHON/near_christoffel_k3_range_check.py ${{ matrix.n }} ${{ matrix.n }} | tee /tmp/out
+          grep -q '^hits_in_range=0$' /tmp/out
+          python3 -c 'import re,sys; n=sys.argv[1]; t=open("EVIDENCE/near_christoffel_k3_range_311_500_2027-01-01.txt").read(); a=open("/tmp/out").read(); m=re.search(r"(?<![0-9])"+n+r":([0-9]+):([0-9a-f]{16})",t); assert m; line="XOR n="+n+" words="+m[1]+" fold="+m[2]; print("expected",line); assert line in a.splitlines()' ${{ matrix.n }}
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compile and audit core Lean lemmas
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.19.0
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lean" -o LEAN/NonFirstMeeting.olean LEAN/NonFirstMeeting.lean
+          LEAN_PATH=LEAN "$HOME/.elan/bin/lean" LEAN/FutureMeeting.lean | tee /tmp/lean.log
+          grep -F 'does not depend on any axioms' /tmp/lean.log
+          if grep -Ei 'sorryAx|declaration uses.*sorry' /tmp/lean.log; then exit 1; fi
+          sha256sum LEAN/FutureMeeting.lean LEAN/NonFirstMeeting.lean
