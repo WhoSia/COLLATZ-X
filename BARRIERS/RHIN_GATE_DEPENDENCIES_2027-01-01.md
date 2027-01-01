@@ -22,10 +22,7 @@ when all three orbits converge, so a noncircular mechanism is needed.
 
 Corollary B' in RESEARCH/ROTATION_LOCALIZATION.md uses premise R with
 the numerical exponent 13.3 and its stated constants, cited via Simons
-and de Weger Lemma 12. Rhin 1987 is held as an image scan; its exact
-proposition and applicability have not yet been checked against that
-scan. Do not promote this conditional conclusion to an independently
-verified numerical theorem. Corollary B's Ellison and E49 premises
+and de Weger Lemma 12. Direct visual check of the held Rhin 1987 scan, printed p.160, proposition\n(7): for integers u0,u1,u2 and H=max(|u1|,|u2|)>=2, it states\n|u0+u1 log 2+u2 log 3| >= H^(-13.3). Taking u0=0, u1=n,\nu2=-u gives H=n for a positive cycle with 0<u<n and n>=2. Since\nLambda>0, this implies the weaker premise R used in Corollary B'.\nThis checks the primary statement and the substitution, not the proof\nor the numerical computations cited by Rhin. The exponent 7.616 in\n(8) requires H>=H0 and is not substituted as a uniform bound. Corollary B's Ellison and E49 premises
 are separate; Corollary C's stated E49 use includes the explicit upper
 bound on u in the source. The K3 route through n=300000 uses a separate
 exact fixed-point test and does not use Rhin. Its n>300000 argument
