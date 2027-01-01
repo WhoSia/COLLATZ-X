@@ -66,8 +66,8 @@ pins claim artifacts by git blob and records the single external review target (
   or a ROUTING file, or listed in `custody`. Editing a pinned artifact requires refreshing its
   `blob` pin in the same final HEAD; `EVIDENCE/`, `PYTHON/`, `RUST/`, `docs/`, `README.md` are
   outside SCOPES but their receipts are cited in claim review text.
-- `research_gate.py --links` rejects `drive.google.com`, `docs.google.com`, `notion.so` and
-  `app.notion.com` in tracked `.md/.json/.txt/.py` files; public arXiv/GitHub links are allowed.
+- `research_gate.py --links` rejects private Drive and Notion URLs in tracked
+  `.md/.json/.txt/.py` files (public arXiv/GitHub links are allowed).
 - `commit_attribution.py --check BEFORE..AFTER` rejects Claude/AI attribution trailers. Commits
   go directly to `main` as `WhoSia <71053804+WhoSia@users.noreply.github.com>`, one file per
   commit, at most 100 changed lines per commit, fast-forward push only.
