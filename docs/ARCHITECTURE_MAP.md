@@ -1,11 +1,11 @@
 # COLLATZ-X Architecture Map
 
-Snapshot 2027-01-02 (base `aad0eba7` plus E112/E113). Orientation only: this file moves or
+Snapshot 2027-01-02 (base `f664db7c` plus E114–E117). Orientation only: this file moves or
 deletes no artifact and changes no claim status. Both universal obligations (divergence and
 nontrivial positive cycles) remain OPEN.
 
-Snapshot counts: 12 top-level content folders, 7 workflows; `BARRIERS/` 115 files (E01–E113
-plus INDEX and RHIN_GATE_DEPENDENCIES), `RESEARCH/` 65, `PYTHON/` 131, `EVIDENCE/` 103,
+Snapshot counts: 12 top-level content folders, 7 workflows; `BARRIERS/` 119 files (E01–E117
+plus INDEX and RHIN_GATE_DEPENDENCIES), `RESEARCH/` 65, `PYTHON/` 138, `EVIDENCE/` 107,
 `LEAN/` 26 (22 `.lean`), `RUST/` 32 (27 `.rs`), `CPP/` 5, `ENGINE/` 4, `LITERATURE/` 2,
 `STRATEGY/` 2, `THEORY/` 2, `docs/` 3.
 
@@ -15,10 +15,10 @@ plus INDEX and RHIN_GATE_DEPENDENCIES), `RESEARCH/` 65, `PYTHON/` 131, `EVIDENCE
 |---|---|---|---|
 | `README.md` `AGENTS.md` `CLAUDE.md` `DOCTRINE.md` `.harness.json` | current status, research entry, co-researcher rules, binding doctrine, harness pointer | README "Active frontier"; AGENTS 4-step entry; DOCTRINE gates | narrative; not blob-pinned; `.harness.json` pins `verify_cmd` |
 | `docs/` | session handoff, Lean coverage, this map | `HANDOFF_E111_2027-01-02.md`, `LEAN_COVERAGE_MAP.md`, `ARCHITECTURE_MAP.md` | orientation only; not in gate SCOPES |
-| `BARRIERS/` | permanent E01–E113 research/error notebook | `INDEX.md`; `E108.md`, `E109.md`, `E110_...`, `E111_...`, `E112_...`, `E113_...`, `RHIN_GATE_DEPENDENCIES_2027-01-01.md` | in SCOPES: every E file is a claim artifact pinned by blob in `ACTIVE_FRONTIER.json`; `INDEX.md` is ROUTING |
+| `BARRIERS/` | permanent E01–E117 research/error notebook | `INDEX.md`; `E108.md`, `E109.md`, `E110_...`, `E111_...`, `E112_...`, `E113_...`, `E114_...`, `E115_...`, `E116_...`, `E117_...`, `RHIN_GATE_DEPENDENCIES_2027-01-01.md` | in SCOPES: every E file is a claim artifact pinned by blob in `ACTIVE_FRONTIER.json`; `INDEX.md` is ROUTING |
 | `RESEARCH/` | derivations, frontier state, attack cards, strategy map, router ranking inputs | `ACTIVE_FRONTIER.json`, `ATTACK_CARDS.md`, `STRATEGY_MAP.md`, `ROTATION_LOCALIZATION.md`, `REALITY_AUDIT_05.md` | in SCOPES: claim artifacts need blob pins; the 5 ROUTING files (`ACTIVE_FRONTIER.json`, `ATTACK_CARDS.md`, `STRATEGY_MAP.md`, `BARRIERS/INDEX.md`, `LEAN/README.md`) are exempt |
 | `THEORY/` | cycle obligation and high-level lemmas | `CYCLES.md`, `README.md` | in SCOPES (claim-pinned or routing) |
-| `PYTHON/` | reference exact-arithmetic experiments, oracles, gates | `research_gate.py`, `commit_attribution.py`, `e111_meeting_sensors.py`, `e112_variable_horizon_scan.py`, `pratiher_automaton_exact.py`, `pratiher_termination_check.py`, `direction_router.py` | not blob-pinned; outputs recorded in `EVIDENCE/`; several `--self-test` run in CI |
+| `PYTHON/` | reference exact-arithmetic experiments, oracles, gates | `research_gate.py`, `commit_attribution.py`, `e111_meeting_sensors.py`, `e112_variable_horizon_scan.py`, `pratiher_automaton_exact.py`, `pratiher_termination_check.py`, `sharma2_survivor_exact.py`, `sharma1_word_census.py`, `dhiman_definability_check.py`, `pratiher_collision_mixing_check.py`, `direction_router.py` | not blob-pinned; outputs recorded in `EVIDENCE/`; several `--self-test` run in CI |
 | `RUST/` | independent replay/performance, std-only, pinned 1.85.1 | `Cargo.toml` (autobins), `near_christoffel_exhaustive.rs`, `five_seven_gate/`, `five_seven_sign/`, `shadow17*.rs`, `level_one_chain_dp.rs`, `fourier_threshold_check/` | CI `verify-lemmas.yml` rust job (subset); receipts in `EVIDENCE/`; Python remains reference |
 | `LEAN/` | Lean 4.19.0 kernel proofs | `FutureMeeting.lean`, `NonFirstMeeting.lean`, `ParityClock.lean`, `AttractorAudit.lean`, `SignSensitive.lean`, plus 17 Mathlib files listed in `verify-lemmas.yml` | in SCOPES: claim artifact with `kernel_receipt`; CI subset is 18 files + `SignSensitive`; newer core files run in dedicated workflows or locally |
 | `CPP/` | legacy finite-cover C++ programs | `five_seven_cover.cpp`, `five_seven_direct_cover.cpp`, `four_arm_returns.cpp` | receipt-backed historical; not compiled in CI |
@@ -86,18 +86,28 @@ pins claim artifacts by git blob and records the single external review target (
 | `k3-range-replay.yml` | dispatch or self-file push | Rust vs Python exact range n=300..310 diff and hits=0 |
 | `k3-shards-e110.yml` | dispatch or self-file push | 19 K3 shards n=311..500 (10 per shard) and `NonFirstMeeting.lean` standalone compile |
 
-## 5. Current frontier entry points (E111–E113 wave)
+## 5. Current frontier entry points (E111–E117 wave)
 
 - Handoff: `docs/HANDOFF_E111_2027-01-02.md` (variable-horizon condition must state hypotheses
   and must not hold for the 3x-1 counterexamples; K3 n=311..500 Rust-only except 5 spot checks).
 - Claims pinned in `RESEARCH/ACTIVE_FRONTIER.json`: `E111_FINITE_MEETING_SENSORS`,
   `E111_SHARED_FUTURE`, `E112_VARIABLE_HORIZON`, `E113_PRATIHER_CHECK`,
+  `E114_SHARMA_SURVIVOR_CHECK`, `E115_SHARMA_DENOMINATOR_CHECK`,
+  `E116_DHIMAN_DEFINABILITY_CHECK`, `E117_PRATIHER_COLLISION_MIXING_CHECK`,
   `NEAR_CHRISTOFFEL_K3`, `FIVE_SEVEN_GATE_CENSUS`, `SIGN_SENSITIVE_FIVE_SEVEN_BARRIER`.
 - E111: `BARRIERS/E111_SIMULTANEOUS_RESIDUES_2027-01-01.md`, `PYTHON/e111_meeting_sensors.py`.
 - E112: `BARRIERS/E112_VARIABLE_HORIZON_2027-01-02.md`,
   `PYTHON/e112_variable_horizon_scan.py 10000` (hA terminal-phase obstruction; hB circular).
 - E113: `BARRIERS/E113_PRATIHER_AUTOMATON_CHECK_2027-01-02.md`,
   `PYTHON/pratiher_automaton_exact.py`, `PYTHON/pratiher_termination_check.py 1000000`.
+- E114: `BARRIERS/E114_SHARMA_SURVIVOR_CHECK_2027-01-02.md`, `PYTHON/sharma2_survivor_exact.py`,
+  `PYTHON/sharma2_survivor_horizon.py`, `PYTHON/sharma2_modular_table.py`.
+- E115: `BARRIERS/E115_SHARMA_DENOMINATOR_CHECK_2027-01-02.md`, `PYTHON/sharma1_word_census.py`,
+  `PYTHON/sharma1_transfer_check.py`.
+- E116: `BARRIERS/E116_DHIMAN_DEFINABILITY_CHECK_2027-01-02.md`,
+  `PYTHON/dhiman_definability_check.py`.
+- E117: `BARRIERS/E117_PRATIHER_COLLISION_MIXING_CHECK_2027-01-02.md`,
+  `PYTHON/pratiher_collision_mixing_check.py`.
 - K3: `RUST/near_christoffel_exhaustive.rs` (k=3 path, optional NMIN 4th arg),
   `PYTHON/near_christoffel_k3_range_check.py`, `EVIDENCE/near_christoffel_k3_*`.
 - Lean core: `LEAN/NonFirstMeeting.lean` (Reach, join_transfers_target),
