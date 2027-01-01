@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """E110 finite first-drop controls, using the existing exact orbit library."""
-from five_seven_gate_oracle import orbit
+from five_seven_gate_oracle import orbit, step
 
 def inspect(sign, q):
     oq, o5, o7 = (orbit(k*q, sign) for k in (1, 5, 7))
+    assert all(step(o[-1], sign) in o for o in (oq, o5, o7)), 'unresolved'
     if 1 not in o5 or 1 not in o7:
         return None
     drop = next((i for i, x in enumerate(oq[1:], 1) if x < q), None)
