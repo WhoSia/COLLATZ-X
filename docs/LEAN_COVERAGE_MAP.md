@@ -1,5 +1,7 @@
 # LEAN_COVERAGE_MAP — Python ↔ Lean 정직 대응표 (2026-12-31)
 
+> 현행 정본 포인터(2027-01-02): 이 표는 2026-12-31 기준이다. 그 뒤 추가된 `SignSensitive.lean`(E108)·`NonFirstMeeting.lean`(E110)·`FutureMeeting.lean`(E111)의 커널 영수증과 대응은 `LEAN/README.md`와 `docs/ARCHITECTURE_MAP.md` §5를 정본으로 본다.
+
 기준 커밋 `884e71f` (`WhoSia/COLLATZ-X` `main`). 이 표는 **무엇이 Lean 커널로 증명됐고, 무엇이 아니며, 아닌 이유가 무엇인지**만 적는다. Lean 라벨은 "형식 증명 완료"를 뜻할 뿐 수학적 참·새로움의 판정이 아니다. Collatz 추측(발산 배제·비자명 순환 배제)은 여전히 OPEN이다.
 
 ## 0. 검증 환경과 재현
