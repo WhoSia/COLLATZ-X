@@ -15,7 +15,18 @@ def main():
     assert (syracuse(7),syracuse(23)) == (11,35)
     assert (syracuse(11),syracuse(35)) == (17,53)
     assert (11-35)%16 != 0 and (17-53)%8 != 0
-    print("PASS: 10000 representatives; one-step fixed mod 8, two-step mod 4")
+    classes = 0
+    for m in range(2, 11):
+        for a in range(1, 1 << m, 2):
+            z = 3*a+1
+            v = (z & -z).bit_length()-1
+            if v >= m:
+                continue
+            delta = syracuse(a + (1 << m)) - syracuse(a)
+            assert delta == 3*(1 << (m-v))
+            assert (abs(delta) & -abs(delta)) == 1 << (m-v)
+            classes += 1
+    print("PASS: 10000 representatives, exact one-step classes", classes)
 
 if __name__ == "__main__":
     main()
