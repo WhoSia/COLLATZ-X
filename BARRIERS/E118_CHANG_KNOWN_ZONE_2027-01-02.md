@@ -86,6 +86,10 @@ Indeed, for x=7+16t the first two valuations are 1 and
 3*S^2(x)+1 = 4(13+27t). For every r>=2, choose
 t = (2^(r-2)-13)*27^(-1) mod 2^(r-1); the third valuation is
 exactly r. Thus there is no finite upper bound on its magnitude on
-this original class. This contradicts the uniform pattern-bit bound
-as written; it does not by itself resolve the conditional results.
+this original class. The interpretation here counts the terminal burst step in the length-3
+valuation pattern, consistent with the generic case in Section 5.2.
+If g is instead restricted to pure gap steps, this pair is not a
+counterexample to that restricted formulation. The paper's block and
+step conventions should be checked independently. This does not by
+itself resolve the conditional results.
 The script checks r=2..30 and the concrete pair. Self-review only.
