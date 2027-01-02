@@ -1,0 +1,37 @@
+# E118 — Known-zone decay in Chang arXiv:2603.11066v7
+
+Status: explicit counterexample to the stated per-odd-step bound;
+independent review pending. Source: E. Y. Chang, *Exploring Collatz
+Dynamics with Human-LLM Collaboration*, arXiv:2603.11066v7,
+https://arxiv.org/html/2603.11066v7, §§5.2 and 6, Theorem 6.1.
+The held Drive PDF is v6; the check below used the public v7 HTML.
+The paper is a preprint. Its other claims have not been audited.
+
+Theorem 6.1 defines Z_k as the number of low output bits determined
+by an initial residue class modulo 2^M and states
+Z_(k+1) <= max(0,Z_k-2) for each odd-to-odd step. Section 5.2
+also applies the two-bit statement to n=7 mod 16.
+
+Take M=4 and the full class x=7+16t, t>=0. The Syracuse map is
+S(x)=(3x+1)/2^v2(3x+1). Every x in this class has valuation 1, as
+does S(x). Direct calculation gives
+
+    S(7+16t)   = 11+24t  = 3 mod 8,
+    S^2(7+16t) = 17+36t  = 1 mod 4.
+
+Thus the first image has at least 3 fixed low bits and the second at
+least 2, whereas the stated bound demands Z_1<=2 and Z_2<=0.
+The values t=0 and t=1 show those fixed-bit counts are exact: 11 and
+35 differ by 24; 17 and 53 differ by 36. Both are in the paper's
+n=7 mod 16 entry class and have the same first two valuations.
+
+The algebraic affine bijection in Theorem 5.1 is consistent with this
+example. This refutes the quoted per-odd-step decay as stated, not the
+whole paper, the conditional theorem, or the Collatz conjecture.
+A block-level definition or extra hypotheses would need a separate
+statement and check. The transition from residue-class distributions to
+a single orbit remains a separate open problem.
+
+PYTHON/chang_known_zone_control.py checks 10,000 representatives and the
+two witnesses using exact integers. Proof of the displayed identities
+is direct; the computation is a control, not the proof.
