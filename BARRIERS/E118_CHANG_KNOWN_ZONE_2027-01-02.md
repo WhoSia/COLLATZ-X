@@ -93,3 +93,31 @@ counterexample to that restricted formulation. The paper's block and
 step conventions should be checked independently. This does not by
 itself resolve the conditional results.
 The script checks r=2..30 and the concrete pair. Self-review only.
+
+## What happens at the splitting boundary
+
+Under the fixed-prefix assumptions above, put r=M-V_k>=1,
+b=(3*a_k+1)/2^r when this is an integer, and u=3^(k+1).
+Then
+
+    3*S^k(a+2^M*t)+1 = 2^r*(b+u*t).
+
+If 2^r does not divide 3*a_k+1, the next valuation is fixed and
+strictly less than r. Otherwise, u is odd, so for every s>=0,
+
+    v2(3*S^k(a+2^M*t)+1) >= r+s
+      iff t = -b*u^(-1) (mod 2^s).
+
+There is exactly one lift class modulo 2^s. Among the 2^(s+1)
+classes modulo 2^(s+1), exactly one has next valuation r+s and
+exactly two have valuation at least r+s. This is an exact statement
+over input lifts, not a claim about frequencies along one orbit.
+
+For a=7, M=4, k=2, r=2, b=13, u=27. Thus the varying third
+valuation in the earlier example is governed by the same inverse
+congruence. This elementary geometric law is in the same
+distributional setting as Chang's modular valuation analysis and
+is not claimed as a new published result. It does not force a
+particular positive integer's subsequent orbit to follow the
+distribution. Self-reviewed derivation; no Lean or external review.
+PYTHON/chang_boundary_lifts.py passed 3048 exact lift controls.
