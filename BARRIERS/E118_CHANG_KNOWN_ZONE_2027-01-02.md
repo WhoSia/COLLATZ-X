@@ -45,3 +45,24 @@ t=0 and t=1 differ by 3*2^(M-v). The loss is v, which can be 1.
 The restriction v<M is essential because an input residue class need
 not determine the valuation when 3a+1 is divisible by 2^M. This
 one-step identity is not an orbitwise mixing or convergence result.
+
+## Fixed valuation prefix (unrefereed derivation)
+
+Let S be the odd-to-odd map, a positive odd, and M>=1. Set
+a_j=S^j(a), v_j=v2(3a_j+1), V_j=sum_(i<j) v_i. If V_k<M,
+then every x=a+2^M t, t>=0, has the same first k valuations and
+
+    S^k(x) = a_k + 3^k * 2^(M-V_k) * t.
+
+Proof by induction: when V_(j+1)<M, the perturbation in
+3*S^j(x)+1 is divisible by a higher power of 2 than v_j, so
+the valuation is unchanged. Divide by 2^v_j. Since 3^k is odd,
+t=0 and t=1 show exactly M-V_k fixed low output bits. The loss
+is the sum of the actual valuations, not a uniform two bits per step.
+
+When V_k>=M this cylinder formula cannot be applied without splitting
+the input class; this is a boundary of the argument, not a claim that
+all output bits are then unknown. For example, 7 and 23 have the same
+first two valuations 1,1, but their third valuations are 2 and 5.
+PYTHON/chang_prefix_cylinders.py checks the strict-prefix formula and
+its boundary on all odd residue representatives for 3<=M<=10.
