@@ -869,9 +869,9 @@
     {
       "id": "E118_CHANG_KNOWN_ZONE",
       "path": "BARRIERS/E118_CHANG_KNOWN_ZONE_2027-01-02.md",
-      "blob": "e651095142264b1e9213bcef6e95dba81cf25390",
+      "blob": "c6a23ef27633a3f149aa098f69f5a04ff8e0ab03",
       "status": "BARRIER",
-      "scope": "Chang arXiv:2603.11066v7 Theorem 6.1 per-odd-step known-zone decay conflicts with x=7 mod16: output fixed mod8 after one step and mod4 after two. No claim about the paper as a whole.",
+      "scope": "Chang arXiv:2603.11066v7 Theorem 6.1 per-odd-step known-zone decay conflicts with x=7 mod16: output fixed mod8 after one step and mod4 after two. No claim about the paper as a whole. Correct one-step formula gives M-v fixed bits when v=v2(3a+1)<M; self-reviewed derivation.",
       "review": "v7 source statement inspected, elementary identities and 10000 exact integer controls; independent review and Lean pending."
     }
   ],
