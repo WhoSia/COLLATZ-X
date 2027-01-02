@@ -173,3 +173,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E116 — Finite semantic check of arXiv:2612.47247v1 (Dhiman, 18 Dec 2026)](E116_DHIMAN_DEFINABILITY_CHECK_2027-01-02.md)
 
 - [E117 — Residual Section 5 checks of arXiv:1608.03600v9 (Pratiher, v9)](E117_PRATIHER_COLLISION_MIXING_CHECK_2027-01-02.md)
+
+- [E118 — Chang known-zone per-step decay counterexample](E118_CHANG_KNOWN_ZONE_2027-01-02.md)
