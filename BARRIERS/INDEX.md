@@ -175,3 +175,5 @@ Permanent identifiers, not research-round numbers. E01–E32 reconstructed from 
 - [E117 — Residual Section 5 checks of arXiv:1608.03600v9 (Pratiher, v9)](E117_PRATIHER_COLLISION_MIXING_CHECK_2027-01-02.md)
 
 - [E118 — Chang known-zone per-step decay counterexample](E118_CHANG_KNOWN_ZONE_2027-01-02.md)
+
+- [E119 — Fixed orbit and orbitwise mixing assumptions](E119_CHANG_FIXED_ORBIT_2027-01-02.md)
