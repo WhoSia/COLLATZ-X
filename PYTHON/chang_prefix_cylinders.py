@@ -24,7 +24,14 @@ def run():
                 x, y = advance(x), advance(y)
                 assert y-x == (3**k)*(1 << (m-total))
                 count += 1
-    print(f"PASS cylinders={count} boundary={boundary}")
+    for r in range(2, 31):
+        modulus = 1 << (r-1)
+        t = (((1 << (r-2)) - 13) * pow(27, -1, modulus)) % modulus
+        x = 7 + 16*t
+        y = advance(advance(x))
+        assert v2(3*y+1) == r
+    assert [v2(3*x+1) for x in (53,125)] == [5,3]
+    print(f"PASS cylinders={count} boundary={boundary} third_v=2..30")
 
 if __name__ == "__main__":
     run()
