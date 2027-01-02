@@ -69,3 +69,23 @@ all output bits are then unknown. For example, 7 and 23 have the same
 first two valuations 1,1, but their third valuations are 2 and 5.
 PYTHON/chang_prefix_cylinders.py checks the strict-prefix formula and
 its boundary on all odd residue representatives for 3<=M<=10.
+
+## Valuation-pattern determination at the third step
+
+Chang v7 Proposition 5.3 states that fixing a g-step valuation pattern
+from M known bits needs at most max(0,g-2) extra bits. For M=4, g=3
+it would give M'<=5. But 23 and 55 agree mod 32 and follow
+
+    23 -> 35 -> 53 -> 5     valuations 1,1,5
+    55 -> 83 -> 125 -> 47   valuations 1,1,3.
+
+They belong to the same n=7 mod 16 entry class and already agree in
+the five low bits, yet their third valuations differ.
+
+Indeed, for x=7+16t the first two valuations are 1 and
+3*S^2(x)+1 = 4(13+27t). For every r>=2, choose
+t = (2^(r-2)-13)*27^(-1) mod 2^(r-1); the third valuation is
+exactly r. Thus there is no finite upper bound on its magnitude on
+this original class. This contradicts the uniform pattern-bit bound
+as written; it does not by itself resolve the conditional results.
+The script checks r=2..30 and the concrete pair. Self-review only.
