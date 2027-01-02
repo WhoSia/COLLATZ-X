@@ -869,9 +869,9 @@
     {
       "id": "E118_CHANG_KNOWN_ZONE",
       "path": "BARRIERS/E118_CHANG_KNOWN_ZONE_2027-01-02.md",
-      "blob": "62b00d29e8df51115b2c3b7bf5353ae46f85a955",
+      "blob": "e35ca97962a4acc66123d2eaa7fcc59b7861b020",
       "status": "BARRIER",
-      "scope": "Chang arXiv:2603.11066v7 Theorem 6.1 per-odd-step known-zone decay conflicts with x=7 mod16: output fixed mod8 after one step and mod4 after two. No claim about the paper as a whole. Correct one-step formula gives M-v fixed bits when v=v2(3a+1)<M; self-reviewed derivation. The fixed valuation-prefix identity holds while total valuation < M, and the class can split at the boundary; special case of Chang Theorem 5.1. Proposition 5.3 pattern-bit bound also fails for g=3 on 23 and 55 (same mod32, valuation patterns 1,1,5 and 1,1,3); third valuation is unbounded on 7 mod16.",
+      "scope": "Chang arXiv:2603.11066v7 Theorem 6.1 per-odd-step known-zone decay conflicts with x=7 mod16: output fixed mod8 after one step and mod4 after two. No claim about the paper as a whole. Correct one-step formula gives M-v fixed bits when v=v2(3a+1)<M; self-reviewed derivation. The fixed valuation-prefix identity holds while total valuation < M, and the class can split at the boundary; special case of Chang Theorem 5.1. The g=3 pattern-bit bound fails on 23 and 55 if the terminal burst step is included (same mod32, valuation patterns 1,1,5 and 1,1,3); pure-gap interpretation needs separate review. Third valuation is unbounded on 7 mod16.",
       "review": "v7 source statement inspected, elementary identities and 10000 exact integer controls; independent review and Lean pending."
     }
   ],
