@@ -48,6 +48,9 @@ one-step identity is not an orbitwise mixing or convergence result.
 
 ## Fixed valuation prefix (unrefereed derivation)
 
+This is a special case of the fixed-itinerary affine identity in
+Chang's Theorem 5.1, not a claim of novelty.
+
 Let S be the odd-to-odd map, a positive odd, and M>=1. Set
 a_j=S^j(a), v_j=v2(3a_j+1), V_j=sum_(i<j) v_i. If V_k<M,
 then every x=a+2^M t, t>=0, has the same first k valuations and
