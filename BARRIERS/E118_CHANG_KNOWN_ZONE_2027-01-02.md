@@ -35,3 +35,13 @@ a single orbit remains a separate open problem.
 PYTHON/chang_known_zone_control.py checks 10,000 representatives and the
 two witnesses using exact integers. Proof of the displayed identities
 is direct; the computation is a control, not the proof.
+
+## Correct one-step class statement (unrefereed derivation)
+
+Let a be positive and odd, M>=2, and v=v2(3a+1)<M. On the full
+class x=a+2^M t, t>=0, v2(3x+1)=v and
+S(x)=S(a)+3*2^(M-v)t. Hence exactly M-v low bits are fixed:
+t=0 and t=1 differ by 3*2^(M-v). The loss is v, which can be 1.
+The restriction v<M is essential because an input residue class need
+not determine the valuation when 3a+1 is divisible by 2^M. This
+one-step identity is not an orbitwise mixing or convergence result.
